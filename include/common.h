@@ -1,57 +1,21 @@
-#ifndef COMMON_H
-#define COMMON_H
+#ifndef _COMMON_H
+#define _COMMON_H
 
 #include "include_asm.h"
-#include "generic.h"
 
-typedef char s8;
-typedef short s16;
-typedef int s32;
-typedef long s64;
+#define ARRAY_SIZE(arr) \
+    (s32)(sizeof(arr) / sizeof((arr)[0]))
 
-typedef volatile s8 vs8;
-typedef volatile s16 vs16;
-typedef volatile s32 vs32;
-typedef volatile s64 vs64;
+#define ALIGN(x, a) \
+    (((u32)(x) + ((a) - 1)) & ~((a) - 1))
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef unsigned long u64;
+#define SECTION(x) \
+    __attribute__((section(x)))
 
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
+#define STATIC_ASSERT(cond, msg) \
+    typedef char static_assertion_##msg[(cond) ? 1 : -1]
 
-typedef union {
-    vs8 s8;
-    vs16 s16;
-    vs32 s32;
-    vs64 s64;
-    vu8 u8;
-    vu16 u16;
-    vu32 u32;
-    vu64 u64;
-} _VX;
+#define STATIC_ASSERT_SIZEOF(type, size) \
+    typedef char static_assertion_sizeof_##type[(sizeof(type) == (size)) ? 1 : -1]
 
-typedef float f32;
-
-#define UNK_TYPE s32
-#define UNK_PTR void*
-#define UNK_RET void
-#define UNK_FUN_ARG void(*)(void)
-#define UNK_FUN_PTR(name) void(*name)(void)
-#define UNK_ARGS
-
-#define NULL 0
-#define TRUE 1
-#define FALSE 0
-#define b32 s32 // 32-bit boolean (TRUE/FALSE)
-
-#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
-#define ARRAY_COUNTU(arr) (u32)(sizeof(arr) / sizeof(arr[0]))
-
-#define BSS __attribute__ ((section (".bss")))
-
-#endif /* COMMON_H */
+#endif

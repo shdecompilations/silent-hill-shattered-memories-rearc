@@ -6,7 +6,7 @@ set -e
 script_dir=$(dirname $0)
 pushd $script_dir > /dev/null
 
-pip install -U -r ../requirements.txt
+pip3 install -U -r ../requirements.txt
 
 # Elevate privileges
 sudo -v

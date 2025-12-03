@@ -29,5 +29,4 @@ sudo apt-get install binutils-mips-linux-gnu
 popd > /dev/null
 echo "Build environment setup complete."
 echo "Next, copy the elf from your copy of the game to the 'disc' directory."
-echo "Then use the 'build.sh' script to build the elf."
 

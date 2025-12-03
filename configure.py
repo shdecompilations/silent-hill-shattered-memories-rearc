@@ -8,24 +8,63 @@ import shutil
 import sys
 from pathlib import Path
 from typing import Dict, List, Set, Union
+from enum import IntFlag
 
 import ninja_syntax
 import splat
 import splat.scripts.split as split
 from splat.segtypes.linker_entry import LinkerEntry
 
-#MARK: Constants
 ROOT = Path(__file__).parent.resolve()
 TOOLS_DIR = ROOT / "tools"
-OUTDIR = "out"
+OUTDIR = "build"
 
-YAML_FILE = "config/shsm.yaml"
-BASENAME = "SLUS_218.99"
-LD_PATH = f"{BASENAME}.ld"
-ELF_PATH = f"{OUTDIR}/{BASENAME}"
-MAP_PATH = f"{OUTDIR}/{BASENAME}.map"
-PRE_ELF_PATH = f"{OUTDIR}/{BASENAME}.elf"
+class platform():
+    Wii = 0
+    PS2 = 1
+    PSP = 2
 
+class region():
+    USA = 0
+    EUR = 1
+    JAP = 2
+
+class config_option():
+    PATH = 0
+    EXE = 1
+    CONFIG = 2
+
+CONFIGS = [
+    [ #WII_USA
+    ],
+    [ #WII_EUR
+    ],
+    [ #WII_JAP
+    ],
+], [
+    [ #PS2_USA
+    Path("config/ps2_usa/shsm_ps2_usa.yaml"),
+    "SLUS_218.99",
+    "config/ps2_usa"
+    ],
+    [ #PS2_EUR
+    Path("config/ps2_eur/shsm_ps2_eur.yaml"),
+    "SLES_555.69",
+    "config/ps2_eur"
+    ],
+    [ #PS2_JAP
+    Path("config/ps2_jap/shsm_ps2_jap.yaml"),
+    "SLPM_552.31",
+    "config/ps2_jap"
+    ]
+], [
+    [ #PSP_USA
+    ],
+    [ #PSP_EUR
+    ],
+    [ #PSP_JAP
+    ]
+]
 
 RW_INCLUDES = "-Isrc/RenderWare/rwsdk/misc/inc -Isrc/RenderWare/rwsdk/src/plcore -Isrc/RenderWare/rwsdk/src"
 
@@ -34,14 +73,14 @@ COMMON_INCLUDES = f"-Iinclude {RW_INCLUDES} -isystem include/sdk/ee -isystem inc
 CC_DIR = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin"
 
 #The game likely just uses C++ for both C and C++ files, but for the moment I will keep this
-COMPILER_FLAGS_C   = "-O2 -g0 -x c "
+COMPILER_FLAGS_C   = "-O2 -g0 -x c"
 COMPILER_FLAGS_CPP = "-O2 -g0 -x c++ -fno-exceptions -G0"
 
 COMPILE_CMD_C = (
-    f"{CC_DIR}/ee-gcc -c {COMMON_INCLUDES} {COMPILER_FLAGS_C}"
+    f"{CC_DIR}/ee-gcc.exe -c {COMMON_INCLUDES} {COMPILER_FLAGS_C}"
 )
 COMPILE_CMD_CPP = (
-    f"{CC_DIR}/ee-gcc -c {COMMON_INCLUDES} {COMPILER_FLAGS_CPP}"
+    f"{CC_DIR}/ee-gcc.exe -c {COMMON_INCLUDES} {COMPILER_FLAGS_CPP}"
 )
 
 if sys.platform == "linux" or sys.platform == "linux2":
@@ -55,37 +94,18 @@ def clean():
     files_to_clean = [
         ".splache",
         ".ninja_log",
-        "build.ninja",
-        "permuter_settings.toml",
-        LD_PATH
+        "build.ninja"
     ]
     for filename in files_to_clean:
         if os.path.exists(filename):
             os.remove(filename)
 
     shutil.rmtree("asm", ignore_errors=True)
-    shutil.rmtree("assets", ignore_errors=True)
-    shutil.rmtree("obj", ignore_errors=True)
-    shutil.rmtree("out", ignore_errors=True)
-
-
-def write_permuter_settings():
-    """
-    Write the permuter settings file, comprising the compiler and assembler commands.
-    """
-    with open("permuter_settings.toml", "w", encoding="utf-8") as f:
-        f.write(f"""compiler_command = "{COMPILE_CMD_C} -D__GNUC__"
-assembler_command = "mips-linux-gnu-as -march=r5900 -mabi=eabi -Iinclude"
-compiler_type = "gcc"
-
-[preserve_macros]
-
-[decompme.compilers]
-"tools/build/cc/gcc/gcc" = "ee-gcc2.95.3"
-""")
+    shutil.rmtree("build", ignore_errors=True)
+    shutil.rmtree("linkers", ignore_errors=True)
 
 #MARK: Build
-def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False):
+def ninja_script_create(linker_entries: List[LinkerEntry], skip_checksum=False):
     """
     Build the objects and the final ELF file.
     """
@@ -132,7 +152,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False):
     #MARK: Rules
     cross = "mips-linux-gnu-"
 
-    ld_args = "-EL -T config/undefined_syms_auto.txt -T config/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
+    ld_args = "-EL -T linkers/undefined_syms_auto.txt -T linkers/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
 
     ninja.rule(
         "as",
@@ -216,17 +236,13 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False):
         ninja.build(
             ELF_PATH + ".ok",
             "sha1sum",
-            "checksum.sha1",
+            f"{CONFIG_PATH}/checksum.sha1",
             implicit=[ELF_PATH],
         )
     else:
         print("Skipping checksum step")
 
-#MARK: Main
 def main():
-    """
-    Main function, parses arguments and runs the configuration.
-    """
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
         "-c",
@@ -246,23 +262,73 @@ def main():
         help="Skip the checksum step",
         action="store_true",
     )
+    parser.add_argument(
+        "version",
+        help="Specify game version to decompile | W = Wii, 2 = PS2, P = PSP | U = USA, E = EUR, J = JAP",
+        choices=["W-U", "W-E", "W-J", "2-U", "2-E", "2-J", "P-U", "P-E", "P-J"]
+    )
     args = parser.parse_args()
-
+    
     do_clean = (args.clean or args.only_clean) or False
     do_skip_checksum = args.skip_checksum or False
-
+    
     if do_clean:
         clean()
         if args.only_clean:
             return
 
-    split.main([YAML_FILE], modes="all", verbose=False)
-
-    linker_entries = split.linker_writer.entries
-
-    build_stuff(linker_entries, do_skip_checksum)
-
-    write_permuter_settings()
+    global BASENAME
+    global CONFIG_PATH
+    global LD_PATH
+    global ELF_PATH
+    global MAP_PATH
+    global PRE_ELF_PATH
+    
+    match args.version:
+        case "W-U":
+            print("Wii - USA | Selected")
+            print("Unsupported!")
+        case "W-E":
+            print("Wii - EUR | Selected")
+            print("Unsupported!")
+        case "W-J":
+            print("Wii - JAP | Selected")
+            print("Unsupported!")
+        case "2-U":
+            print("PS2 - USA | Selected")
+            BASENAME = CONFIGS[platform.PS2][region.USA][config_option.EXE]
+            CONFIG_PATH = CONFIGS[platform.PS2][region.USA][config_option.CONFIG]
+            split.main([CONFIGS[platform.PS2][region.USA][config_option.PATH]], modes="all", verbose=False)
+        case "2-E":
+            print("PS2 - EUR | Selected")
+            BASENAME = CONFIGS[platform.PS2][region.EUR][config_option.EXE]
+            CONFIG_PATH = CONFIGS[platform.PS2][region.EUR][config_option.CONFIG]
+            split.main([CONFIGS[platform.PS2][region.EUR][config_option.PATH]], modes="all", verbose=False)
+        case "2-J":
+            print("PS2 - JAP | Selected")
+            BASENAME = CONFIGS[platform.PS2][region.JAP][config_option.EXE]
+            CONFIG_PATH = CONFIGS[platform.PS2][region.JAP][config_option.CONFIG]
+            split.main([CONFIGS[platform.PS2][region.JAP][config_option.PATH]], modes="all", verbose=False)
+        case "P-U":
+            print("PSP - USA | Selected")
+            print("Unsupported!")
+        case "P-E":
+            print("PSP - EUR | Selected")
+            print("Unsupported!")
+        case "P-J":
+            print("PSP - JAP | Selected")
+            print("Unsupported!")
+        case _:
+            print("No version selected!")
+    
+    LD_PATH = f"linkers/{BASENAME}.ld"
+    ELF_PATH = f"{OUTDIR}/{BASENAME}"
+    MAP_PATH = f"{OUTDIR}/{BASENAME}.map"
+    PRE_ELF_PATH = f"{OUTDIR}/{BASENAME}.elf"
+    
+    if "2" in args.version:
+        linker_entries = split.linker_writer.entries
+        ninja_script_create(linker_entries, do_skip_checksum)
 
 if __name__ == "__main__":
     main()

@@ -1,14 +1,15 @@
-# Silent Hill: Shattered Memories
+# BurnedOnIce
 
-[Splat](https://github.com/ethteck/splat/) setup for the PlayStation 2 NTSC-U version of [Silent Hill: Shattered Memories.](https://en.wikipedia.org/wiki/Silent_Hill:_Shattered_Memories)
+W.I.P setup for a decompilation of the 2009 remagination of a clasic 1999 horror video game.
+
+For the moment only full support for the NTSC-U release of the Playstation 2 version has been implemented, support for other Playstation 2 releases is partial, also targeting full support for the Wii releases and support for dissasembly of the Playstation portable version.
 
 ## Quickstart
 
 ```bash
-git clone https://github.com/IWILLCRAFT-M0d/SHSM-Decomp && \
-cd SHSM-Decomp && \
-pip install -U -r requirements.txt && \
-sudo ./tools/setup_build_environment.sh
+git clone https://github.com/IWILLCRAFT-M0d/BurnedOnIce && \
+cd BurnedOnIce && \
+./tools/setup_build_environment.sh
 ```
 
 Copy `SLUS_218.99` from your game disc files to the `disc` directory of the project. Then build with:
@@ -20,22 +21,22 @@ Copy `SLUS_218.99` from your game disc files to the `disc` directory of the proj
 If it works, you will see this:
 ```
 [XXX/XXX] sha1sum checksum.sha1
-out/SLUS_218.99: OK
+build/SLUS_218.99: OK
 ```
 
-If you have any issues, or you prefer to set up the project manually, follow the instructions below. Instructions to run the game are also provided below.
+If you have any issues, or you prefer to set up the project manually, follow the instructions below. Instructions to fix some issue that could occurr during the setup are also provided below.
 
 ## Manual Setup
 
-The project can be built on Linux, or Windows using WSL following the instructions below.
+The project can be built on Linux, and Windows using WSL following the instructions below.
 
 ### Clone the repo
 
 Clone the repository to your local machine:
 
 ```bash
-git clone https://github.com/IWILLCRAFT-M0d/SHSM-Decomp
-cd SHSM-Splat
+git clone https://github.com/IWILLCRAFT-M0d/BurnedOnIce
+cd BurnedOnIce
 ```
 
 ### Install python packages
@@ -84,12 +85,24 @@ If you update the config files, you will need run a clean reconfigure:
 
 ```bash
 python configure.py --clean
+or
+python configure.py -c
 ```
 
 To only clean without reconfiguring (i.e. delete build files) use:
 
 ```bash
 python configure.py --only-clean
+or
+python configure.py -C
+```
+
+If you want to ignore checksum use:
+
+```bash
+python configure.py --skip-checksum
+or
+python configure.py -s
 ```
 
 ## Project Structure
@@ -109,7 +122,23 @@ The project is divided among the following directories:
 
 When you build the executable, the following directories will be created:
 
-* `asm` - Disassembled assembly code from the elf.
-* `assets`- Binary data extracted from the elf.
-* `obj` - Compiled object files.
-* `out` - Compiled executables.
+* `asm` - Disassembled assembly code and binary data extracted from the elf.
+* `build` - Compiled object files and executables.
+
+## Notes
+### Purpose of the setup
+This setup was made in mind to comprehend gameplay features like the psycological profile, the function of many of the game puzzles and decompile the libraries used by the game. Sadly symbols are limited to mostly engine related elements.
+
+### Issues setting up the setup
+You are required to have Python installed however you could run into an issue related to the Python packages required to compile the game, in order to fix it use a Python's virtual environments. After using the command below execute the Quickstart.sh script again or manually install Python packages as previously indicated above.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+In case of running into the error `Permission Denied` you should run this command in the root folder:
+
+```bash
+chmod -R 777 ./
+```
