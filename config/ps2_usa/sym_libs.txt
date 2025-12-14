@@ -1,0 +1,1979 @@
+//////////////////////////////////////////////////////////////////////////
+///////////////////////////////Zlib Library///////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+// src/SH1R/code/Common/ZLib/inflate.c
+inflateInit2_							= 0x0029B2E8;
+updatewindow							= 0x0029B468;
+inflate									= 0x0029B5C0;
+inflateEnd								= 0x0029D040;
+inflateInit_							= 0x0029D0C0;
+
+
+// src/SH1R/code/Common/ZLib/inftrees.c
+inflate_table							= 0x0029D0E8;
+
+
+// src/SH1R/code/Common/ZLib/adler32.c
+adler32									= 0x002DCAE8;
+
+
+// src/SH1R/code/Common/ZLib/crc32.c
+crc32_little							= 0x002DCE40;
+crc32									= 0x002DD2D0;
+
+
+// src/SH1R/code/Common/ZLib/inffast.c
+inflate_fast							= 0x002DD300;
+
+// SH1R/code/Common/ZLib/zutil.c
+zcalloc                                 = 0x0029D728;
+zcfree                                  = 0x0029D748;
+
+
+//////////////////////////////////////////////////////////////////////////
+///////////////////////////////JPEG Library///////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+// TODO: check how to deal with the duplicate functions
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapimin.c
+default_decompress_parms				= 0x0028fdf8;
+jpeg_CreateDecompress					= 0x00290018;
+jpeg_destroy_decompress					= 0x00290160;
+jpeg_read_header						= 0x00290180;
+jpeg_finish_decompress					= 0x00290248;
+jpeg_consume_input						= 0x00290368;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapistd.cjpeg_start_decompress					= 0x00290470;
+jpeg_read_scanlines						= 0x002905d0;
+output_pass_setup						= 0x002906e0;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdinput.cinitial_setup							= 0x00290800;
+per_scan_setup							= 0x00290ad0;
+//start_input_pass						= 0x00290cf8; // allow_duplicated:True
+jinit_input_controller					= 0x00290ee0;
+consume_markers							= 0x00290f58;
+finish_input_pass						= 0x00291078;
+reset_input_controller					= 0x00291090;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmarker.cget_sof									= 0x002910f8;
+get_sos									= 0x00291540;
+get_dht									= 0x00291928;
+get_dqt									= 0x00291d90;
+get_dri									= 0x002920e0;
+examine_app0							= 0x00292258;
+get_interesting_appn					= 0x00292570;
+next_marker								= 0x00292848;
+read_markers							= 0x002929e0;
+jpeg_resync_to_restart					= 0x00292f50;
+jinit_marker_reader						= 0x002930f0;
+skip_variable							= 0x002931b8;
+read_restart_marker						= 0x002932d0;
+reset_marker_reader						= 0x00293390;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmaster.cjpeg_calc_output_dimensions				= 0x002933b8;
+master_selection						= 0x00293788;
+prepare_for_output_pass					= 0x00293c60;
+jinit_master_decompress					= 0x00293e58;
+finish_output_pass						= 0x00293eb8;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmerge.c//build_ycc_rgb_table						= 0x00293f00; // allow_duplicated:True
+h2v1_merged_upsample					= 0x00294038;
+h2v2_merged_upsample					= 0x00294208;
+jinit_merged_upsampler					= 0x00294498;
+start_pass_merged_upsample				= 0x00294560;
+merged_2v_upsample						= 0x00294578;
+merged_1v_upsample						= 0x00294690;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdphuff.cstart_pass_phuff_decoder				= 0x002946f0;
+decode_mcu_DC_first						= 0x00294a18;
+decode_mcu_AC_first						= 0x00294d58;
+decode_mcu_DC_refine					= 0x002950b8;
+decode_mcu_AC_refine					= 0x00295290;
+jinit_phuff_decoder						= 0x00295808;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdpostct.cjinit_d_post_controller					= 0x002958d8;	
+start_pass_dpost						= 0x002959d0;
+post_process_1pass						= 0x00295b08;
+post_process_prepass					= 0x00295bb0;	
+post_process_2pass						= 0x00295cc0;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdsample.ch2v2_fancy_upsample						= 0x00295dd0;
+jinit_upsampler							= 0x00295f78;
+start_pass_upsample						= 0x00296248;
+sep_upsample							= 0x00296260;
+fullsize_upsample						= 0x002963f0;
+noop_upsample							= 0x002963f8;
+int_upsample							= 0x00296400;
+h2v1_upsample							= 0x00296528;
+h2v2_upsample							= 0x002965a8;
+h2v1_fancy_upsample						= 0x00296680;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jerror.cjpeg_std_error							= 0x00296770;
+error_exit								= 0x002967e0;
+output_message							= 0x00296810;
+emit_message							= 0x00296838;
+format_message							= 0x002968b0;
+reset_error_mgr							= 0x002969c8;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemmgr.calloc_small								= 0x002969e0;
+alloc_sarray							= 0x00296bf8;
+alloc_barray							= 0x00296e28;
+realize_virt_arrays						= 0x00297060;
+do_sarray_io							= 0x00297380;
+do_barray_io							= 0x002974e0;
+access_virt_sarray						= 0x00297640;
+access_virt_barray						= 0x00297870;
+free_pool								= 0x00297aa8;
+jinit_memory_mgr						= 0x00297c48;
+alloc_large								= 0x00297e18;
+request_virt_sarray						= 0x00297f58;
+request_virt_barray						= 0x00298028;
+self_destruct							= 0x002980f8;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemnobs.cjpeg_get_small							= 0x00298160;
+jpeg_free_small							= 0x00298180;
+jpeg_get_large							= 0x002981a0;
+jpeg_free_large							= 0x002981c0;
+jpeg_mem_available						= 0x002981e0;
+jpeg_open_backing_store					= 0x002981e8;
+jpeg_mem_init							= 0x00298220;
+jpeg_mem_term							= 0x00298228;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant1.cselect_ncolors							= 0x00298230;
+create_colormap							= 0x002983e0;
+create_colorindex						= 0x00298630;
+create_odither_tables					= 0x00298870;
+quantize_fs_dither						= 0x00298a60;
+start_pass_1_quant						= 0x00298c88;
+jinit_1pass_quantizer					= 0x00298e48;
+color_quantize							= 0x00298fa8;
+color_quantize3							= 0x00299058;
+quantize_ord_dither						= 0x00299108;
+quantize3_ord_dither					= 0x00299260;
+finish_pass_1_quant						= 0x002993b0;
+new_color_map_1_quant					= 0x002993b8;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant2.cupdate_box								= 0x002993f0;
+median_cut								= 0x00299900;
+compute_color							= 0x00299b28;
+find_nearby_colors						= 0x00299d88;
+fill_inverse_cmap						= 0x0029a078;
+pass2_fs_dither							= 0x0029a368;
+start_pass_2_quant						= 0x0029a6d8;
+jinit_2pass_quantizer					= 0x0029a948;
+prescan_quantize						= 0x0029abf0;
+pass2_no_dither							= 0x0029ac98;
+finish_pass1							= 0x0029adc0;
+finish_pass2							= 0x0029aee0;
+new_color_map_2_quant					= 0x0029aee8;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jutils.cjdiv_round_up							= 0x0029aef8;
+jround_up								= 0x0029af18;
+jcopy_sample_rows						= 0x0029af48;
+jcopy_block_row							= 0x0029afc0;
+jzero_far								= 0x0029afe8;
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdatasrc_rw.cjpeg_RW_src								= 0x0029b008;
+init_source								= 0x0029b0c8;
+fill_input_buffer						= 0x0029b0d8;
+skip_input_data							= 0x0029b198;
+term_source								= 0x0029b2e0;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jcomapi.c
+jpeg_alloc_quant_table					= 0x002d6ba0;
+jpeg_alloc_huff_table					= 0x002d6bd0;
+jpeg_abort						        = 0x002d6c00;
+jpeg_destroy							= 0x002d6c78;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcoefct.c
+decompress_onepass						= 0x002d6cb8;
+consume_data							= 0x002d6fe8;
+decompress_data							= 0x002d7260;
+smoothing_ok							= 0x002d74b0;
+decompress_smooth_data					= 0x002d7600;
+jinit_d_coef_controller					= 0x002d7e38;
+//start_input_pass						= 0x002d7fe8; // allow_duplicated:True
+start_output_pass						= 0x002d8038;
+dummy_consume_data						= 0x002d80a8;
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcolor.c
+//build_ycc_rgb_table						= 0x002d80b0; // allow_duplicated:True
+jinit_color_deconverter					= 0x002d81e8;
+ycc_rgb_convert							= 0x002d8458;
+null_convert							= 0x002d85b8;
+grayscale_convert						= 0x002d8650;
+gray_rgb_convert 						= 0x002d8680;
+ycck_cmyk_convert						= 0x002d86f0;
+start_pass_dcolor						= 0x002d8878;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jddctmgr.c
+start_pass       						= 0x002d8880;
+jinit_inverse_dct						= 0x002d8c20;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdhuff.c
+start_pass_huff_decoder					= 0x002d8ce8;
+jpeg_make_d_derived_tbl					= 0x002d8e90;
+jpeg_huff_decode						= 0x002d9268;
+decode_mcu								= 0x002d9658;
+jinit_huff_decoder						= 0x002da388;
+jpeg_fill_bit_buffer					= 0x002da3f8;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmainct.c
+make_funny_pointers						= 0x002da5a0;
+set_wraparound_pointers					= 0x002da710;
+process_data_context_main				= 0x002da840;
+jinit_d_main_controller					= 0x002daae8;
+start_pass_main							= 0x002dad10;
+process_data_simple_main				= 0x002dadb8;
+process_data_crank_post					= 0x002dae70;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctflt.c
+jpeg_idct_float							= 0x002daea8;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctfst.c
+jpeg_idct_ifast							= 0x002db3b8;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctint.c
+jpeg_idct_islow							= 0x002db980;
+
+
+
+// src/SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctred.c
+jpeg_idct_4x4							= 0x002dc1d0;
+jpeg_idct_2x2							= 0x002dc770;
+jpeg_idct_1x1							= 0x002dcaa8;
+
+
+//////////////////////////////////////////////////////////////////////////
+///////////////////////////////FMOD Library///////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod.cpp
+FMOD_Memory_Initialize					= 0x0039c308;
+FMOD_System_Create						= 0x0039c478;
+FMOD_Sound_GetSyncPoint					= 0x0039c6f0;
+FMOD_Sound_GetSyncPointInfo				= 0x0039c720;
+FMOD_Channel_GetCurrentSound			= 0x0039c968;
+FMOD_Channel_GetUserData				= 0x0039c9e8;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_systemi.cpp
+updateStreams__Q24FMOD7SystemIFv                                                        = 0x0039ce10;
+updateChannels__Q24FMOD7SystemIFi														= 0x0039cf70;
+updateSoundGroups__Q24FMOD7SystemIFi													= 0x0039d830;
+findChannel__Q24FMOD7SystemIF17FMOD_CHANNELINDEXPQ24FMOD6SoundIPPQ24FMOD8ChannelI       = 0x0039dac0;
+findChannel__Q24FMOD7SystemIF17FMOD_CHANNELINDEXPQ24FMOD4DSPIPPQ24FMOD8ChannelI			= 0x0039de60;
+createSample__Q24FMOD7SystemIFUiP21FMOD_CODEC_WAVEFORMATPPQ24FMOD6Sample				= 0x0039e018;
+createSoundInternal__Q24FMOD7SystemIFPCcUiP22FMOD_CREATESOUNDEXINFObPPQ24FMOD6SoundI	= 0x0039e5f0;
+sortSpeakerList__Q24FMOD7SystemIFv														= 0x003a0f68;
+//__ct__Q24FMOD7SystemIFv																= 0x003a10c8;
+init__Q24FMOD7SystemIFiUiPv																= 0x003a2220;
+closeEx__Q24FMOD7SystemIFb																= 0x003a2770;
+update__Q24FMOD7SystemIFv																= 0x003a2ac8;
+set3DSpeakerPosition__Q24FMOD7SystemIF12FMOD_SPEAKERffb									= 0x003a30b0;
+createSound__Q24FMOD7SystemIFPCcUiP22FMOD_CREATESOUNDEXINFOPPQ24FMOD6SoundI				= 0x003a3218;
+playSound__Q24FMOD7SystemIF17FMOD_CHANNELINDEXPQ24FMOD6SoundIbPPQ24FMOD8ChannelI		= 0x003a3a00;
+getInstance__Q24FMOD7SystemIFUiPPQ24FMOD7SystemI										= 0x003a40a8;
+validate__Q24FMOD7SystemIFPQ24FMOD6SystemPPQ24FMOD7SystemI								= 0x003a4100;
+streamThread__Q24FMOD7SystemIFPv														= 0x003a4168;
+getHardwareChannels__Q24FMOD7SystemIFPiPiPi												= 0x003a41a8;
+getDSPBufferSize__Q24FMOD7SystemIFPUiPi													= 0x003a42b8;
+getAdvancedSettings__Q24FMOD7SystemIFP21FMOD_ADVANCEDSETTINGS							= 0x003a4378;
+set3DNumListeners__Q24FMOD7SystemIFi													= 0x003a4510;
+get3DSettings__Q24FMOD7SystemIFPfPfPf													= 0x003a4620;
+createStream__Q24FMOD7SystemIFPCcUiP22FMOD_CREATESOUNDEXINFOPPQ24FMOD6SoundI			= 0x003a4680;
+createDSPByType__Q24FMOD7SystemIF13FMOD_DSP_TYPEPPQ24FMOD4DSPI							= 0x003a46c0;
+createDSPByPlugin__Q24FMOD7SystemIFUiPPQ24FMOD4DSPI										= 0x003a46c8;
+createSoundGroup__Q24FMOD7SystemIFPCcPPQ24FMOD11SoundGroupI								= 0x003a4808;
+playDSP__Q24FMOD7SystemIF17FMOD_CHANNELINDEXPQ24FMOD4DSPIbPPQ24FMOD8ChannelI			= 0x003a48f8;
+getGlobals__Q24FMOD7SystemIFPPQ24FMOD6Global											= 0x003a4bb0;
+
+
+//getReverbProperties__Q24FMOD7SystemIFP22FMOD_REVERB_PROPERTIES							= 0x;
+//setUpPlugins__Q24FMOD7SystemIFv
+//release__Q24FMOD7SystemIFv
+//setOutput__Q24FMOD7SystemIF15FMOD_OUTPUTTYPE
+//setSpeakerMode__Q24FMOD7SystemIF16FMOD_SPEAKERMODE
+//getNumPlugins__Q24FMOD7SystemIF15FMOD_PLUGINTYPEPi
+//getPluginHandle__Q24FMOD7SystemIF15FMOD_PLUGINTYPEiPUi
+//getPluginInfo__Q24FMOD7SystemIFUiP15FMOD_PLUGINTYPEPciPUi
+//set3DSettings__Q24FMOD7SystemIFfff
+//set3DListenerAttributes__Q24FMOD7SystemIFiPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTOR
+//get3DNumListeners__Q24FMOD7SystemIFPi
+//get3DListenerAttributes__Q24FMOD7SystemIFiP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTOR
+//createDSP__Q24FMOD7SystemIFP20FMOD_DSP_DESCRIPTIONPPQ24FMOD4DSPI
+//createChannelGroupInternal__Q24FMOD7SystemIFPCcPPQ24FMOD13ChannelGroupIbb
+//createChannelGroup__Q24FMOD7SystemIFPCcPPQ24FMOD13ChannelGroupI
+//getChannel__Q24FMOD7SystemIFiPPQ24FMOD8ChannelI
+//getMasterChannelGroup__Q24FMOD7SystemIFPPQ24FMOD13ChannelGroupI
+//createReverb__Q24FMOD7SystemIFPPQ24FMOD7ReverbI
+//setReverbProperties__Q24FMOD7SystemIFPC22FMOD_REVERB_PROPERTIESb
+//getDSPClock__Q24FMOD7SystemIFPUiPUi
+//stopSound__Q24FMOD7SystemIFPQ24FMOD6SoundI
+//getListenerObject__Q24FMOD7SystemIFiPPQ24FMOD8Listener
+//createFile__Q24FMOD7SystemIFPPQ24FMOD4Fileb
+//getMemoryUsed__Q24FMOD7SystemIFPQ24FMOD13MemoryTracker
+//getMemoryUsedImpl__Q24FMOD7SystemIFPQ24FMOD13MemoryTracker
+//getMemoryUsed__Q24FMOD17SpeakerLevelsPoolFPQ24FMOD13MemoryTracker
+//getMemoryUsed__Q24FMOD7ReverbIFPQ24FMOD13MemoryTracker
+//__dt__Q24FMOD7SystemIFv
+//callback__Q24FMOD6ThreadFPv
+
+
+// src/SH1R/Code/game/libs/FMOD/ps2/src/fmod_output_ps2.cpp
+stop__Q24FMOD12OutputPolledFv	= 0x003a4e58;
+// 003a4eb0 is the equivalent of getDescriptionEx__Q24FMOD16OutputRevolutionFv
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_file.cpp
+getFileThread__Q24FMOD4FileFv								= 0x003a6658;
+open__Q24FMOD4FileFPCcUibPCc								= 0x003a68f8;
+flip__Q24FMOD4FileFb										= 0x003a6d00;
+//FMOD_File_SetDiskBusy										= 0x;
+enableDoubleBuffer__Q24FMOD4FileFUiPv						= 0x003a7c40;
+fileThreadFunc__4FMODFPv									= 0x003a7e80;
+threadFunc__Q24FMOD10FileThreadFv							= 0x003a7ea0;
+//__ct__Q24FMOD4FileFv										= 0x003a7f60;
+init__Q24FMOD4FileFUii										= 0x003a7fa8;
+//shutDown__Q24FMOD4FileFv									= 0x;
+//close__Q24FMOD4FileFv										= 0x;
+cancel__Q24FMOD4FileFv										= 0x003a8040;
+//reallyCancel__Q24FMOD4FileFv								= 0x;
+//seekAndReset__Q24FMOD4FileFv								= 0x;
+//checkBufferedStatus__Q24FMOD4FileFv						= 0x;
+//read__Q24FMOD4FileFPvUiUiPUi								= 0x;
+//seek__Q24FMOD4FileFii										= 0x;
+tell__Q24FMOD4FileFPUi										= 0x003a8080;
+//setStartOffset__Q24FMOD4FileFUi							= 0x;
+//setName__Q24FMOD4FileFPc									= 0x;
+//getMemoryUsedImpl__Q24FMOD4FileFPQ24FMOD13MemoryTracker	= 0x;
+//__sinit_\fmod_file_cpp									= 0x;
+
+//__ct__Q24FMOD10FileThreadFv
+//init__Q24FMOD10FileThreadFib
+//release__Q24FMOD10FileThreadFv
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_string.cpp
+//FMOD_strlen
+//FMOD_strcpy
+FMOD_strncpy	= 0x003a9828;
+//FMOD_strcat
+//FMOD_strncat
+//FMOD_strupr
+//FMOD_strcmp
+//FMOD_strncmp
+//FMOD_stricmp
+//FMOD_strnicmp
+//FMOD_memcmp
+//FMOD_memmove
+//FMOD_strdup
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_thread.cpp
+//callback__Q24FMOD6ThreadFPv											= 0x;
+//threadFunc__Q24FMOD6ThreadFv										= 0x;
+//__ct__Q24FMOD6ThreadFv												= 0x;
+initThread__Q24FMOD6ThreadFPCcPFPv_vPvQ34FMOD6Thread8PRIORITYPvibi	= 0x003aa198;
+//closeThread__Q24FMOD6ThreadFv										= 0x;
+//wakeupThread__Q24FMOD6ThreadFb										= 0x;
+//getMemoryUsedImpl__Q24FMOD6ThreadFPQ24FMOD13MemoryTracker			= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_channel.cpp
+//stop__Q24FMOD7ChannelFv																		= 0x;
+//setPaused__Q24FMOD7ChannelFb																= 0x;
+//getPaused__Q24FMOD7ChannelFPb																= 0x;
+//setVolume__Q24FMOD7ChannelFf																= 0x;
+//setFrequency__Q24FMOD7ChannelFf																= 0x;
+//setPan__Q24FMOD7ChannelFf																	= 0x;
+//setDelay__Q24FMOD7ChannelF14FMOD_DELAYTYPEUiUi												= 0x;
+//setSpeakerMix__Q24FMOD7ChannelFffffffff														= 0x;
+//setInputChannelMix__Q24FMOD7ChannelFPfi														= 0x;
+//setMute__Q24FMOD7ChannelFb																	= 0x;
+//setPosition__Q24FMOD7ChannelFUiUi															= 0x;
+//getPosition__Q24FMOD7ChannelFPUiUi															= 0x;
+//setReverbProperties__Q24FMOD7ChannelFPC29FMOD_REVERB_CHANNELPROPERTIES						= 0x;
+//getReverbProperties__Q24FMOD7ChannelFP29FMOD_REVERB_CHANNELPROPERTIES						= 0x;
+setChannelGroup__Q24FMOD7ChannelFPQ24FMOD12ChannelGroup										= 0x003ac468;
+//setCallback__Q24FMOD7ChannelFPFP12FMOD_CHANNEL25FMOD_CHANNEL_CALLBACKTYPEPvPv_11FMOD_RESULT	= 0x;
+//set3DAttributes__Q24FMOD7ChannelFPC11FMOD_VECTORPC11FMOD_VECTOR								= 0x;
+//set3DMinMaxDistance__Q24FMOD7ChannelFff														= 0x;
+//set3DConeSettings__Q24FMOD7ChannelFfff														= 0x;
+//set3DConeOrientation__Q24FMOD7ChannelFP11FMOD_VECTOR										= 0x;
+//set3DSpread__Q24FMOD7ChannelFf																= 0x;
+//set3DPanLevel__Q24FMOD7ChannelFf															= 0x;
+//set3DDopplerLevel__Q24FMOD7ChannelFf														= 0x;
+isPlaying__Q24FMOD7ChannelFPb																= 0x003ac778;
+//getAudibility__Q24FMOD7ChannelFPf															= 0x;
+//getCurrentSound__Q24FMOD7ChannelFPPQ24FMOD5Sound											= 0x;
+//setMode__Q24FMOD7ChannelFUi																	= 0x;
+//getMode__Q24FMOD7ChannelFPUi																= 0x;
+//setLoopCount__Q24FMOD7ChannelFi																= 0x;
+//setUserData__Q24FMOD7ChannelFPv																= 0x;
+//getUserData__Q24FMOD7ChannelFPPv															= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_system.cpp
+release__Q24FMOD6SystemFv																				= 0x003adc78;
+getSoftwareFormat__Q24FMOD6SystemFPiP17FMOD_SOUND_FORMATPiPiP18FMOD_DSP_RESAMPLERPi						= 0x003add00;
+getDSPBufferSize__Q24FMOD6SystemFPUiPi																	= 0x003ade30;
+//getAdvancedSettings__Q24FMOD6SystemFP21FMOD_ADVANCEDSETTINGS											= 0x;
+getSpeakerMode__Q24FMOD6SystemFP16FMOD_SPEAKERMODE														= 0x003adfc8;
+//getNumPlugins__Q24FMOD6SystemF15FMOD_PLUGINTYPEPi														= 0x;
+//getPluginHandle__Q24FMOD6SystemF15FMOD_PLUGINTYPEiPUi													= 0x;
+//getPluginInfo__Q24FMOD6SystemFUiP15FMOD_PLUGINTYPEPciPUi												= 0x;
+//createDSPByPlugin__Q24FMOD6SystemFUiPPQ24FMOD3DSP														= 0x;
+init__Q24FMOD6SystemFiUiPv																				= 0x003ae1d0;
+//update__Q24FMOD6SystemFv																				= 0x;
+//set3DSettings__Q24FMOD6SystemFfff																		= 0x;
+//get3DSettings__Q24FMOD6SystemFPfPfPf																	= 0x;
+//set3DNumListeners__Q24FMOD6SystemFi																		= 0x;
+//get3DNumListeners__Q24FMOD6SystemFPi																	= 0x;
+//set3DListenerAttributes__Q24FMOD6SystemFiPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTOR	= 0x;
+//get3DListenerAttributes__Q24FMOD6SystemFiP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTOR		= 0x;
+//getHardwareChannels__Q24FMOD6SystemFPiPiPi																= 0x;
+//createSound__Q24FMOD6SystemFPCcUiP22FMOD_CREATESOUNDEXINFOPPQ24FMOD5Sound								= 0x;
+//createStream__Q24FMOD6SystemFPCcUiP22FMOD_CREATESOUNDEXINFOPPQ24FMOD5Sound								= 0x;
+//createDSPByType__Q24FMOD6SystemF13FMOD_DSP_TYPEPPQ24FMOD3DSP											= 0x;
+//createChannelGroup__Q24FMOD6SystemFPCcPPQ24FMOD12ChannelGroup											= 0x;
+//createReverb__Q24FMOD6SystemFPPQ24FMOD6Reverb															= 0x;
+playSound__Q24FMOD6SystemF17FMOD_CHANNELINDEXPQ24FMOD5SoundbPPQ24FMOD7Channel							= 0x003ae7c8;
+//playDSP__Q24FMOD6SystemF17FMOD_CHANNELINDEXPQ24FMOD3DSPbPPQ24FMOD7Channel								= 0x;
+//getChannel__Q24FMOD6SystemFiPPQ24FMOD7Channel															= 0x;
+//setReverbProperties__Q24FMOD6SystemFPC22FMOD_REVERB_PROPERTIES											= 0x;
+//getReverbProperties__Q24FMOD6SystemFP22FMOD_REVERB_PROPERTIES											= 0x;
+//setReverbAmbientProperties__Q24FMOD6SystemFP22FMOD_REVERB_PROPERTIES									= 0x;
+//getReverbAmbientProperties__Q24FMOD6SystemFP22FMOD_REVERB_PROPERTIES									= 0x;
+//getDSPClock__Q24FMOD6SystemFPUiPUi																		= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_channeli.cpp
+//setDefaults__Q24FMOD8ChannelIFv																	= 0x;
+//referenceStamp__Q24FMOD8ChannelIFb																= 0x;
+//updatePosition__Q24FMOD8ChannelIFv																= 0x;
+//forceVirtual__Q24FMOD8ChannelIFb																= 0x;
+//getChannelInfo__Q24FMOD8ChannelIFPQ24FMOD17FMOD_CHANNEL_INFO									= 0x;
+//setChannelInfo__Q24FMOD8ChannelIFPQ24FMOD17FMOD_CHANNEL_INFO									= 0x;
+//getRealChannel__Q24FMOD8ChannelIFPPQ24FMOD11ChannelRealPi										= 0x;
+//calcVolumeAndPitchFor3D__Q24FMOD8ChannelIFi														= 0x;
+//__ct__Q24FMOD8ChannelIFv																		= 0x;
+//__ct__Q24FMOD8ChannelIFiPQ24FMOD7SystemI														= 0x;
+//init__Q24FMOD8ChannelIFv																		= 0x;
+//play__Q24FMOD8ChannelIFPQ24FMOD6SoundIbbb														= 0x;
+//play__Q24FMOD8ChannelIFPQ24FMOD4DSPIbbb															= 0x;
+//alloc__Q24FMOD8ChannelIFPQ24FMOD6SoundIb														= 0x;
+//alloc__Q24FMOD8ChannelIFPQ24FMOD4DSPIb															= 0x;
+//updateSyncPoints__Q24FMOD8ChannelIFb															= 0x;
+//update__Q24FMOD8ChannelIFib																		= 0x;
+//stop__Q24FMOD8ChannelIFv																		= 0x;
+//stopEx__Q24FMOD8ChannelIFUi																		= 0x;
+//setPaused__Q24FMOD8ChannelIFb																	= 0x;
+//getPaused__Q24FMOD8ChannelIFPb																	= 0x;
+//setVolume__Q24FMOD8ChannelIFfb																	= 0x;
+//getVolume__Q24FMOD8ChannelIFPf																	= 0x;
+//setFrequency__Q24FMOD8ChannelIFf																= 0x;
+//getFrequency__Q24FMOD8ChannelIFPf																= 0x;
+//setPan__Q24FMOD8ChannelIFfb																		= 0x;
+//setDelay__Q24FMOD8ChannelIF14FMOD_DELAYTYPEUiUi													= 0x;
+//setSpeakerMix__Q24FMOD8ChannelIFffffffffb														= 0x;
+//setSpeakerLevels__Q24FMOD8ChannelIF12FMOD_SPEAKERPfib											= 0x;
+//getSpeakerLevels__Q24FMOD8ChannelIF12FMOD_SPEAKERPfi											= 0x;
+//setInputChannelMix__Q24FMOD8ChannelIFPfi														= 0x;
+//setMute__Q24FMOD8ChannelIFb																		= 0x;
+//set3DAttributes__Q24FMOD8ChannelIFPC11FMOD_VECTORPC11FMOD_VECTOR								= 0x;
+//set3DMinMaxDistance__Q24FMOD8ChannelIFff														= 0x;
+//set3DConeSettings__Q24FMOD8ChannelIFfff															= 0x;
+//set3DConeOrientation__Q24FMOD8ChannelIFP11FMOD_VECTOR											= 0x;
+//set3DOcclusionInternal__Q24FMOD8ChannelIFffb													= 0x;
+//get3DOcclusion__Q24FMOD8ChannelIFPfPf															= 0x;
+//set3DSpread__Q24FMOD8ChannelIFf																	= 0x;
+//set3DPanLevel__Q24FMOD8ChannelIFf																= 0x;
+//set3DDopplerLevel__Q24FMOD8ChannelIFf															= 0x;
+//setReverbProperties__Q24FMOD8ChannelIFPC29FMOD_REVERB_CHANNELPROPERTIES							= 0x;
+//getReverbProperties__Q24FMOD8ChannelIFP29FMOD_REVERB_CHANNELPROPERTIES							= 0x;
+setChannelGroupInternal__Q24FMOD8ChannelIFPQ24FMOD13ChannelGroupIb								= 0x003becc8;
+validate__Q24FMOD8ChannelIFPQ24FMOD7ChannelPPQ24FMOD8ChannelI									= 0x003c0730;
+setChannelGroup__Q24FMOD8ChannelIFPQ24FMOD13ChannelGroupI										= 0x003c12b8;
+//isPlaying__Q24FMOD8ChannelIFPb																	= 0x;
+//isVirtual__Q24FMOD8ChannelIFPb																	= 0x;
+//getAudibility__Q24FMOD8ChannelIFPf																= 0x;
+getCurrentSound__Q24FMOD8ChannelIFPPQ24FMOD6SoundI												= 0x003c1390;
+//setCallback__Q24FMOD8ChannelIFPFP12FMOD_CHANNEL25FMOD_CHANNEL_CALLBACKTYPEPvPv_11FMOD_RESULT	= 0x;
+//setPosition__Q24FMOD8ChannelIFUiUi																= 0x;
+//getPosition__Q24FMOD8ChannelIFPUiUi																= 0x;
+//addDSPChain__Q24FMOD8ChannelIFPQ24FMOD4DSPI														= 0x;
+//setMode__Q24FMOD8ChannelIFUi																	= 0x;
+//getMode__Q24FMOD8ChannelIFPUi																	= 0x;
+//setLoopCount__Q24FMOD8ChannelIFi																= 0x;
+//setLoopPoints__Q24FMOD8ChannelIFUiUiUiUi														= 0x;
+//getLoopPoints__Q24FMOD8ChannelIFPUiUiPUiUi														= 0x;
+//setUserData__Q24FMOD8ChannelIFPv																= 0x;
+//getUserData__Q24FMOD8ChannelIFPPv																= 0x;
+//setControllerSpeaker__Q24FMOD8ChannelIFUi														= 0x;
+//getMemoryUsed__Q24FMOD8ChannelIFPQ24FMOD13MemoryTracker											= 0x;
+//getMemoryUsedImpl__Q24FMOD8ChannelIFPQ24FMOD13MemoryTracker										= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_metadata.cpp
+//init__Q24FMOD7TagNodeF12FMOD_TAGTYPEPCcPvUi16FMOD_TAGDATATYPE
+//release__Q24FMOD7TagNodeFv
+//update__Q24FMOD7TagNodeFPvUi
+//release__Q24FMOD8MetadataFv
+getTag__Q24FMOD8MetadataFPCciP8FMOD_TAG									= 0x003c1ca8;
+addTag__Q24FMOD8MetadataF12FMOD_TAGTYPEPCcPvUi16FMOD_TAGDATATYPEb		= 0x003c2058;
+getNumTags__Q24FMOD8MetadataFPiPi										= 0x003c2318;
+//add__Q24FMOD8MetadataFPQ24FMOD8Metadata
+//addTag__Q24FMOD8MetadataFPQ24FMOD7TagNode
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_sound_stream.cpp
+//__ct__Q24FMOD6StreamFv
+fill__Q24FMOD6StreamFUiUiPUib								= 0x003c5ba0;
+setPosition__Q24FMOD6StreamFUiUi							= 0x003c61c8;
+flush__Q24FMOD6StreamFv										= 0x003c6520;
+getPosition__Q24FMOD6StreamFPUiUi							= 0x003c65c0;
+//setLoopCount__Q24FMOD6StreamFi
+//getMemoryUsed__Q24FMOD6SoundIFPQ24FMOD13MemoryTracker
+//isStream__Q24FMOD6StreamFv
+//__ct__Q24FMOD11SoundGroupIFv
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_reverbi.cpp
+//__ct__Q24FMOD7ReverbIFv																			= 0x;
+//validate__Q24FMOD7ReverbIFPQ24FMOD6ReverbPPQ24FMOD7ReverbI										= 0x;
+//init__Q24FMOD7ReverbIFPQ24FMOD7SystemIbQ24FMOD16FMOD_REVERB_MODE								= 0x;
+//release__Q24FMOD7ReverbIFb																		= 0x;
+//getChanProperties__Q24FMOD7ReverbIFiiP29FMOD_REVERB_CHANNELPROPERTIESPPQ24FMOD14DSPConnectionI	= 0x;
+//setChanProperties__Q24FMOD7ReverbIFiiPC29FMOD_REVERB_CHANNELPROPERTIESPQ24FMOD14DSPConnectionI	= 0x;
+//resetChanProperties__Q24FMOD7ReverbIFii															= 0x;
+//resetConnectionPointer__Q24FMOD7ReverbIFii														= 0x;
+set3DAttributes__Q24FMOD7ReverbIFPC11FMOD_VECTORff												= 0x003c4208;
+//get3DAttributes__Q24FMOD7ReverbIFP11FMOD_VECTORPfPf												= 0x;
+//setProperties__Q24FMOD7ReverbIFPC22FMOD_REVERB_PROPERTIES										= 0x;
+//getProperties__Q24FMOD7ReverbIFP22FMOD_REVERB_PROPERTIES										= 0x;
+//setActive__Q24FMOD7ReverbIFb																	= 0x;
+//getActive__Q24FMOD7ReverbIFPb																	= 0x;
+//getMemoryUsedImpl__Q24FMOD7ReverbIFPQ24FMOD13MemoryTracker										= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_sound_sample.cpp
+//__ct__Q24FMOD6SampleFv										= 0x;
+//lock__Q24FMOD6SampleFUiUiPPvPPvPUiPUi						= 0x;
+//lockInternal__Q24FMOD6SampleFUiUiPPvPPvPUiPUi				= 0x;
+unlock__Q24FMOD6SampleFPvPvUiUi								= 0x003c4da0;
+//unlockInternal__Q24FMOD6SampleFPvPvUiUi						= 0x;
+//release__Q24FMOD6SampleFb									= 0x;
+setDefaults__Q24FMOD6SampleFfffi							= 0x003c5700;
+//setVariations__Q24FMOD6SampleFfff							= 0x;
+//set3DMinMaxDistance__Q24FMOD6SampleFff						= 0x;
+//set3DConeSettings__Q24FMOD6SampleFfff						= 0x;
+//setMode__Q24FMOD6SampleFUi									= 0x;
+//setLoopCount__Q24FMOD6SampleFi								= 0x;
+//setLoopPoints__Q24FMOD6SampleFUiUiUiUi						= 0x;
+//getMemoryUsedImpl__Q24FMOD6SampleFPQ24FMOD13MemoryTracker	= 0x;
+//setBufferData__Q24FMOD6SampleFPv							= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_soundgroupi.cpp
+//__ct__Q24FMOD11SoundGroupIFv
+releaseInternal__Q24FMOD11SoundGroupIFv									= 0x003c6768;
+getNumPlaying__Q24FMOD11SoundGroupIFPi									= 0x003c6858;
+//getMemoryUsedImpl__Q24FMOD11SoundGroupIFPQ24FMOD13MemoryTracker
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_soundi.cpp
+//validate__Q24FMOD6SoundIFPQ24FMOD5SoundPPQ24FMOD6SoundI
+//__ct__Q24FMOD6SoundIFv
+//read__Q24FMOD6SoundIFUiUiPUi
+//clear__Q24FMOD6SoundIFUiUi
+//release__Q24FMOD6SoundIFb
+//getSystemObject__Q24FMOD6SoundIFPPQ24FMOD6System
+//lock__Q24FMOD6SoundIFUiUiPPvPPvPUiPUi
+//unlock__Q24FMOD6SoundIFPvPvUiUi
+//getDefaults__Q24FMOD6SoundIFPfPfPfPi
+//setVariations__Q24FMOD6SoundIFfff
+//set3DMinMaxDistance__Q24FMOD6SoundIFff
+//get3DMinMaxDistance__Q24FMOD6SoundIFPfPf
+//set3DConeSettings__Q24FMOD6SoundIFfff
+//get3DConeSettings__Q24FMOD6SoundIFPfPfPf
+//set3DCustomRolloff__Q24FMOD6SoundIFP11FMOD_VECTORi
+//get3DCustomRolloff__Q24FMOD6SoundIFPP11FMOD_VECTORPi
+setSubSound__Q24FMOD6SoundIFiPQ24FMOD6SoundI							= 0x003c77d8;
+getSubSound__Q24FMOD6SoundIFiPPQ24FMOD6SoundI							= 0x003c7d00;
+//setSubSoundSentence__Q24FMOD6SoundIFPii
+//getLength__Q24FMOD6SoundIFPUiUi
+//getFormat__Q24FMOD6SoundIFP15FMOD_SOUND_TYPEP17FMOD_SOUND_FORMATPiPi
+//getNumSubSounds__Q24FMOD6SoundIFPi
+getOpenState__Q24FMOD6SoundIFP14FMOD_OPENSTATEPUiPb						= 0x003c8588;
+//readData__Q24FMOD6SoundIFPvUiPUi
+//seekData__Q24FMOD6SoundIFUi
+setSoundGroup__Q24FMOD6SoundIFPQ24FMOD11SoundGroupI						= 0x003c89b8;
+//getSoundGroup__Q24FMOD6SoundIFPPQ24FMOD11SoundGroupI
+//getNumSyncPoints__Q24FMOD6SoundIFPi
+//getSyncPoint__Q24FMOD6SoundIFiPP14FMOD_SYNCPOINT
+//getSyncPointInfo__Q24FMOD6SoundIFP14FMOD_SYNCPOINTPciPUiUi
+addSyncPoint__Q24FMOD6SoundIFUiUiPCcPP14FMOD_SYNCPOINTib				= 0x003c8ce0;
+//deleteSyncPoint__Q24FMOD6SoundIFP14FMOD_SYNCPOINT
+setMode__Q24FMOD6SoundIFUi												= 0x003c9110;
+//getMode__Q24FMOD6SoundIFPUi
+//setLoopCount__Q24FMOD6SoundIFi
+//getLoopCount__Q24FMOD6SoundIFPi
+//setLoopPoints__Q24FMOD6SoundIFUiUiUiUi
+//getLoopPoints__Q24FMOD6SoundIFPUiUiPUiUi
+//setPosition__Q24FMOD6SoundIFUi
+//setPositionInternal__Q24FMOD6SoundIFUi
+//getPosition__Q24FMOD6SoundIFPUi
+//getMusicNumChannels__Q24FMOD6SoundIFPi
+//setMusicChannelVolume__Q24FMOD6SoundIFif
+//getMusicChannelVolume__Q24FMOD6SoundIFiPf
+//setUserData__Q24FMOD6SoundIFPv
+//getUserData__Q24FMOD6SoundIFPPv
+//setUserDataInternal__Q24FMOD6SoundIFPv
+//getUserDataInternal__Q24FMOD6SoundIFPPv
+//updateSubSound__Q24FMOD6SoundIFib
+syncPointFixIndicies__Q24FMOD6SoundIFv									= 0x003ca868;
+//getMemoryInfo__Q24FMOD6SoundIFUiUiPUiPUi
+//getMemoryUsedImpl__Q24FMOD6SoundIFPQ24FMOD13MemoryTracker
+seek__Q24FMOD6SoundIFiUi												= 0x003c9d18;
+setDefaults__Q24FMOD6SoundIFfffi										= 0x003c9de8;
+getVariations__Q24FMOD6SoundIFPfPfPf									= 0x003c9ec0;
+getName__Q24FMOD6SoundIFPci												= 0x003ca130;
+getNumTags__Q24FMOD6SoundIFPiPi											= 0x003ca208;
+getTag__Q24FMOD6SoundIFPCciP8FMOD_TAG									= 0x003ca268;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_codec.cpp
+//release__Q24FMOD5CodecFv
+//read__Q24FMOD5CodecFPvUiPUi
+//getMetadataFromFile__Q24FMOD5CodecFv
+//getMetadata__Q24FMOD4FileFPPQ24FMOD8Metadata
+//getLength__Q24FMOD5CodecFPUiUi
+//setPosition__Q24FMOD5CodecFiUiUi
+getPosition__Q24FMOD5CodecFPUiUi										= 0x003b19b0;
+//metaData__Q24FMOD5CodecF12FMOD_TAGTYPEPCcPvUi16FMOD_TAGDATATYPEb
+//getMemoryUsedImpl__Q24FMOD5CodecFPQ24FMOD13MemoryTracker
+//getMemoryUsed__Q24FMOD4FileFPQ24FMOD13MemoryTracker
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_codec_fsb.cpp
+getDescriptionEx__Q24FMOD8CodecFSBFv													= 0x003b1b68;
+//openInternal__Q24FMOD8CodecFSBFUiP22FMOD_CREATESOUNDEXINFO
+//closeInternal__Q24FMOD8CodecFSBFv
+readInternal__Q24FMOD8CodecFSBFPvUiPUi													= 0x003b3198;
+//setPositionInternal__Q24FMOD8CodecFSBFiUiUi
+//soundcreateInternal__Q24FMOD8CodecFSBFiP10FMOD_SOUND
+//getWaveFormatInternal__Q24FMOD8CodecFSBFiP21FMOD_CODEC_WAVEFORMAT
+//openCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEUiP22FMOD_CREATESOUNDEXINFO
+//closeCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE
+//readCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPvUiPUi
+//setPositionCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiUiUi
+getPositionCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPUiUi							= 0x003b3b48;
+soundcreateCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiP10FMOD_SOUND					= 0x003b3c60;
+getWaveFormatCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEiP21FMOD_CODEC_WAVEFORMAT	= 0x003b3f58;
+//resetCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE
+//canPointCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATE
+//getMemoryUsedCallback__Q24FMOD8CodecFSBFP16FMOD_CODEC_STATEPQ24FMOD13MemoryTracker
+//__sinit_\fmod_codec_fsb_cpp
+
+
+
+
+// src/SH1R/Code/game/libs/FMOD/ps2/src/fmod_os_misc.cpp
+//FMOD_OS_Memory_Alloc__Fi											= 0x;
+//FMOD_OS_Memory_Realloc__FPvi										= 0x;
+//FMOD_OS_Memory_Free__FPv											= 0x;
+//FMOD_OS_File_DriveStatus__Fv										= 0x;
+//FMOD_OS_File_Open__FPCcPciPUiPPv									= 0x;
+//FMOD_OS_File_Close__FPv												= 0x;
+//FMOD_OS_File_Cancel__FPv											= 0x;
+//FMOD_OS_File_AsyncRead__FP6GCFILEPviiPUi							= 0x;
+//FMOD_OS_File_Read__FPvPvUiPUi										= 0x;
+//FMOD_OS_File_Seek__FPvUi											= 0x;
+//FMOD_OS_Time_GetNs__FPUi											= 0x;
+//FMOD_OS_Time_GetMs__FPUi											= 0x;
+//FMOD_OS_Time_Sleep__FUi												= 0x;
+//FMOD_OS_Thread_GetCurrentID__FPUi									= 0x;
+//FMOD_OS_Thread_Create__FPCcPFPv_UiPv20FMOD_THREAD_PRIORITYPviPPv	= 0x;
+//FMOD_OS_Thread_Destroy__FPv											= 0x;
+FMOD_OS_CriticalSection_Create__FPP23FMOD_OS_CRITICALSECTIONb		= 0x003b5ed8;
+FMOD_OS_CriticalSection_Free__FP23FMOD_OS_CRITICALSECTION			= 0x003b5fb8;
+FMOD_OS_CriticalSection_Enter__FP23FMOD_OS_CRITICALSECTION			= 0x003b6030;
+FMOD_OS_CriticalSection_Leave__FP23FMOD_OS_CRITICALSECTION			= 0x003b6098;
+//FMOD_OS_Semaphore_Create__FPP17FMOD_OS_SEMAPHORE					= 0x;
+//FMOD_OS_Semaphore_Free__FP17FMOD_OS_SEMAPHORE						= 0x;
+//FMOD_OS_Semaphore_Wait__FP17FMOD_OS_SEMAPHORE						= 0x;
+//FMOD_OS_Semaphore_Signal__FP17FMOD_OS_SEMAPHOREb					= 0x;
+//FMOD_OS_Library_Free__FP15FMOD_OS_LIBRARY							= 0x;
+//FMOD_OS_CHECKDRIVERLIST__FPb										= 0x;
+//FMOD_OS_GetMemoryUsed__Fv											= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_async.cpp
+//asyncThreadFunc__4FMODFPv
+//__dt__Q24FMOD6ThreadFv
+//shutDown__Q24FMOD11AsyncThreadFv
+//addCallback__Q24FMOD11AsyncThreadFPFv_11FMOD_RESULTPPQ24FMOD11AsyncThread
+//removeCallback__Q24FMOD11AsyncThreadFPFv_11FMOD_RESULT
+//reallyRelease__Q24FMOD11AsyncThreadFv
+//wakeupThread__Q24FMOD11AsyncThreadFv
+//update__Q24FMOD11AsyncThreadFv
+threadFunc__Q24FMOD11AsyncThreadFv											= 0x003b6468;
+//getAsyncThread__Q24FMOD11AsyncThreadFPQ24FMOD6SoundI
+//__sinit_\fmod_async_cpp
+
+
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventi.cpp
+//calculateSpeakerMix__4FMODFPfPf12SurroundModePf													= 0x;
+//calculateSpeakerMixXY__4FMODFfff12SurroundModePf												= 0x;
+//FMOD_Bezier__4FMODFP10FMOD_POINTP10FMOD_POINTf													= 0x;
+//envelopePowerLaw__4FMODFffff																	= 0x;
+//__ct__Q24FMOD6EventIFv																			= 0x;
+//__ct__Q24FMOD14LinkedListNodeFv																	= 0x;
+//init__Q24FMOD6EventIFv																			= 0x;
+//get_name__Q24FMOD6EventIFv																		= 0x;
+//release__Q24FMOD6EventIFb																		= 0x;
+//removeNode__Q24FMOD14LinkedListNodeFv															= 0x;
+//get_systemid__Q24FMOD6EventIFv																	= 0x;
+//releaseInstance__Q24FMOD6EventIFPQ24FMOD6EventI													= 0x;
+//setNumInstances__Q24FMOD6EventIFi																= 0x;
+//createStreams__Q24FMOD6EventIFUi																= 0x;
+//getInfo__Q24FMOD6EventIFPiPPcP15FMOD_EVENT_INFO													= 0x;
+//createDSPNetwork__Q24FMOD6EventIFv																= 0x;
+//get_channelgroup__Q24FMOD6EventICFv																= 0x;
+//releaseDSPNetwork__Q24FMOD6EventIFv																= 0x;
+//allBanksLoaded__Q24FMOD6EventIFv																= 0x;
+//anyBanksLoaded__Q24FMOD6EventIFv																= 0x;
+//getBankLoaded__Q24FMOD6EventIFi																	= 0x;
+//setBankLoaded__Q24FMOD6EventIFib																= 0x;
+//getBankLoading__Q24FMOD6EventIFi																= 0x;
+//setBankLoading__Q24FMOD6EventIFib																= 0x;
+//start__Q24FMOD6EventIFv																			= 0x;
+//stop__Q24FMOD6EventIFb																			= 0x;
+//stopInternal__Q24FMOD6EventIFbb																	= 0x;
+//playSound__Q24FMOD6EventIFPQ24FMOD10EventSoundiPb												= 0x;
+//updateElapsedTime__Q24FMOD6EventIFv																= 0x;
+//updateTimeParameters__Q24FMOD6EventIFUi															= 0x;
+//getParameter__Q24FMOD6EventIFPCcPPQ24FMOD14EventParameter										= 0x;
+//getParameterByIndex__Q24FMOD6EventIFiPPQ24FMOD14EventParameter									= 0x;
+//getNumParameters__Q24FMOD6EventIFPi																= 0x;
+//connectChannelGroup__Q24FMOD6EventIFv															= 0x;
+//setPitchRandomizationInternal__Q24FMOD6EventIFfb21FMOD_EVENT_PITCHUNITS							= 0x;
+//setVolumeRandomizationInternal__Q24FMOD6EventIFfb												= 0x;
+//setPriorityInternal__Q24FMOD6EventIFib															= 0x;
+//setFlagsInternal__Q24FMOD6EventIFUib															= 0x;
+//setModeInternal__Q24FMOD6EventIFUib																= 0x;
+//set3DPosRandomizationInternal__Q24FMOD6EventIFUib												= 0x;
+//setMinMaxDistanceInternal__Q24FMOD6EventIFffb													= 0x;
+//set3DConeSettingsInternal__Q24FMOD6EventIFfffb													= 0x;
+//set3DDopplerScaleInternal__Q24FMOD6EventIFfb													= 0x;
+//setReverbWetLevelDBInternal__Q24FMOD6EventIFfb													= 0x;
+//setReverbDryLevelDBInternal__Q24FMOD6EventIFfb													= 0x;
+//setSpeakerSpreadInternal__Q24FMOD6EventIFfb														= 0x;
+//set3DPanLevelInternal__Q24FMOD6EventIFfb														= 0x;
+//setSpeakerMixInternal__Q24FMOD6EventIFffffffffb													= 0x;
+//setFadeInOutInternal__Q24FMOD6EventIFssb														= 0x;
+//set3DOcclusionInternal__Q24FMOD6EventIFffb														= 0x;
+//setTimeOffsetInternal__Q24FMOD6EventIFfb														= 0x;
+//setSpawnIntensityInternal__Q24FMOD6EventIFfb													= 0x;
+//setSpawnIntensityRandomizationInternal__Q24FMOD6EventIFfb										= 0x;
+//setWiiControllerSpeakerInternal__Q24FMOD6EventIFib												= 0x;
+//getInstancesActive__Q24FMOD6EventIFPi															= 0x;
+//getFadeVolume__Q24FMOD6EventIFv																	= 0x;
+//estimateAudibility__Q24FMOD6EventIFPf															= 0x;
+//estimate3DVolume__Q24FMOD6EventIFPf																= 0x;
+//calculatePositionRandomization__Q24FMOD6EventIFv												= 0x;
+//getPitchRandomDelta__Q24FMOD6EventIFv															= 0x;
+//getPitchRandomization__Q24FMOD6EventIFPf21FMOD_EVENT_PITCHUNITS									= 0x;
+//getRandomSpawnIntensity__Q24FMOD6EventIFv														= 0x;
+//getProperty__Q24FMOD6EventIFPCcPvb																= 0x;
+//getPropertyByIndex__Q24FMOD6EventIFiPvb															= 0x;
+//setProperty__Q24FMOD6EventIFPCcPvb																= 0x;
+//setPropertyByIndex__Q24FMOD6EventIFiPvb															= 0x;
+//getNumProperties__Q24FMOD6EventIFPi																= 0x;
+//getPropertyInfo__Q24FMOD6EventIFPiPPcP23FMOD_EVENTPROPERTY_TYPE									= 0x;
+//getCategory__Q24FMOD6EventIFPPQ24FMOD13EventCategory											= 0x;
+//setCallback__Q24FMOD6EventIFPFP10FMOD_EVENT23FMOD_EVENT_CALLBACKTYPEPvPvPv_11FMOD_RESULTPv		= 0x;
+//setVolume__Q24FMOD6EventIFf																		= 0x;
+//setVolumeInternal__Q24FMOD6EventIFfb															= 0x;
+//getVolume__Q24FMOD6EventIFPf																	= 0x;
+//setPitch__Q24FMOD6EventIFf21FMOD_EVENT_PITCHUNITS												= 0x;
+//setPitchInternal__Q24FMOD6EventIFfb21FMOD_EVENT_PITCHUNITS										= 0x;
+//getPitch__Q24FMOD6EventIFPf21FMOD_EVENT_PITCHUNITS												= 0x;
+//setPitchRandomization__Q24FMOD6EventIFf															= 0x;
+//getPitchRandomization__Q24FMOD6EventIFPf														= 0x;
+//setVolumeRandomization__Q24FMOD6EventIFf														= 0x;
+//getVolumeRandomization__Q24FMOD6EventIFPf														= 0x;
+//setPaused__Q24FMOD6EventIFb																		= 0x;
+//getPaused__Q24FMOD6EventIFPb																	= 0x;
+//setMute__Q24FMOD6EventIFb																		= 0x;
+//getMute__Q24FMOD6EventIFPb																		= 0x;
+//set3DAttributes__Q24FMOD6EventIFPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTOR					= 0x;
+//get3DAttributes__Q24FMOD6EventIFP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTOR						= 0x;
+//set3DOcclusion__Q24FMOD6EventIFff																= 0x;
+//get3DOcclusion__Q24FMOD6EventIFPfPf																= 0x;
+//setReverbProperties__Q24FMOD6EventIFPC29FMOD_REVERB_CHANNELPROPERTIES							= 0x;
+//getReverbProperties__Q24FMOD6EventIFP29FMOD_REVERB_CHANNELPROPERTIES							= 0x;
+//getState__Q24FMOD6EventIFPUi																	= 0x;
+//getParentGroup__Q24FMOD6EventIFPPQ24FMOD10EventGroup											= 0x;
+//getChannelGroup__Q24FMOD6EventIFPPQ24FMOD12ChannelGroup											= 0x;
+//setUserData__Q24FMOD6EventIFPv																	= 0x;
+//getUserData__Q24FMOD6EventIFPPv																	= 0x;
+//getMemoryInfo__Q24FMOD6EventIFUiUiPUiPUi														= 0x;
+//getMemoryUsed__Q24FMOD6EventIFPQ24FMOD13MemoryTracker											= 0x;
+EventSystem_CreateInternal__4FMODFPPQ24FMOD11EventSystemPQ24FMOD6System							= 0x003d39e8;
+//channelCallback__Q24FMOD6EventIFP12FMOD_CHANNEL25FMOD_CHANNEL_CALLBACKTYPEPvPv					= 0x;
+//validate__Q24FMOD6EventIFPQ24FMOD5EventPPQ24FMOD6EventI											= 0x;
+//start__Q24FMOD5EventFv																			= 0x;
+//stop__Q24FMOD5EventFb																			= 0x;
+//getPropertyByIndex__Q24FMOD5EventFiPvb															= 0x;
+//setVolume__Q24FMOD5EventFf																		= 0x;
+//set3DAttributes__Q24FMOD5EventFPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTOR					= 0x;
+//getState__Q24FMOD5EventFPUi																		= 0x;
+//getChannelGroup__Q24FMOD5EventFPPQ24FMOD12ChannelGroup											= 0x;
+//getMemoryUsedImpl__Q24FMOD6EventIFPQ24FMOD13MemoryTracker										= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_output_emulated.cpp
+//__ct__Q24FMOD14OutputEmulatedFv										= 0x;
+//init__Q24FMOD14OutputEmulatedFi										= 0x;
+//release__Q24FMOD14OutputEmulatedFv									= 0x;
+//update__Q24FMOD14OutputEmulatedFv									= 0x;
+//getMemoryUsedImpl__Q24FMOD14OutputEmulatedFPQ24FMOD13MemoryTracker	= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_memory.cpp
+//alloc__Q24FMOD12MemSingletonFiPCci 	= 0x;
+//free__Q24FMOD12MemSingletonFPCci 	= 0x;
+//Memory_DefaultMalloc__4FMODFUiUi 	= 0x;
+//Memory_DefaultRealloc__4FMODFPvUiUi = 0x;
+//Memory_DefaultFree__4FMODFPvUi 		= 0x;
+//__ct__Q24FMOD7MemPoolFv 			= 0x;
+//init__Q24FMOD7MemPoolFPvii 			= 0x;
+//close__Q24FMOD7MemPoolFv 			= 0x;
+//set__Q24FMOD7MemPoolFiii 			= 0x;
+//alloc__Q24FMOD7MemPoolFiPCciUib 	= 0x;
+//free__Q24FMOD7MemPoolFPvPCciUi 		= 0x;
+//calloc__Q24FMOD7MemPoolFiPCciUi 	= 0x;
+//realloc__Q24FMOD7MemPoolFPviPCciUi 	= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_stringw.cpp
+//FMOD_strlenW	= 0x;
+//FMOD_strncpyW	= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_channelgroupi.cpp
+//validate__Q24FMOD13ChannelGroupIFPQ24FMOD12ChannelGroupPPQ24FMOD13ChannelGroupI		= 0x;
+//release__Q24FMOD13ChannelGroupIFv													= 0x;
+//releaseInternal__Q24FMOD13ChannelGroupIFb											= 0x;
+//setVolume__Q24FMOD13ChannelGroupIFf													= 0x;
+//setVolumeInternal__Q24FMOD13ChannelGroupIFv											= 0x;
+//getVolume__Q24FMOD13ChannelGroupIFPf												= 0x;
+//setPitch__Q24FMOD13ChannelGroupIFf													= 0x;
+//setPitchInternal__Q24FMOD13ChannelGroupIFv											= 0x;
+//set3DOcclusion__Q24FMOD13ChannelGroupIFff											= 0x;
+//set3DOcclusionInternal__Q24FMOD13ChannelGroupIFv									= 0x;
+//setPaused__Q24FMOD13ChannelGroupIFbb												= 0x;
+//setMute__Q24FMOD13ChannelGroupIFbb													= 0x;
+//getMute__Q24FMOD13ChannelGroupIFPb													= 0x;
+//overrideSpeakerMix__Q24FMOD13ChannelGroupIFffffffff									= 0x;
+//updateChildMixTarget__Q24FMOD13ChannelGroupIFPQ24FMOD4DSPI							= 0x;
+//addGroup__Q24FMOD13ChannelGroupIFPQ24FMOD13ChannelGroupI							= 0x;
+//getDSPHead__Q24FMOD13ChannelGroupIFPPQ24FMOD4DSPI									= 0x;
+//addDSP__Q24FMOD13ChannelGroupIFPQ24FMOD4DSPIPPQ24FMOD14DSPConnectionI				= 0x;
+//getNumChannels__Q24FMOD13ChannelGroupIFPi											= 0x;
+//getChannel__Q24FMOD13ChannelGroupIFiPPQ24FMOD7Channel								= 0x;
+//getMemoryUsed__Q24FMOD13ChannelGroupIFPQ24FMOD13MemoryTracker						= 0x;
+//getMemoryUsedImpl__Q24FMOD13ChannelGroupIFPQ24FMOD13MemoryTracker					= 0x;
+
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_channelpool.cpp
+//__ct__Q24FMOD11ChannelPoolFv											= 0x;
+//init__Q24FMOD11ChannelPoolFPQ24FMOD7SystemIPQ24FMOD6Outputi				= 0x;
+//release__Q24FMOD11ChannelPoolFv											= 0x;
+//allocateChannel__Q24FMOD11ChannelPoolFPPQ24FMOD11ChannelRealiiPib		= 0x;
+//getNumChannels__Q24FMOD11ChannelPoolFPi									= 0x;
+//getChannelsUsed__Q24FMOD11ChannelPoolFPi								= 0x;
+//setChannel__Q24FMOD11ChannelPoolFiPQ24FMOD11ChannelRealPQ24FMOD4DSPI	= 0x;
+getChannel__Q24FMOD11ChannelPoolFiPPQ24FMOD11ChannelReal				= 0x003c1b08;
+//getMemoryUsedImpl__Q24FMOD11ChannelPoolFPQ24FMOD13MemoryTracker			= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_plugin.cpp
+//release__Q24FMOD6PluginFv	= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_pluginfactory.cpp
+//defaultMetaData__Q24FMOD5CodecFP16FMOD_CODEC_STATE12FMOD_TAGTYPEPcPvUi16FMOD_TAGDATATYPEi	= 0x;
+//defaultFileSeek__Q24FMOD5CodecFPvUiPv														= 0x;
+//defaultFileRead__Q24FMOD5CodecFPvPvUiPUiPv													= 0x;
+//__ct__Q24FMOD13PluginFactoryFv																= 0x;
+//release__Q24FMOD13PluginFactoryFv															= 0x;
+//setSystem__Q24FMOD13PluginFactoryFPQ24FMOD7SystemI											= 0x;
+//setPluginPath__Q24FMOD13PluginFactoryFPCc													= 0x;
+//unloadPlugin__Q24FMOD13PluginFactoryFUi														= 0x;
+//registerCodec__Q24FMOD13PluginFactoryFPQ24FMOD25FMOD_CODEC_DESCRIPTION_EXPUiUi				= 0x;
+//registerOutput__Q24FMOD13PluginFactoryFPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EXPUi				= 0x;
+//getNumCodecs__Q24FMOD13PluginFactoryFPi														= 0x;
+//getNumDSPs__Q24FMOD13PluginFactoryFPi														= 0x;
+//getNumOutputs__Q24FMOD13PluginFactoryFPi													= 0x;
+//getCodecHandle__Q24FMOD13PluginFactoryFiPUi													= 0x;
+//getDSPHandle__Q24FMOD13PluginFactoryFiPUi													= 0x;
+//getOutputHandle__Q24FMOD13PluginFactoryFiPUi												= 0x;
+//getCodec__Q24FMOD13PluginFactoryFUiPPQ24FMOD25FMOD_CODEC_DESCRIPTION_EX						= 0x;
+//getDSP__Q24FMOD13PluginFactoryFUiPPQ24FMOD23FMOD_DSP_DESCRIPTION_EX							= 0x;
+//getOutput__Q24FMOD13PluginFactoryFUiPPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EX					= 0x;
+//createCodec__Q24FMOD13PluginFactoryFPQ24FMOD25FMOD_CODEC_DESCRIPTION_EXPPQ24FMOD5Codec		= 0x;
+//defaultGetWaveFormat__Q24FMOD5CodecFP16FMOD_CODEC_STATEiP21FMOD_CODEC_WAVEFORMAT			= 0x;
+//createOutput__Q24FMOD13PluginFactoryFPQ24FMOD26FMOD_OUTPUT_DESCRIPTION_EXPPQ24FMOD6Output	= 0x;
+//getMemoryUsedImpl__Q24FMOD13PluginFactoryFPQ24FMOD13MemoryTracker							= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_speakerlevels_pool.cpp
+//__ct__Q24FMOD17SpeakerLevelsPoolFv										= 0x;
+//alloc__Q24FMOD17SpeakerLevelsPoolFPPf									= 0x;
+//free__Q24FMOD17SpeakerLevelsPoolFPf										= 0x;
+//release__Q24FMOD17SpeakerLevelsPoolFv									= 0x;
+//getMemoryUsedImpl__Q24FMOD17SpeakerLevelsPoolFPQ24FMOD13MemoryTracker	= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_output.cpp
+//__ct__Q24FMOD6OutputFv											= 0x;
+//release__Q24FMOD6OutputFv										= 0x;
+//getFreeChannel__Q24FMOD6OutputFUiPPQ24FMOD11ChannelRealiiPib	= 0x;
+//getMemoryUsedImpl__Q24FMOD6OutputFPQ24FMOD13MemoryTracker		= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventparameteri.cpp
+//__ct__Q24FMOD15EventParameterIFv										= 0x;
+//init__Q24FMOD15EventParameterIFPQ24FMOD17EventParameterDef				= 0x;
+//release__Q24FMOD15EventParameterIFv										= 0x;
+//get_mempool__Q24FMOD6EventICFv											= 0x;
+//update__Q24FMOD15EventParameterIFUi										= 0x;
+//__as__11FMOD_VECTORFRC11FMOD_VECTOR										= 0x;
+//setValueInternal__Q24FMOD15EventParameterIFf							= 0x;
+//checkSustainPoints__Q24FMOD15EventParameterIFPb							= 0x;
+//checkSustainPoints__Q24FMOD15EventParameterIFffPb						= 0x;
+//onInterval__Q24FMOD15EventParameterIFffPb								= 0x;
+//passedInterval__Q24FMOD15EventParameterIFffPb							= 0x;
+//getInfo__Q24FMOD15EventParameterIFPiPPc									= 0x;
+//setValue__Q24FMOD15EventParameterIFf									= 0x;
+//getValue__Q24FMOD15EventParameterIFPf									= 0x;
+//setVelocity__Q24FMOD15EventParameterIFf									= 0x;
+//getVelocity__Q24FMOD15EventParameterIFPf								= 0x;
+//setSeekSpeed__Q24FMOD15EventParameterIFf								= 0x;
+//getSeekSpeed__Q24FMOD15EventParameterIFPf								= 0x;
+//setUserData__Q24FMOD15EventParameterIFPv								= 0x;
+//getUserData__Q24FMOD15EventParameterIFPPv								= 0x;
+//keyOff__Q24FMOD15EventParameterIFv										= 0x;
+//getRange__Q24FMOD15EventParameterIFPfPf									= 0x;
+//flagEnvelopesForUpdate__Q24FMOD15EventParameterIFv						= 0x;
+//getMemoryInfo__Q24FMOD15EventParameterIFUiUiPUiPUi						= 0x;
+//getMemoryUsed__Q24FMOD15EventParameterIFPQ24FMOD13MemoryTracker			= 0x;
+//getMemoryUsedImpl__Q24FMOD15EventParameterIFPQ24FMOD13MemoryTracker		= 0x;
+//getMemoryUsed__Q24FMOD17EventParameterDefFPQ24FMOD13MemoryTracker		= 0x;
+//__ct__Q24FMOD17EventParameterDefFv										= 0x;
+//init__Q24FMOD17EventParameterDefFPQ24FMOD17EventParameterDef			= 0x;
+//release__Q24FMOD17EventParameterDefFv									= 0x;
+//getMemoryUsedImpl__Q24FMOD17EventParameterDefFPQ24FMOD13MemoryTracker	= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventsound.cpp
+//__ct__Q24FMOD10EventSoundFv															= 0x;
+//init__Q24FMOD10EventSoundFPQ24FMOD13EventSoundDef									= 0x;
+//release__Q24FMOD10EventSoundFv														= 0x;
+//load__Q24FMOD10EventSoundFUiPb														= 0x;
+//unload__Q24FMOD10EventSoundFv														= 0x;
+//stopSound__Q24FMOD10EventSoundFb													= 0x;
+//createOneshotSounds__Q24FMOD10EventSoundFPQ24FMOD13SimpleMemPool					= 0x;
+//isWaitPrevious__Q24FMOD10EventSoundFv												= 0x;
+//isSoundPlaying__Q24FMOD10EventSoundFv												= 0x;
+//clearPending__Q24FMOD10EventSoundFv													= 0x;
+//isStartPending__Q24FMOD10EventSoundFv												= 0x;
+//setStartPending__Q24FMOD10EventSoundFv												= 0x;
+//getTopLevelSound__Q24FMOD10EventSoundFv												= 0x;
+//loadFromFEV__Q24FMOD10EventSoundFPQ24FMOD4FileUi									= 0x;
+//setMode__Q24FMOD10EventSoundFUi														= 0x;
+//setMinMaxDistance__Q24FMOD10EventSoundFff											= 0x;
+//set3DConeSettings__Q24FMOD10EventSoundFfff											= 0x;
+//set3DDopplerScale__Q24FMOD10EventSoundFf											= 0x;
+//setReverbWetLevelDB__Q24FMOD10EventSoundFf											= 0x;
+//setReverbDryLevelDB__Q24FMOD10EventSoundFf											= 0x;
+//set3DAttributes__Q24FMOD10EventSoundFPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTOR	= 0x;
+//getMemoryUsedImpl__Q24FMOD10EventSoundFPQ24FMOD13MemoryTracker						= 0x;
+//getMemoryUsed__Q24FMOD13EventSoundDefFPQ24FMOD13MemoryTracker						= 0x;
+//__ct__Q24FMOD13EventSoundDefFv														= 0x;
+//init__Q24FMOD13EventSoundDefFv														= 0x;
+//release__Q24FMOD13EventSoundDefFv													= 0x;
+//getMemoryUsedImpl__Q24FMOD13EventSoundDefFPQ24FMOD13MemoryTracker					= 0x;
+
+
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventsystemi.cpp
+//getMemoryUsedImpl__Q24FMOD9MemoryFSBFPQ24FMOD13MemoryTracker													= 0x;
+//__ct__Q24FMOD12EventSystemIFv																					= 0x;
+//__dt__Q24FMOD11EventSystemFv																					= 0x;
+//initNode__Q24FMOD14LinkedListNodeFv																				= 0x;
+//dereferenceSoundnames__Q24FMOD12EventSystemIFPQ24FMOD11EventGroupIPQ24FMOD8SoundDefi							= 0x;
+//createDSPByName__Q24FMOD12EventSystemIFPCcPPQ24FMOD3DSP															= 0x;
+//getSoundbank__Q24FMOD12EventSystemIFPCcPPQ24FMOD9SoundBank														= 0x;
+//getSoundDef__Q24FMOD12EventSystemIFPCcPPQ24FMOD8SoundDef														= 0x;
+//releaseSoundDefs__Q24FMOD12EventSystemIFPQ24FMOD13EventProjectI													= 0x;
+//releaseSoundBanks__Q24FMOD12EventSystemIFPQ24FMOD13EventProjectI												= 0x;
+//getReverbDef__Q24FMOD12EventSystemIFPCcPPQ24FMOD9ReverbDefPi													= 0x;
+//getReverbDef__Q24FMOD12EventSystemIFiPPQ24FMOD9ReverbDef														= 0x;
+//getNodeByIndex__Q24FMOD14LinkedListNodeCFi																		= 0x;
+//clearReverb__Q24FMOD12EventSystemIFv																			= 0x;
+//init__Q24FMOD12EventSystemIFiUiPvUi																				= 0x;
+//release__Q24FMOD12EventSystemIFv																				= 0x;
+//update__Q24FMOD12EventSystemIFv																					= 0x;
+//loadPlugins__Q24FMOD12EventSystemIFv																			= 0x;
+//setMediaPath__Q24FMOD12EventSystemIFPCc																			= 0x;
+//setPluginPath__Q24FMOD12EventSystemIFPCc																		= 0x;
+//getVersion__Q24FMOD12EventSystemIFPUi																			= 0x;
+//getInfo__Q24FMOD12EventSystemIFP21FMOD_EVENT_SYSTEMINFO															= 0x;
+//count__Q24FMOD14LinkedListNodeCFv																				= 0x;
+//getSystemObject__Q24FMOD12EventSystemIFPPQ24FMOD6System															= 0x;
+//readSoundDefDef__Q24FMOD12EventSystemIFPQ24FMOD4FileUiPQ24FMOD11SoundDefDef										= 0x;
+//buildEventI__Q24FMOD12EventSystemIFUiUiPQ24FMOD13SimpleMemPoolPPQ24FMOD6EventI									= 0x;
+//init__Q24FMOD9EventImplFPQ24FMOD6EventI																			= 0x;
+//getMusicSystem__Q24FMOD12EventSystemIFPPQ24FMOD11MusicSystem													= 0x;
+//load__Q24FMOD12EventSystemIFPCcP19FMOD_EVENT_LOADINFOPPQ24FMOD12EventProject									= 0x;
+//addBefore__Q24FMOD14LinkedListNodeFPQ24FMOD14LinkedListNode														= 0x;
+//rebuildEventTable__Q24FMOD12EventSystemIFv																		= 0x;
+//createEventTable__Q24FMOD12EventSystemIFPQ24FMOD11EventGroupI													= 0x;
+//setEventTableEntry__Q24FMOD12EventSystemIFUiPQ24FMOD6EventI														= 0x;
+//getEventID__Q24FMOD12EventSystemIFv																				= 0x;
+//setFlags__Q24FMOD12EventSystemIFUi																				= 0x;
+//countEvents__Q24FMOD12EventSystemIFPQ24FMOD11EventGroupIPiPi													= 0x;
+//unload__Q24FMOD12EventSystemIFv																					= 0x;
+//getProject__Q24FMOD12EventSystemIFPCcPPQ24FMOD12EventProject													= 0x;
+//getProjectByIndex__Q24FMOD12EventSystemIFiPPQ24FMOD12EventProject												= 0x;
+//getNumProjects__Q24FMOD12EventSystemIFPi																		= 0x;
+//getCategory__Q24FMOD12EventSystemIFPCcPPQ24FMOD13EventCategory													= 0x;
+//getCategoryByIndex__Q24FMOD12EventSystemIFiPPQ24FMOD13EventCategory												= 0x;
+//getNumCategories__Q24FMOD12EventSystemIFPi																		= 0x;
+//getReverbPreset__Q24FMOD12EventSystemIFPCcP22FMOD_REVERB_PROPERTIESPi											= 0x;
+//__as__22FMOD_REVERB_PROPERTIESFRC22FMOD_REVERB_PROPERTIES														= 0x;
+//getReverbPresetByIndex__Q24FMOD12EventSystemIFiP22FMOD_REVERB_PROPERTIESPPc										= 0x;
+//getNumReverbPresets__Q24FMOD12EventSystemIFPi																	= 0x;
+//createReverb__Q24FMOD12EventSystemIFPPQ24FMOD11EventReverb														= 0x;
+//setReverbAmbientProperties__Q24FMOD12EventSystemIFP22FMOD_REVERB_PROPERTIES										= 0x;
+//getReverbAmbientProperties__Q24FMOD12EventSystemIFP22FMOD_REVERB_PROPERTIES										= 0x;
+//setReverbProperties__Q24FMOD12EventSystemIFPC22FMOD_REVERB_PROPERTIES											= 0x;
+//getReverbProperties__Q24FMOD12EventSystemIFP22FMOD_REVERB_PROPERTIES											= 0x;
+//getGroup__Q24FMOD12EventSystemIFPCcbPPQ24FMOD10EventGroup														= 0x;
+//getEvent__Q24FMOD12EventSystemIFPCcUiPPQ24FMOD5Event															= 0x;
+//getEventBySystemID__Q24FMOD12EventSystemIFUiUiPPQ24FMOD5Event													= 0x;
+//getNumEvents__Q24FMOD12EventSystemIFPi																			= 0x;
+//set3DNumListeners__Q24FMOD12EventSystemIFi																		= 0x;
+//get3DNumListeners__Q24FMOD12EventSystemIFPi																		= 0x;
+//set3DListenerAttributes__Q24FMOD12EventSystemIFiPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTORPC11FMOD_VECTOR	= 0x;
+//get3DListenerAttributes__Q24FMOD12EventSystemIFiP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTORP11FMOD_VECTOR		= 0x;
+//setUserData__Q24FMOD12EventSystemIFPv																			= 0x;
+//getUserData__Q24FMOD12EventSystemIFPPv																			= 0x;
+//preloadFSB__Q24FMOD12EventSystemIFPCciPQ24FMOD5Sound															= 0x;
+//unloadFSB__Q24FMOD12EventSystemIFPCci																			= 0x;
+//getPreloadedFSB__Q24FMOD12EventSystemIFPCciPPQ24FMOD5Sound														= 0x;
+//createEventHandle__Q24FMOD12EventSystemIFPQ24FMOD6EventIUi														= 0x;
+//createEventParameterHandle__Q24FMOD12EventSystemIFPQ24FMOD15EventParameterI										= 0x;
+//getProjectPtr__Q24FMOD12EventSystemIFPCc																		= 0x;
+//getSoundPosInLayer__Q24FMOD12EventSystemIFPQ24FMOD10EventSoundPQ24FMOD10EventLayer								= 0x;
+//dereferenceSoundname__Q24FMOD12EventSystemIFPQ24FMOD8SoundDefiPQ24FMOD10EventSound								= 0x;
+//getMemoryInfo__Q24FMOD12EventSystemIFUiUiPUiPUi																	= 0x;
+//getMemoryUsed__Q24FMOD12EventSystemIFPQ24FMOD13MemoryTracker													= 0x;
+//getMemoryUsedImpl__Q24FMOD12EventSystemIFPQ24FMOD13MemoryTracker												= 0x;
+//getMemoryUsed__Q24FMOD12MusicSystemIFPQ24FMOD13MemoryTracker													= 0x;
+//getMemoryUsed__Q24FMOD9SoundBankFPQ24FMOD13MemoryTracker														= 0x;
+//getMemoryUsed__Q24FMOD9ReverbDefFPQ24FMOD13MemoryTracker														= 0x;
+//getMemoryUsed__Q24FMOD12EventReverbIFPQ24FMOD13MemoryTracker													= 0x;
+//getMemoryUsed__Q24FMOD13EventProjectIFPQ24FMOD13MemoryTracker													= 0x;
+//getMemoryUsed__Q24FMOD9MemoryFSBFPQ24FMOD13MemoryTracker														= 0x;
+//getMemoryUsed__Q24FMOD14EventCategoryIFPQ24FMOD13MemoryTracker													= 0x;
+//getMemoryUsed__Q24FMOD12EventSystemIFUiPQ24FMOD13MemoryTracker													= 0x;
+//getLinkRepository__Q24FMOD18RuntimeCoreFactoryCFv																= 0x;
+//getSegmentRepository__Q24FMOD18RuntimeCoreFactoryCFv															= 0x;
+//getTimelineRepository__Q24FMOD18RuntimeCoreFactoryCFv															= 0x;
+//getThemeRepository__Q24FMOD18RuntimeCoreFactoryCFv																= 0x;
+//getSceneRepository__Q24FMOD18RuntimeCoreFactoryCFv																= 0x;
+//getParameterRepository__Q24FMOD18RuntimeCoreFactoryCFv															= 0x;
+//getCueRepository__Q24FMOD18RuntimeCoreFactoryCFv																= 0x;
+//getMute__Q24FMOD12EventSystemIFv																				= 0x;
+//__dt__Q24FMOD12EventSystemIFv																					= 0x;
+//__dt__Q24FMOD18RuntimeCoreFactoryFv																				= 0x;
+//__ct__Q24FMOD16SoundDefWaveformFv																				= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_musicsystemi.cpp
+//__ct__Q24FMOD12MusicPromptIFv															= 0x;
+//release__Q24FMOD12MusicPromptIFv														= 0x;
+//begin__Q24FMOD12MusicPromptIFv															= 0x;
+//end__Q24FMOD12MusicPromptIFv															= 0x;
+//isActive__Q24FMOD12MusicPromptIFPb														= 0x;
+//getMemoryInfo__Q24FMOD12MusicPromptIFUiUiPUiPUi											= 0x;
+//getMemoryUsed__Q24FMOD12MusicPromptIFPQ24FMOD13MemoryTracker							= 0x;
+//getMemoryUsedImpl__Q24FMOD12MusicPromptIFPQ24FMOD13MemoryTracker						= 0x;
+//__ct__Q24FMOD9CuePromptFv																= 0x;
+//__dt__Q24FMOD12MusicPromptIFv															= 0x;
+//init__Q24FMOD9CuePromptFUiPQ24FMOD11MusicEngine											= 0x;
+//__as__Q24FMOD15ThemeStackEntryFRCQ24FMOD15ThemeStackEntry								= 0x;
+//release__Q24FMOD9CuePromptFv															= 0x;
+//begin__Q24FMOD9CuePromptFv																= 0x;
+//end__Q24FMOD9CuePromptFv																= 0x;
+//__ct__Q24FMOD12MusicSystemIFv															= 0x;
+//init__Q24FMOD12MusicSystemIFPQ24FMOD6System												= 0x;
+//initMusicEngine__Q24FMOD12MusicSystemIFPQ24FMOD12ChannelGroup							= 0x;
+//update__Q24FMOD12MusicSystemIFv															= 0x;
+//release__Q24FMOD12MusicSystemIFv														= 0x;
+//ready__Q24FMOD12MusicSystemIFv															= 0x;
+//reset__Q24FMOD12MusicSystemIFv															= 0x;
+//setVolume__Q24FMOD12MusicSystemIFf														= 0x;
+//getVolume__Q24FMOD12MusicSystemIFPf														= 0x;
+//setPaused__Q24FMOD12MusicSystemIFb														= 0x;
+//getPaused__Q24FMOD12MusicSystemIFPb														= 0x;
+//setMute__Q24FMOD12MusicSystemIFb														= 0x;
+//getMute__Q24FMOD12MusicSystemIFPb														= 0x;
+//getInfo__Q24FMOD12MusicSystemIFP15FMOD_MUSIC_INFO										= 0x;
+//promptCue__Q24FMOD12MusicSystemIFUi														= 0x;
+//prepareCue__Q24FMOD12MusicSystemIFUiPPQ24FMOD11MusicPrompt								= 0x;
+//getParameterValue__Q24FMOD12MusicSystemIFUiPf											= 0x;
+//setParameterValue__Q24FMOD12MusicSystemIFUif											= 0x;
+//getCues__Q24FMOD12MusicSystemIFP19FMOD_MUSIC_ITERATORPCc								= 0x;
+//getNextCue__Q24FMOD12MusicSystemIFP19FMOD_MUSIC_ITERATOR								= 0x;
+//getParameters__Q24FMOD12MusicSystemIFP19FMOD_MUSIC_ITERATORPCc							= 0x;
+//getNextParameter__Q24FMOD12MusicSystemIFP19FMOD_MUSIC_ITERATOR							= 0x;
+//loadSoundData__Q24FMOD12MusicSystemIF19FMOD_EVENT_RESOURCEUi							= 0x;
+//freeSoundData__Q24FMOD12MusicSystemIFb													= 0x;
+//setCallback__Q24FMOD12MusicSystemIFPF23FMOD_MUSIC_CALLBACKTYPEPvPvPv_11FMOD_RESULTPv	= 0x;											
+//getMemoryInfo__Q24FMOD12MusicSystemIFUiUiPUiPUi											= 0x;		
+//getMemoryUsedImpl__Q24FMOD12MusicSystemIFPQ24FMOD13MemoryTracker						= 0x;						
+//getMemoryUsed__Q24FMOD11MusicEngineFPQ24FMOD13MemoryTracker								= 0x;					
+//__dt__Q24FMOD9CuePromptFv																= 0x;
+//__dt__Q24FMOD12MusicSystemIFv															= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_simplemempool.cpp
+//__ct__Q24FMOD13SimpleMemPoolFv			= 0x;
+//release__Q24FMOD13SimpleMemPoolFv		= 0x;
+//init__Q24FMOD13SimpleMemPoolFiPv		= 0x;
+//alloc__Q24FMOD13SimpleMemPoolFiPCci		= 0x;
+//calloc__Q24FMOD13SimpleMemPoolFiPCci	= 0x;
+//free__Q24FMOD13SimpleMemPoolFPvPCci		= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_soundbank.cpp
+//__ct__Q24FMOD14StreamInstanceFv														= 0x;			
+//release__Q24FMOD14StreamInstanceFb													= 0x;
+//getMemoryUsedImpl__Q24FMOD14StreamInstanceFPQ24FMOD13MemoryTracker					= 0x;
+//__ct__Q24FMOD9SoundBankFv																= 0x;
+//init__Q24FMOD9SoundBankFPcPcb															= 0x;
+//__ct__Q24FMOD20LocalCriticalSectionFP23FMOD_OS_CRITICALSECTIONb						= 0x;
+//createFilename__Q24FMOD9SoundBankFPcPcPPc												= 0x;
+//flushLoadQueue__Q24FMOD9SoundBankFv													= 0x;
+//isEmpty__Q24FMOD14LinkedListNodeCFv													= 0x;
+//release__Q24FMOD9SoundBankFb															= 0x;
+//getSoundInstance__Q24FMOD9SoundBankFUiPPQ24FMOD5Sound									= 0x;
+//releaseSoundInstance__Q24FMOD9SoundBankFPQ24FMOD5Sound								= 0x;
+//queueNonblockingLoad__Q24FMOD9SoundBankFbPQ24FMOD6EventIPQ24FMOD11EventGroupIUiPCii	= 0x;
+//decRefcnt__Q24FMOD9SoundBankFPQ24FMOD6EventI											= 0x;
+//adjustRefcnt__Q24FMOD9SoundBankFPQ24FMOD6EventIi										= 0x;
+//adjustRefcnt__Q24FMOD9SoundBankFPCiii													= 0x;
+//getInfo__Q24FMOD9SoundBankFP23FMOD_EVENT_WAVEBANKINFO									= 0x;
+//isSample__Q24FMOD9SoundBankCFv														= 0x;
+//loadOneSample__Q24FMOD9SoundBankFUiP22FMOD_CREATESOUNDEXINFOPPQ24FMOD5Sound			= 0x;
+//loadSamples__Q24FMOD9SoundBankFUiPCii													= 0x;
+//freeSamples__Q24FMOD9SoundBankFPCii													= 0x;
+//createSamples__Q24FMOD9SoundBankFUiPCii												= 0x;
+//createSampleInstance__Q24FMOD9SoundBankFUiPQ24FMOD6EventIPQ24FMOD11EventGroupI		= 0x;
+//releaseSamples__Q24FMOD9SoundBankFPCii												= 0x;
+//releaseSampleInstance__Q24FMOD9SoundBankFPQ24FMOD6EventIb								= 0x;
+//createStreamInstance__Q24FMOD9SoundBankFUiUiPQ24FMOD6EventIPQ24FMOD11EventGroupI		= 0x;
+//releaseStreamInstances__Q24FMOD9SoundBankFib											= 0x;
+//staticInit__Q24FMOD9SoundBankFv														= 0x;
+//staticRelease__Q24FMOD9SoundBankFv													= 0x;
+//asyncCallback__Q24FMOD9SoundBankFv													= 0x;
+//getMemoryUsedImpl__Q24FMOD9SoundBankFPQ24FMOD13MemoryTracker							= 0x;
+//getMemoryUsed__Q24FMOD14StreamInstanceFPQ24FMOD13MemoryTracker						= 0x;
+//__sinit_\fmod_soundbank_cpp															= 0x;
+//__ct__Q24FMOD19SoundBankQueueEntryFv													= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_sounddef.cpp
+//__ct__Q24FMOD16SoundDefWaveformFv					= 0x;
+//release__Q24FMOD16SoundDefWaveformFv				= 0x;
+//__ct__Q24FMOD18SoundDefOscillatorFv					= 0x;
+//__ct__Q24FMOD12SoundDefNullFv						= 0x;
+//__ct__Q24FMOD18SoundDefProgrammerFv					= 0x;
+//__ct__Q24FMOD11SoundDefDefFv						= 0x;
+//init__Q24FMOD11SoundDefDefFPQ24FMOD13EventProjectI	= 0x;
+//validateSpawntimes__Q24FMOD11SoundDefDefFv			= 0x;
+//setSpawnIntensity__Q24FMOD11SoundDefDefFf			= 0x;
+//__ct__Q24FMOD8SoundDefFv							= 0x;
+//init__Q24FMOD8SoundDefFv							= 0x;
+//release__Q24FMOD8SoundDefFb							= 0x;
+//getEntry__Q24FMOD8SoundDefFPQ24FMOD10EventSoundPi	= 0x;
+//shuffle__Q24FMOD8SoundDefFPQ24FMOD10EventSound		= 0x;
+//getVolume__Q24FMOD8SoundDefFv						= 0x;
+//getPitch__Q24FMOD8SoundDefFv						= 0x;
+//getOffset__Q24FMOD8SoundDefFv						= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_compositioncore.cpp
+//channelValid__4FMODFPQ24FMOD7Channel																				= 0x;
+//startInstance__Q24FMOD8TimelineFUx																					= 0x;
+//getPosition__Q24FMOD8TimelineCFUx																					= 0x;
+//init__Q24FMOD20SampleContainerStateFPCQ24FMOD15SampleContainerPCQ24FMOD20SampleContainerState						= 0x;
+//release__Q24FMOD20SampleContainerStateFv																			= 0x;
+//getSampleIndex__Q24FMOD20SampleContainerStateCFv																	= 0x;
+//setShuffleList__Q24FMOD20SampleContainerStateFPCi																	= 0x;
+//calcNextState__Q24FMOD20SampleContainerStateFPCQ24FMOD20SampleContainerState										= 0x;
+//init__Q24FMOD23SampleContainerInstanceFPQ24FMOD20SampleContainerState												= 0x;
+//release__Q24FMOD23SampleContainerInstanceFv																			= 0x;
+//cache__Q24FMOD23SampleContainerInstanceFUxUxUx																		= 0x;
+//start__Q24FMOD23SampleContainerInstanceFUxUxUx																		= 0x;
+//stop__Q24FMOD23SampleContainerInstanceFv																			= 0x;
+//update__Q24FMOD23SampleContainerInstanceFv																			= 0x;
+//pause__Q24FMOD23SampleContainerInstanceFv																			= 0x;
+//unpause__Q24FMOD23SampleContainerInstanceFUx																		= 0x;
+//seek__Q24FMOD23SampleContainerInstanceFxUxUx																		= 0x;
+//setEndTime__Q24FMOD23SampleContainerInstanceFUx																		= 0x;
+//getOpenState__Q24FMOD23SampleContainerInstanceFP14FMOD_OPENSTATEPb													= 0x;
+//init__Q24FMOD15SampleContainerFQ34FMOD15SampleContainer8PlayMode													= 0x;
+//createInstance__Q24FMOD15SampleContainerCFPPQ24FMOD23SampleContainerInstancePCQ24FMOD23SampleContainerInstance		= 0x;
+//calcNextState__Q24FMOD15SampleContainerCFPPQ24FMOD20SampleContainerStatePCQ24FMOD20SampleContainerState				= 0x;
+//__ct__Q24FMOD15SegmentInstanceFv																					= 0x;
+//init__Q24FMOD15SegmentInstanceFPCQ24FMOD14PlaybackHelperPCQ24FMOD7SegmentPQ24FMOD23SampleContainerInstance			= 0x;
+//release__Q24FMOD15SegmentInstanceFv																					= 0x;
+//getPosition__Q24FMOD15SegmentInstanceCFUxRUx																		= 0x;
+//getLength__Q24FMOD15SegmentInstanceFRUx																				= 0x;
+//pause__Q24FMOD15SegmentInstanceFv																					= 0x;
+//unpause__Q24FMOD15SegmentInstanceFUx																				= 0x;
+//seek__Q24FMOD15SegmentInstanceFxUxUx																				= 0x;
+//getStarving__Q24FMOD15SegmentInstanceCFPb																			= 0x;
+//cache__Q24FMOD15SegmentInstanceFPCQ24FMOD15SegmentInstance															= 0x;
+//update__Q24FMOD15SegmentInstanceFPCQ24FMOD15SegmentInstance															= 0x;
+//start__Q24FMOD15SegmentInstanceFPCQ24FMOD15SegmentInstance															= 0x;
+//stop__Q24FMOD15SegmentInstanceFv																					= 0x;
+//syncToEnd__Q24FMOD15SegmentInstanceFPCQ24FMOD15SegmentInstance														= 0x;
+//setEndTime__Q24FMOD15SegmentInstanceFUx																				= 0x;
+//startTimeline__Q24FMOD15SegmentInstanceFv																			= 0x;
+//endTimeline__Q24FMOD15SegmentInstanceFv																				= 0x;
+//init__Q24FMOD7SegmentFv																								= 0x;
+//release__Q24FMOD7SegmentFv																							= 0x;
+//createInstance__Q24FMOD7SegmentCFPCQ24FMOD14PlaybackHelperPPQ24FMOD15SegmentInstancePCQ24FMOD15SegmentInstance		= 0x;
+//validate__Q24FMOD18MusicEntityListingCFPC17FMOD_MUSIC_ENTITY														= 0x;
+//find__Q24FMOD18MusicEntityListingCFPC17FMOD_MUSIC_ENTITYPCc															= 0x;
+//repository__Q24FMOD13CueRepositoryFv																				= 0x;
+//repository__Q24FMOD19ParameterRepositoryFv																			= 0x;
+//repository__Q24FMOD15SceneRepositoryFv																				= 0x;
+//repository__Q24FMOD15ThemeRepositoryFv																				= 0x;
+//repository__Q24FMOD17SegmentRepositoryFv																			= 0x;
+//repository__Q24FMOD14LinkRepositoryFv																				= 0x;
+//Composition_SetCoreFactory__4FMODFPQ24FMOD11CoreFactory																= 0x;
+//Composition_GetCoreFactory__4FMODFv																					= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_compositionentities.cpp
+//init__Q24FMOD10BucketHashFUlPFUiPv_b																															= 0x;
+//release__Q24FMOD10BucketHashFv																																	= 0x;
+//insert__Q24FMOD10BucketHashFUiPv																																= 0x;
+//find__Q24FMOD10BucketHashCFUi																																	= 0x;
+//getMemoryUsedImpl__Q24FMOD10BucketHashFPQ24FMOD13MemoryTracker																									= 0x;
+//read_chunk_header__4FMODFPQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																									= 0x;
+//read_condition_chunk__4FMODFPQ24FMOD9ConditionRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//__dt__Q24FMOD9ConditionFv																																		= 0x;
+//__as__Q24FMOD9ConditionFRCQ24FMOD9Condition																														= 0x;
+//check_tag__4FMODFRCQ24FMOD11ChunkHeaderUi																														= 0x;
+//__ct__Q24FMOD9ConditionFPQ24FMOD17AbstractCondition																												= 0x;
+//read_entity_listing_chunk__4FMODFPP17FMOD_MUSIC_ENTITYPUlRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																	= 0x;
+//release__Q24FMOD8CoreLinkFv																																		= 0x;
+//init__Q24FMOD9CoreSceneFUiUlPUi																																	= 0x;
+//release__Q24FMOD9CoreSceneFv																																	= 0x;
+//getThemeForCue__Q24FMOD9CoreSceneCFUi																															= 0x;
+//getMemoryUsedImpl__Q24FMOD9CoreSceneFPQ24FMOD13MemoryTracker																									= 0x;
+//init__Q24FMOD9CoreThemeFUiQ34FMOD5Theme9StartModeQ34FMOD5Theme15TransitionStyleQ34FMOD5Theme9SyncStyleUiUiUlPUiPQ24FMOD9ConditionUlPUi							= 0x;
+//release__Q24FMOD9CoreThemeFv																																	= 0x;
+//getStartSegments__Q24FMOD9CoreThemeCFPUiRi																														= 0x;
+//isStopSegment__Q24FMOD9CoreThemeCFUiRb																															= 0x;
+//getSegmentCondition__Q24FMOD9CoreThemeCFUiRQ24FMOD9Condition																									= 0x;
+//getMemoryUsedImpl__Q24FMOD9CoreThemeFPQ24FMOD13MemoryTracker																									= 0x;
+//__ct__Q24FMOD9ConditionFRCQ24FMOD9Condition																														= 0x;
+//__ct__Q24FMOD11CoreSegmentFv																																	= 0x;
+//init__Q24FMOD11CoreSegmentFUiUiUiQ34FMOD7Segment13TimeSignatureffUiQ34FMOD15SampleContainer8PlayModeUiPQ24FMOD15CoreMusicSample									= 0x;
+//release__Q24FMOD11CoreSegmentFv																																	= 0x;
+//fillEntryList__Q24FMOD11CoreSegmentCFPQ24FMOD9SoundBankPii																										= 0x;
+//getMemoryUsedImpl__Q24FMOD11CoreSegmentFPQ24FMOD13MemoryTracker																									= 0x;
+//getMemoryUsed__Q24FMOD19CoreSampleContainerFPQ24FMOD13MemoryTracker																								= 0x;
+//init__Q24FMOD27CoreSampleContainerInstanceFPQ24FMOD20SampleContainerStatePCQ24FMOD15CoreMusicSample																= 0x;
+//release__Q24FMOD27CoreSampleContainerInstanceFv																													= 0x;
+//cacheSound__Q24FMOD27CoreSampleContainerInstanceFUi																												= 0x;
+//updateSound__Q24FMOD27CoreSampleContainerInstanceFP14FMOD_OPENSTATEPb																							= 0x;
+//playSound__Q24FMOD27CoreSampleContainerInstanceCFPCQ24FMOD14PlaybackHelperPPQ24FMOD7Channel																		= 0x;
+//getSoundMode__Q24FMOD27CoreSampleContainerInstanceCFPUi																											= 0x;
+//getSoundLength__Q24FMOD27CoreSampleContainerInstanceCFPUiUi																										= 0x;
+//getFrequency__Q24FMOD27CoreSampleContainerInstanceCFPf																											= 0x;
+//createStream__Q24FMOD27CoreSampleContainerInstanceFPCcPPQ24FMOD5SoundUi																							= 0x;
+//init__Q24FMOD19CoreSampleContainerFQ34FMOD15SampleContainer8PlayModeUiPQ24FMOD15CoreMusicSample																	= 0x;
+//release__Q24FMOD19CoreSampleContainerFv																															= 0x;
+//getUnknownSoundBank__Q24FMOD19CoreSampleContainerCFRCQ24FMOD14LinkedListNode																					= 0x;
+//getMaxSubsoundIndex__Q24FMOD19CoreSampleContainerCFv																											= 0x;
+//fillEntryList__Q24FMOD19CoreSampleContainerCFPQ24FMOD9SoundBankPii																								= 0x;
+//isEmpty__Q24FMOD19CoreSampleContainerCFv																														= 0x;
+//sampleCount__Q24FMOD19CoreSampleContainerCFv																													= 0x;
+//createInstance__Q24FMOD19CoreSampleContainerCFPQ24FMOD20SampleContainerStatePPQ24FMOD23SampleContainerInstance													= 0x;
+//getMemoryUsedImpl__Q24FMOD19CoreSampleContainerFPQ24FMOD13MemoryTracker																							= 0x;
+//initialize__Q24FMOD17CoreCueRepositoryFv																														= 0x;
+//__as__Q24FMOD18MusicEntityListingFRCQ24FMOD18MusicEntityListing																									= 0x;
+//readChunk__Q24FMOD17CoreCueRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																						= 0x;
+//repository__Q24FMOD17CoreCueRepositoryFv																														= 0x;
+//releaseRepository__Q24FMOD17CoreCueRepositoryFv																													= 0x;
+//getMemoryUsedImpl__Q24FMOD17CoreCueRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//initialize__Q24FMOD23CoreParameterRepositoryFv																													= 0x;
+//getParameter__Q24FMOD23CoreParameterRepositoryCFUi																												= 0x;
+//readChunk__Q24FMOD23CoreParameterRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//repository__Q24FMOD23CoreParameterRepositoryFv																													= 0x;
+//releaseRepository__Q24FMOD23CoreParameterRepositoryFv																											= 0x;
+//hash_compare__Q24FMOD23CoreParameterRepositoryFUiPv																												= 0x;
+//getMemoryUsedImpl__Q24FMOD23CoreParameterRepositoryFPQ24FMOD13MemoryTracker																						= 0x;
+//getMemoryUsed__Q24FMOD10BucketHashFPQ24FMOD13MemoryTracker																										= 0x;
+//initialize__Q24FMOD19CoreSceneRepositoryFv																														= 0x;
+//getScene__Q24FMOD19CoreSceneRepositoryCFUi																														= 0x;
+//readChunk__Q24FMOD19CoreSceneRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																					= 0x;
+//repository__Q24FMOD19CoreSceneRepositoryFv																														= 0x;
+//releaseRepository__Q24FMOD19CoreSceneRepositoryFv																												= 0x;
+//hash_compare__Q24FMOD19CoreSceneRepositoryFUiPv																													= 0x;
+//getMemoryUsedImpl__Q24FMOD19CoreSceneRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//getMemoryUsed__Q24FMOD9CoreSceneFPQ24FMOD13MemoryTracker																										= 0x;
+//initialize__Q24FMOD19CoreThemeRepositoryFv																														= 0x;
+//getTheme__Q24FMOD19CoreThemeRepositoryCFUi																														= 0x;
+//readChunk__Q24FMOD19CoreThemeRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																					= 0x;
+//repository__Q24FMOD19CoreThemeRepositoryFv																														= 0x;
+//releaseRepository__Q24FMOD19CoreThemeRepositoryFv																												= 0x;
+//readThmChunk__Q24FMOD19CoreThemeRepositoryFPQ24FMOD9CoreThemeRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																= 0x;
+//hash_compare__Q24FMOD19CoreThemeRepositoryFUiPv																													= 0x;
+//getMemoryUsedImpl__Q24FMOD19CoreThemeRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//getMemoryUsed__Q24FMOD9CoreThemeFPQ24FMOD13MemoryTracker																										= 0x;
+//initialize__Q24FMOD22CoreTimelineRepositoryFv																													= 0x;
+//getTimeline__Q24FMOD22CoreTimelineRepositoryCFUi																												= 0x;
+//readChunk__Q24FMOD22CoreTimelineRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//repository__Q24FMOD22CoreTimelineRepositoryFv																													= 0x;
+//releaseRepository__Q24FMOD22CoreTimelineRepositoryFv																											= 0x;
+//hash_compare__Q24FMOD22CoreTimelineRepositoryFUiPv																												= 0x;
+//getMemoryUsedImpl__Q24FMOD22CoreTimelineRepositoryFPQ24FMOD13MemoryTracker																						= 0x;
+//init__Q24FMOD18SoundBankEntryListFPQ24FMOD9SoundBankPii																											= 0x;
+//release__Q24FMOD18SoundBankEntryListFv																															= 0x;
+//loadSoundData__Q24FMOD18SoundBankEntryListF19FMOD_EVENT_RESOURCEUi																								= 0x;
+//freeSoundData__Q24FMOD18SoundBankEntryListFb																													= 0x;
+//getMemoryUsedImpl__Q24FMOD18SoundBankEntryListFPQ24FMOD13MemoryTracker																							= 0x;
+//initialize__Q24FMOD21CoreSegmentRepositoryFv																													= 0x;
+//getSegment__Q24FMOD21CoreSegmentRepositoryCFUi																													= 0x;
+//loadSoundData__Q24FMOD21CoreSegmentRepositoryF19FMOD_EVENT_RESOURCEUi																							= 0x;
+//freeSoundData__Q24FMOD21CoreSegmentRepositoryFb																													= 0x;
+//readChunk__Q24FMOD21CoreSegmentRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																					= 0x;
+//readOldSampleData__Q24FMOD21CoreSegmentRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUiRUiRPQ24FMOD15CoreMusicSample											= 0x;
+//__ct__Q24FMOD15CoreMusicSampleFv																																= 0x;
+//readSampleContainerChunk__Q24FMOD21CoreSegmentRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUiRQ34FMOD15SampleContainer8PlayModeRUiRPQ24FMOD15CoreMusicSample	= 0x;
+//repository__Q24FMOD21CoreSegmentRepositoryFv																													= 0x;
+//releaseRepository__Q24FMOD21CoreSegmentRepositoryFv																												= 0x;
+//calcSoundBankUsage__Q24FMOD21CoreSegmentRepositoryFv																											= 0x;
+//hash_compare__Q24FMOD21CoreSegmentRepositoryFUiPv																												= 0x;
+//getMemoryUsedImpl__Q24FMOD21CoreSegmentRepositoryFPQ24FMOD13MemoryTracker																						= 0x;
+//getMemoryUsed__Q24FMOD18SoundBankEntryListFPQ24FMOD13MemoryTracker																								= 0x;
+//getMemoryUsed__Q24FMOD11CoreSegmentFPQ24FMOD13MemoryTracker																										= 0x;
+//initialize__Q24FMOD18CoreLinkRepositoryFv																														= 0x;
+//getLink__Q24FMOD18CoreLinkRepositoryCFUi																														= 0x;
+//getLinksFromSegment__Q24FMOD18CoreLinkRepositoryCFUiPUiRi																										= 0x;
+//readChunk__Q24FMOD18CoreLinkRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																					= 0x;
+//repository__Q24FMOD18CoreLinkRepositoryFv																														= 0x;
+//releaseRepository__Q24FMOD18CoreLinkRepositoryFv																												= 0x;
+//readLnkChunk__Q24FMOD18CoreLinkRepositoryFPQ24FMOD8CoreLinkRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																= 0x;
+//readLfsdChunk__Q24FMOD18CoreLinkRepositoryFPQ34FMOD18CoreLinkRepository9LfsBucketRCQ24FMOD11ChunkHeaderPQ24FMOD4File											= 0x;
+//hash_compare__Q24FMOD18CoreLinkRepositoryFUiPv																													= 0x;
+//hash_lfscompare__Q24FMOD18CoreLinkRepositoryFUiPv																												= 0x;
+//getMemoryUsedImpl__Q24FMOD18CoreLinkRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//getCondition__Q24FMOD8CoreLinkCFv																																= 0x;
+//getSupportedTag__Q24FMOD18CoreLinkRepositoryCFv																													= 0x;
+//getMemoryUsed__Q24FMOD18CoreLinkRepositoryFPQ24FMOD13MemoryTracker																								= 0x;
+//getSupportedTag__Q24FMOD21CoreSegmentRepositoryCFv																												= 0x;
+//getMemoryUsed__Q24FMOD21CoreSegmentRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//getSupportedTag__Q24FMOD22CoreTimelineRepositoryCFv																												= 0x;
+//getMemoryUsed__Q24FMOD22CoreTimelineRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//getSupportedTag__Q24FMOD19CoreThemeRepositoryCFv																												= 0x;
+//getMemoryUsed__Q24FMOD19CoreThemeRepositoryFPQ24FMOD13MemoryTracker																								= 0x;
+//getSupportedTag__Q24FMOD19CoreSceneRepositoryCFv																												= 0x;
+//getMemoryUsed__Q24FMOD19CoreSceneRepositoryFPQ24FMOD13MemoryTracker																								= 0x;
+//getSupportedTag__Q24FMOD23CoreParameterRepositoryCFv																											= 0x;
+//getMusicEntityListing__Q24FMOD23CoreParameterRepositoryCFv																										= 0x;
+//getMemoryUsed__Q24FMOD23CoreParameterRepositoryFPQ24FMOD13MemoryTracker																							= 0x;
+//getSupportedTag__Q24FMOD17CoreCueRepositoryCFv																													= 0x;
+//getMusicEntityListing__Q24FMOD17CoreCueRepositoryCFv																											= 0x;
+//getMemoryUsed__Q24FMOD17CoreCueRepositoryFPQ24FMOD13MemoryTracker																								= 0x;
+//getContainer__Q24FMOD11CoreSegmentCFv																															= 0x;
+//getTimeline__Q24FMOD11CoreSegmentCFv																															= 0x;
+//getTheme__Q24FMOD11CoreSegmentCFv																																= 0x;
+//getStepSequence__Q24FMOD11CoreSegmentCFv																														= 0x;
+//getLengthInSeconds__Q24FMOD11CoreSegmentCFv																														= 0x;
+//getBeatsPerMinute__Q24FMOD11CoreSegmentCFv																														= 0x;
+//getTimeSignature__Q24FMOD11CoreSegmentCFv																														= 0x;
+//getPlayMode__Q24FMOD15SampleContainerCFv																														= 0x;
+//__dt__Q24FMOD19CoreSampleContainerFv																															= 0x;
+//getState__Q24FMOD23SampleContainerInstanceCFv																													= 0x;
+//__dt__Q24FMOD27CoreSampleContainerInstanceFv																													= 0x;
+//__dt__Q24FMOD15CoreMusicSampleFv																																= 0x;
+//getTimeout__Q24FMOD9CoreThemeCFv																																= 0x;
+//getSyncStyle__Q24FMOD9CoreThemeCFv																																= 0x;
+//getCrossfadeLength__Q24FMOD9CoreThemeCFv																														= 0x;
+//getTransitionStyle__Q24FMOD9CoreThemeCFv																														= 0x;
+//getStartMode__Q24FMOD9CoreThemeCFv																																= 0x;
+//getValue__Q24FMOD13CoreParameterCFv																																= 0x;
+//setValue__Q24FMOD13CoreParameterFf																																= 0x;
+//getEndSegment__Q24FMOD8CoreLinkCFv																																= 0x;
+//__dt__Q24FMOD8CoreLinkFv																																		= 0x;
+//__dt__Q24FMOD13CoreParameterFv																																	= 0x;
+//__dt__Q24FMOD9CoreSceneFv																																		= 0x;
+//__dt__Q24FMOD9CoreThemeFv																																		= 0x;
+//__dt__Q24FMOD12CoreTimelineFv																																	= 0x;
+//__dt__Q24FMOD11CoreSegmentFv																																	= 0x;
+//__dt__Q24FMOD17CoreCueRepositoryFv																																= 0x;
+//__dt__Q24FMOD23CoreParameterRepositoryFv																														= 0x;
+//__dt__Q24FMOD19CoreSceneRepositoryFv																															= 0x;
+//__dt__Q24FMOD19CoreThemeRepositoryFv																															= 0x;
+//__dt__Q24FMOD22CoreTimelineRepositoryFv																															= 0x;
+//__dt__Q24FMOD21CoreSegmentRepositoryFv																															= 0x;
+//__dt__Q24FMOD18CoreLinkRepositoryFv																																= 0x;
+//@8@readChunk__Q24FMOD17CoreCueRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																					= 0x;
+//@8@getSupportedTag__Q24FMOD17CoreCueRepositoryCFv																												= 0x;
+//@8@__dt__Q24FMOD17CoreCueRepositoryFv																															= 0x;
+//@8@readChunk__Q24FMOD23CoreParameterRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																			= 0x;
+//@8@getSupportedTag__Q24FMOD23CoreParameterRepositoryCFv																											= 0x;
+//@8@__dt__Q24FMOD23CoreParameterRepositoryFv																														= 0x;
+//@8@readChunk__Q24FMOD19CoreSceneRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//@8@getSupportedTag__Q24FMOD19CoreSceneRepositoryCFv																												= 0x;
+//@8@__dt__Q24FMOD19CoreSceneRepositoryFv																															= 0x;
+//@8@readChunk__Q24FMOD19CoreThemeRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//@8@getSupportedTag__Q24FMOD19CoreThemeRepositoryCFv																												= 0x;
+//@8@__dt__Q24FMOD19CoreThemeRepositoryFv																															= 0x;
+//@8@readChunk__Q24FMOD22CoreTimelineRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//@8@getSupportedTag__Q24FMOD22CoreTimelineRepositoryCFv																											= 0x;
+//@8@__dt__Q24FMOD22CoreTimelineRepositoryFv																														= 0x;
+//@8@readChunk__Q24FMOD21CoreSegmentRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																				= 0x;
+//@8@getSupportedTag__Q24FMOD21CoreSegmentRepositoryCFv																											= 0x;
+//@8@__dt__Q24FMOD21CoreSegmentRepositoryFv																														= 0x;
+//@8@readChunk__Q24FMOD18CoreLinkRepositoryFRCQ24FMOD11ChunkHeaderPQ24FMOD4FileUi																					= 0x;
+//@8@getSupportedTag__Q24FMOD18CoreLinkRepositoryCFv																												= 0x;
+//@8@__dt__Q24FMOD18CoreLinkRepositoryFv																															= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventcategoryi.cpp
+//__ct__Q24FMOD14EventCategoryIFv																	= 0x;
+//__dt__Q24FMOD13EventCategoryFv																	= 0x;
+//init__Q24FMOD14EventCategoryIFv																	= 0x;
+//release__Q24FMOD14EventCategoryIFv																= 0x;
+//getCategoryPtr__Q24FMOD14EventCategoryIFPCc														= 0x;
+//load__Q24FMOD14EventCategoryIFPQ24FMOD4FileUiP19FMOD_EVENT_LOADINFOPQ24FMOD14EventCategoryIPCc	= 0x;
+//mergeCategory__Q24FMOD14EventCategoryIFPQ24FMOD14EventCategoryIb								= 0x;
+//createDSPNetwork__Q24FMOD14EventCategoryIFPQ24FMOD14EventCategoryI								= 0x;
+//releaseDSPNetwork__Q24FMOD14EventCategoryIFv													= 0x;
+//addCategory__Q24FMOD14EventCategoryIFPQ24FMOD14EventCategoryI									= 0x;
+//stealEvent__Q24FMOD14EventCategoryIFPQ24FMOD6EventI												= 0x;
+//getInfo__Q24FMOD14EventCategoryIFPiPPc															= 0x;
+//getCategory__Q24FMOD14EventCategoryIFPCcPPQ24FMOD13EventCategory								= 0x;
+//getCategoryByIndex__Q24FMOD14EventCategoryIFiPPQ24FMOD13EventCategory							= 0x;
+//getNumCategories__Q24FMOD14EventCategoryIFPi													= 0x;
+//getEventByIndex__Q24FMOD14EventCategoryIFiUiPPQ24FMOD5Event										= 0x;
+//getNumEvents__Q24FMOD14EventCategoryIFPi														= 0x;
+//stopAllEvents__Q24FMOD14EventCategoryIFv														= 0x;
+//setVolume__Q24FMOD14EventCategoryIFf															= 0x;
+//getVolume__Q24FMOD14EventCategoryIFPf															= 0x;
+//setPitch__Q24FMOD14EventCategoryIFf21FMOD_EVENT_PITCHUNITS										= 0x;
+//getPitch__Q24FMOD14EventCategoryIFPf21FMOD_EVENT_PITCHUNITS										= 0x;
+//setPaused__Q24FMOD14EventCategoryIFb															= 0x;
+//getPaused__Q24FMOD14EventCategoryIFPb															= 0x;
+//setMute__Q24FMOD14EventCategoryIFb																= 0x;
+//getMute__Q24FMOD14EventCategoryIFPb																= 0x;
+//getChannelGroup__Q24FMOD14EventCategoryIFPPQ24FMOD12ChannelGroup								= 0x;
+//setUserData__Q24FMOD14EventCategoryIFPv															= 0x;
+//getMemoryInfo__Q24FMOD14EventCategoryIFUiUiPUiPUi												= 0x;
+//getUserData__Q24FMOD14EventCategoryIFPPv														= 0x;
+//getMemoryUsedImpl__Q24FMOD14EventCategoryIFPQ24FMOD13MemoryTracker								= 0x;
+//__dt__Q24FMOD14EventCategoryIFv																	= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventgroupi.cpp
+//__ct__Q24FMOD11EventGroupIFv														= 0x;
+//__dt__Q24FMOD10EventGroupFv															= 0x;
+//init__Q24FMOD11EventGroupIFv														= 0x;
+//getEventPtr__Q24FMOD11EventGroupIFPCcPPQ24FMOD6EventIPPQ24FMOD11EventGroupI			= 0x;
+//addEvent__Q24FMOD11EventGroupIFPQ24FMOD6EventI										= 0x;
+//addGroup__Q24FMOD11EventGroupIFPQ24FMOD11EventGroupI								= 0x;
+//buildSoundBankList__Q24FMOD11EventGroupIFv											= 0x;
+//loadEventData__Q24FMOD11EventGroupIF19FMOD_EVENT_RESOURCEUi							= 0x;
+//loadEventDataInternal__Q24FMOD11EventGroupIF19FMOD_EVENT_RESOURCEUiPQ24FMOD6EventI	= 0x;
+//adjustLoadCount__Q24FMOD11EventGroupIFi												= 0x;
+//freeEventData__Q24FMOD11EventGroupIFPQ24FMOD5Eventb									= 0x;
+//release__Q24FMOD11EventGroupIFb														= 0x;
+//getInfo__Q24FMOD11EventGroupIFPiPPc													= 0x;
+//getGroup__Q24FMOD11EventGroupIFPCcbPPQ24FMOD10EventGroup							= 0x;
+//getGroupByIndex__Q24FMOD11EventGroupIFibPPQ24FMOD10EventGroup						= 0x;
+//getParentGroup__Q24FMOD11EventGroupIFPPQ24FMOD10EventGroup							= 0x;
+//getParentProject__Q24FMOD11EventGroupIFPPQ24FMOD12EventProject						= 0x;
+//getNumGroups__Q24FMOD11EventGroupIFPi												= 0x;
+//getEvent__Q24FMOD11EventGroupIFPCcUiPPQ24FMOD5Event									= 0x;
+//getEventByIndex__Q24FMOD11EventGroupIFiUiPPQ24FMOD5Event							= 0x;
+//getNumEvents__Q24FMOD11EventGroupIFPi												= 0x;
+//getProperty__Q24FMOD11EventGroupIFPCcPv												= 0x;
+//getPropertyByIndex__Q24FMOD11EventGroupIFiPv										= 0x;
+//getNumProperties__Q24FMOD11EventGroupIFPi											= 0x;
+//duplicateEvent__Q24FMOD11EventGroupIFPQ24FMOD6EventIPPQ24FMOD6EventI				= 0x;
+//get_mempoolsize__Q24FMOD6EventIFv													= 0x;
+//createInstances__Q24FMOD11EventGroupIFPQ24FMOD6EventI								= 0x;
+//getEventInstance__Q24FMOD11EventGroupIFPQ24FMOD6EventIPPQ24FMOD6EventIUi			= 0x;
+//load__Q24FMOD11EventGroupIFPQ24FMOD4FileUi											= 0x;
+//getState__Q24FMOD11EventGroupIFPUi													= 0x;
+//setUserData__Q24FMOD11EventGroupIFPv												= 0x;
+//getUserData__Q24FMOD11EventGroupIFPPv												= 0x;
+//getMemoryInfo__Q24FMOD11EventGroupIFUiUiPUiPUi										= 0x;
+//getMemoryUsedImpl__Q24FMOD11EventGroupIFPQ24FMOD13MemoryTracker						= 0x;
+//getMemoryUsed__Q24FMOD12UserPropertyFPQ24FMOD13MemoryTracker						= 0x;
+//__dt__Q24FMOD11EventGroupIFv														= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventimpl_complex.cpp
+//__ct__Q24FMOD16EventImplComplexFv														= 0x;
+//release__Q24FMOD16EventImplComplexFv													= 0x;
+//releaseData__Q24FMOD16EventImplComplexFv												= 0x;
+//removeSoundBankReferences__Q24FMOD16EventImplComplexFv									= 0x;
+//updateTimeParameters__Q24FMOD16EventImplComplexFUi										= 0x;
+//update__Q24FMOD16EventImplComplexFv														= 0x;
+//updateSound__Q24FMOD16EventImplComplexFPQ24FMOD10EventSoundUi							= 0x;
+//createDSPNetwork__Q24FMOD16EventImplComplexFv											= 0x;
+//releaseDSPNetwork__Q24FMOD16EventImplComplexFv											= 0x;
+//createStreams__Q24FMOD16EventImplComplexFUi												= 0x;
+//startEffects__Q24FMOD16EventImplComplexFb												= 0x;
+//stop__Q24FMOD16EventImplComplexFv														= 0x;
+//buildSoundBankList__Q24FMOD16EventImplComplexFv											= 0x;
+//updateEnvelopes__Q24FMOD16EventImplComplexFPv											= 0x;
+//getLengthMs__Q24FMOD16EventImplComplexFPi												= 0x;
+//getChannelsPlaying__Q24FMOD16EventImplComplexFPi										= 0x;
+//getAudibility__Q24FMOD16EventImplComplexFPf												= 0x;
+//estimateAudibility__Q24FMOD16EventImplComplexFPf										= 0x;
+//start__Q24FMOD16EventImplComplexFv														= 0x;
+//getParameter__Q24FMOD16EventImplComplexFPCcPPQ24FMOD14EventParameter					= 0x;
+//getParameterByIndex__Q24FMOD16EventImplComplexFiPPQ24FMOD14EventParameter				= 0x;
+//getNumParameters__Q24FMOD16EventImplComplexFPi											= 0x;
+//setMode__Q24FMOD16EventImplComplexFv													= 0x;
+//setMinMaxDistance__Q24FMOD16EventImplComplexFv											= 0x;
+//set3DConeSettings__Q24FMOD16EventImplComplexFv											= 0x;
+//set3DDopplerScale__Q24FMOD16EventImplComplexFv											= 0x;
+//setReverbWetLevelDB__Q24FMOD16EventImplComplexFv										= 0x;
+//setReverbDryLevelDB__Q24FMOD16EventImplComplexFv										= 0x;
+//getProperty__Q24FMOD16EventImplComplexFPCcPv											= 0x;
+//getPropertyByIndex__Q24FMOD16EventImplComplexFiPv										= 0x;
+//setProperty__Q24FMOD16EventImplComplexFPCcPv											= 0x;
+//setPropertyByIndex__Q24FMOD16EventImplComplexFiPv										= 0x;
+//getNumProperties__Q24FMOD16EventImplComplexFPi											= 0x;
+//getPropertyInfo__Q24FMOD16EventImplComplexFPiPPcP23FMOD_EVENTPROPERTY_TYPE				= 0x;
+//set3DAttributes__Q24FMOD16EventImplComplexFv											= 0x;
+//setReverbProperties__Q24FMOD16EventImplComplexFv										= 0x;
+//getState__Q24FMOD16EventImplComplexFPUi													= 0x;
+//getParameterByIndexInternal__Q24FMOD16EventImplComplexFiPPQ24FMOD15EventParameterI		= 0x;
+//duplicateEvent__Q24FMOD16EventImplComplexFPQ24FMOD6EventIPQ24FMOD13SimpleMemPool		= 0x;
+//getEventInstance__Q24FMOD16EventImplComplexFv											= 0x;
+//load__Q24FMOD16EventImplComplexFPQ24FMOD4FileUi											= 0x;
+//loadEnvelopes__Q24FMOD16EventImplComplexFPQ24FMOD4FileUiPQ24FMOD10EventLayeri			= 0x;
+//dereferenceSoundnames__Q24FMOD16EventImplComplexFPQ24FMOD8SoundDefi						= 0x;
+//soundJustPlayed__Q24FMOD16EventImplComplexFPQ24FMOD10EventSound							= 0x;
+//soundJustStopped__Q24FMOD16EventImplComplexFPQ24FMOD10EventSound						= 0x;
+//useSoftware__Q24FMOD16EventImplComplexFPQ24FMOD10EventSoundPb							= 0x;
+//getPriority__Q24FMOD16EventImplComplexFPQ24FMOD10EventSoundPi							= 0x;
+//getTimeOffset__Q24FMOD16EventImplComplexFPQ24FMOD10EventSoundPf							= 0x;
+//getChannelGroup__Q24FMOD16EventImplComplexFPQ24FMOD10EventSoundPPQ24FMOD12ChannelGroup	= 0x;
+//hasPanEnvelope__Q24FMOD16EventImplComplexFPQ24FMOD10EventSoundPb						= 0x;
+//getSound__Q24FMOD16EventImplComplexFiiPPQ24FMOD10EventSound								= 0x;
+//channelEnded__Q24FMOD16EventImplComplexFPQ24FMOD7Channel								= 0x;
+//getMemoryUsedImpl__Q24FMOD16EventImplComplexFPQ24FMOD13MemoryTracker					= 0x;
+//getMemoryUsed__Q24FMOD10EventLayerFPQ24FMOD13MemoryTracker								= 0x;
+//getMemoryUsed__Q24FMOD16EventImplComplexFPQ24FMOD13MemoryTracker						= 0x;
+
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventimpl_simple.cpp
+//__ct__Q24FMOD15EventImplSimpleFv														= 0x;
+//release__Q24FMOD15EventImplSimpleFv														= 0x;
+//releaseData__Q24FMOD15EventImplSimpleFv													= 0x;
+//removeSoundBankReferences__Q24FMOD15EventImplSimpleFv									= 0x;
+//updateTimeParameters__Q24FMOD15EventImplSimpleFUi										= 0x;
+//update__Q24FMOD15EventImplSimpleFv														= 0x;
+//updateSound__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSoundUi							= 0x;
+//createDSPNetwork__Q24FMOD15EventImplSimpleFv											= 0x;
+//releaseDSPNetwork__Q24FMOD15EventImplSimpleFv											= 0x;
+//createStreams__Q24FMOD15EventImplSimpleFUi												= 0x;
+//stop__Q24FMOD15EventImplSimpleFv														= 0x;
+//buildSoundBankList__Q24FMOD15EventImplSimpleFv											= 0x;
+//updateEnvelopes__Q24FMOD15EventImplSimpleFPv											= 0x;
+//getLengthMs__Q24FMOD15EventImplSimpleFPi												= 0x;
+//getChannelsPlaying__Q24FMOD15EventImplSimpleFPi											= 0x;
+//getAudibility__Q24FMOD15EventImplSimpleFPf												= 0x;
+//estimateAudibility__Q24FMOD15EventImplSimpleFPf											= 0x;
+//start__Q24FMOD15EventImplSimpleFv														= 0x;
+//getParameter__Q24FMOD15EventImplSimpleFPCcPPQ24FMOD14EventParameter						= 0x;
+//getParameterByIndex__Q24FMOD15EventImplSimpleFiPPQ24FMOD14EventParameter				= 0x;
+//getNumParameters__Q24FMOD15EventImplSimpleFPi											= 0x;
+//setMode__Q24FMOD15EventImplSimpleFv														= 0x;
+//setMinMaxDistance__Q24FMOD15EventImplSimpleFv											= 0x;
+//set3DConeSettings__Q24FMOD15EventImplSimpleFv											= 0x;
+//set3DDopplerScale__Q24FMOD15EventImplSimpleFv											= 0x;
+//setReverbWetLevelDB__Q24FMOD15EventImplSimpleFv											= 0x;
+//setReverbDryLevelDB__Q24FMOD15EventImplSimpleFv											= 0x;
+//getProperty__Q24FMOD15EventImplSimpleFPCcPv												= 0x;
+//getPropertyByIndex__Q24FMOD15EventImplSimpleFiPv										= 0x;
+//setProperty__Q24FMOD15EventImplSimpleFPCcPv												= 0x;
+//setPropertyByIndex__Q24FMOD15EventImplSimpleFiPv										= 0x;
+//getNumProperties__Q24FMOD15EventImplSimpleFPi											= 0x;
+//getPropertyInfo__Q24FMOD15EventImplSimpleFPiPPcP23FMOD_EVENTPROPERTY_TYPE				= 0x;
+//set3DAttributes__Q24FMOD15EventImplSimpleFv												= 0x;
+//setReverbProperties__Q24FMOD15EventImplSimpleFv											= 0x;
+//getState__Q24FMOD15EventImplSimpleFPUi													= 0x;
+//getParameterByIndexInternal__Q24FMOD15EventImplSimpleFiPPQ24FMOD15EventParameterI		= 0x;
+//duplicateEvent__Q24FMOD15EventImplSimpleFPQ24FMOD6EventIPQ24FMOD13SimpleMemPool			= 0x;
+//getEventInstance__Q24FMOD15EventImplSimpleFv											= 0x;
+//load__Q24FMOD15EventImplSimpleFPQ24FMOD4FileUi											= 0x;
+//dereferenceSoundnames__Q24FMOD15EventImplSimpleFPQ24FMOD8SoundDefi						= 0x;
+//soundJustPlayed__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSound							= 0x;
+//soundJustStopped__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSound							= 0x;
+//useSoftware__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSoundPb							= 0x;
+//getPriority__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSoundPi							= 0x;
+//getTimeOffset__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSoundPf							= 0x;
+//getChannelGroup__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSoundPPQ24FMOD12ChannelGroup	= 0x;
+//hasPanEnvelope__Q24FMOD15EventImplSimpleFPQ24FMOD10EventSoundPb							= 0x;
+//getSound__Q24FMOD15EventImplSimpleFiiPPQ24FMOD10EventSound								= 0x;
+//channelEnded__Q24FMOD15EventImplSimpleFPQ24FMOD7Channel									= 0x;
+//getMemoryUsedImpl__Q24FMOD15EventImplSimpleFPQ24FMOD13MemoryTracker						= 0x;
+//getMemoryUsed__Q24FMOD10EventSoundFPQ24FMOD13MemoryTracker								= 0x;
+//getMemoryUsed__Q24FMOD15EventImplSimpleFPQ24FMOD13MemoryTracker							= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventlayer.cpp
+//__ct__Q24FMOD10EventLayerFv											= 0x;
+//init__Q24FMOD10EventLayerFv											= 0x;
+//release__Q24FMOD10EventLayerFv										= 0x;
+//dereferenceParentEnvelopes__Q24FMOD10EventLayerFv					= 0x;
+//update__Q24FMOD10EventLayerFv										= 0x;
+//otherSoundsPlaying__Q24FMOD10EventLayerFPQ24FMOD10EventSound		= 0x;
+//createDSPNetwork__Q24FMOD10EventLayerFPQ24FMOD12ChannelGroup		= 0x;
+//releaseDSPNetwork__Q24FMOD10EventLayerFv							= 0x;
+//startEffects__Q24FMOD10EventLayerFb									= 0x;
+//getMemoryUsedImpl__Q24FMOD10EventLayerFPQ24FMOD13MemoryTracker		= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventprojecti.cpp
+//__ct__Q24FMOD13EventProjectIFv										= 0x;
+//__dt__Q24FMOD12EventProjectFv										= 0x;
+//init__Q24FMOD13EventProjectIFv										= 0x;
+//createEventTable__Q24FMOD13EventProjectIFUiPQ24FMOD11EventGroupI	= 0x;
+//release__Q24FMOD13EventProjectIFv									= 0x;
+//getInfo__Q24FMOD13EventProjectIFPiPPc								= 0x;
+//getGroup__Q24FMOD13EventProjectIFPCcbPPQ24FMOD10EventGroup			= 0x;
+//getGroupByIndex__Q24FMOD13EventProjectIFibPPQ24FMOD10EventGroup		= 0x;
+//getNumGroups__Q24FMOD13EventProjectIFPi								= 0x;
+//getEvent__Q24FMOD13EventProjectIFPCcUiPPQ24FMOD5Event				= 0x;
+//getEventByProjectID__Q24FMOD13EventProjectIFUiUiPPQ24FMOD5Event		= 0x;
+//getNumEvents__Q24FMOD13EventProjectIFPi								= 0x;
+//setUserData__Q24FMOD13EventProjectIFPv								= 0x;
+//getUserData__Q24FMOD13EventProjectIFPPv								= 0x;
+//stopAllEvents__Q24FMOD13EventProjectIFb								= 0x;
+//getMemoryInfo__Q24FMOD13EventProjectIFUiUiPUiPUi					= 0x;
+//getMemoryUsedImpl__Q24FMOD13EventProjectIFPQ24FMOD13MemoryTracker	= 0x;
+//getMemoryUsed__Q24FMOD11EventGroupIFPQ24FMOD13MemoryTracker			= 0x;
+//__dt__Q24FMOD13EventProjectIFv										= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventreverb.cpp
+//__ct__Q24FMOD9ReverbDefFv											= 0x;
+//release__Q24FMOD9ReverbDefFv										= 0x;
+//getMemoryUsedImpl__Q24FMOD9ReverbDefFPQ24FMOD13MemoryTracker		= 0x;
+//__ct__Q24FMOD12EventReverbIFv										= 0x;
+//__dt__Q24FMOD11EventReverbFv										= 0x;
+//init__Q24FMOD12EventReverbIFPQ24FMOD6Reverb							= 0x;
+//release__Q24FMOD12EventReverbIFv									= 0x;
+//setProperties__Q24FMOD12EventReverbIFPC22FMOD_REVERB_PROPERTIES		= 0x;
+//getProperties__Q24FMOD12EventReverbIFP22FMOD_REVERB_PROPERTIES		= 0x;
+//set3DAttributes__Q24FMOD12EventReverbIFPC11FMOD_VECTORff			= 0x;
+//get3DAttributes__Q24FMOD12EventReverbIFP11FMOD_VECTORPfPf			= 0x;
+//setActive__Q24FMOD12EventReverbIFb									= 0x;
+//getActive__Q24FMOD12EventReverbIFPb									= 0x;
+//setUserData__Q24FMOD12EventReverbIFPv								= 0x;
+//getUserData__Q24FMOD12EventReverbIFPPv								= 0x;
+//getMemoryInfo__Q24FMOD12EventReverbIFUiUiPUiPUi						= 0x;
+//getMemoryUsedImpl__Q24FMOD12EventReverbIFPQ24FMOD13MemoryTracker	= 0x;
+//__dt__Q24FMOD12EventReverbIFv										= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventuserproperty.cpp
+//__ct__Q24FMOD12UserPropertyFv										= 0x;
+//init__Q24FMOD12UserPropertyFPQ24FMOD12UserProperty					= 0x;
+//release__Q24FMOD12UserPropertyFv									= 0x;
+//load__Q24FMOD12UserPropertyFPQ24FMOD4FileUi							= 0x;
+//getMemoryUsedImpl__Q24FMOD12UserPropertyFPQ24FMOD13MemoryTracker	= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_musicengine.cpp
+//release__Q24FMOD13CueStateTableFv													= 0x;
+//clear__Q24FMOD13CueStateTableFv														= 0x;
+//activateCue__Q24FMOD13CueStateTableFUi												= 0x;
+//deactivateCue__Q24FMOD13CueStateTableFUi											= 0x;
+//getActivationCount__Q24FMOD13CueStateTableCFUi										= 0x;
+//findCue__Q24FMOD13CueStateTableCFUi													= 0x;
+//getMemoryUsedImpl__Q24FMOD13CueStateTableFPQ24FMOD13MemoryTracker					= 0x;
+//__ct__Q24FMOD10ThemeStackFv															= 0x;
+//init__Q24FMOD10ThemeStackFi															= 0x;
+//release__Q24FMOD10ThemeStackFv														= 0x;
+//addItem__Q24FMOD10ThemeStackFUi														= 0x;
+//removeItem__Q24FMOD10ThemeStackFUi													= 0x;
+//__as__Q34FMOD10ThemeStack9StackItemFRCQ34FMOD10ThemeStack9StackItem					= 0x;
+//getTop__Q24FMOD10ThemeStackCFRQ34FMOD10ThemeStack9StackItem							= 0x;
+//getMemoryUsedImpl__Q24FMOD10ThemeStackFPQ24FMOD13MemoryTracker						= 0x;
+//__ct__Q24FMOD17MusicStatePrimaryFv													= 0x;
+//init__Q24FMOD17MusicStatePrimaryFUi													= 0x;
+//release__Q24FMOD17MusicStatePrimaryFv												= 0x;
+//clear__Q24FMOD17MusicStatePrimaryFv													= 0x;
+//addTheme__Q24FMOD17MusicStatePrimaryFUiPUi											= 0x;
+//removeTheme__Q24FMOD17MusicStatePrimaryFUi											= 0x;
+//isCueActive__Q24FMOD17MusicStatePrimaryCFUi											= 0x;
+//getThemeStackTop__Q24FMOD17MusicStatePrimaryCFv										= 0x;
+//getSceneStackTop__Q24FMOD17MusicStatePrimaryCFv										= 0x;
+//getMemoryUsedImpl__Q24FMOD17MusicStatePrimaryFPQ24FMOD13MemoryTracker				= 0x;
+//getMemoryUsed__Q24FMOD10ThemeStackFPQ24FMOD13MemoryTracker							= 0x;
+//getMemoryUsed__Q24FMOD13CueStateTableFPQ24FMOD13MemoryTracker						= 0x;
+//addTheme__Q24FMOD19MusicStateSecondaryFUiPUi										= 0x;
+//removeTheme__Q24FMOD19MusicStateSecondaryFUi										= 0x;
+//isCueActive__Q24FMOD19MusicStateSecondaryCFUi										= 0x;
+//getThemeStackTop__Q24FMOD19MusicStateSecondaryCFv									= 0x;
+//getSceneStackTop__Q24FMOD19MusicStateSecondaryCFv									= 0x;
+//getMemoryUsedImpl__Q24FMOD19MusicStateSecondaryFPQ24FMOD13MemoryTracker				= 0x;
+//__ct__Q24FMOD9MusicSyncFv															= 0x;
+//clear__Q24FMOD9MusicSyncFv															= 0x;
+//getCurrentBeat__Q24FMOD9MusicSyncCFUxPiPi											= 0x;
+//setFadeLength__Q24FMOD9MusicSyncFUi													= 0x;
+//getNextSyncTime__Q24FMOD9MusicSyncCFUxQ34FMOD5Theme9SyncStyle						= 0x;
+//__ct__Q24FMOD11MusicEngineFv														= 0x;
+//init__Q24FMOD11MusicEngineFPQ24FMOD6SystemUi										= 0x;
+//release__Q24FMOD11MusicEngineFv														= 0x;
+//start__Q24FMOD11MusicEngineFv														= 0x;
+//stop__Q24FMOD11MusicEngineFv														= 0x;
+//reset__Q24FMOD11MusicEngineFv														= 0x;
+//setVolume__Q24FMOD11MusicEngineFf													= 0x;
+//getVolume__Q24FMOD11MusicEngineFPf													= 0x;
+//setPaused__Q24FMOD11MusicEngineFb													= 0x;
+//getPaused__Q24FMOD11MusicEngineFPb													= 0x;
+//setMute__Q24FMOD11MusicEngineFb														= 0x;
+//getMute__Q24FMOD11MusicEngineFPb													= 0x;
+//getInfo__Q24FMOD11MusicEngineFP15FMOD_MUSIC_INFO									= 0x;
+//setCallback__Q24FMOD11MusicEngineFPF23FMOD_MUSIC_CALLBACKTYPEPvPvPv_11FMOD_RESULTPv	= 0x;
+//update__Q24FMOD11MusicEngineFv														= 0x;
+//isPlaying__Q24FMOD11MusicEngineCFPb													= 0x;
+//beginTheme__Q24FMOD11MusicEngineFUiRQ24FMOD15ThemeStackEntry						= 0x;
+//endTheme__Q24FMOD11MusicEngineFRCQ24FMOD15ThemeStackEntry							= 0x;
+//beginCue__Q24FMOD11MusicEngineFUi													= 0x;
+//endCue__Q24FMOD11MusicEngineFUi														= 0x;
+//startTransitionTimer__Q24FMOD11MusicEngineFUx										= 0x;
+//beginDefaultTransition__Q24FMOD11MusicEngineFUi										= 0x;
+//findEmptySecondaryPlayer__Q24FMOD11MusicEngineFv									= 0x;
+//getNextSegment__Q24FMOD11MusicEngineFUiRCQ24FMOD10MusicStateRUi						= 0x;
+//evaluate__Q24FMOD9ConditionCFRCQ24FMOD10MusicStateRb								= 0x;
+//getStartSegment__Q24FMOD11MusicEngineFUiRCQ24FMOD10MusicStateRUi					= 0x;
+//playerCallback__Q24FMOD11MusicEngineF31FMOD_SEGMENTPLAYER_CALLBACKTYPEPvPvPv		= 0x;
+//getMemoryUsedImpl__Q24FMOD11MusicEngineFPQ24FMOD13MemoryTracker						= 0x;
+//getMemoryUsed__Q24FMOD17MusicStatePrimaryFPQ24FMOD13MemoryTracker					= 0x;
+//getMemoryUsed__Q24FMOD19MusicStateSecondaryFPQ24FMOD13MemoryTracker					= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_segmentplayer.cpp
+//calcFadeProgress__4FMODFUxUxUx																				= 0x;
+//__ct__Q24FMOD12SegmentQueueFv																				= 0x;
+//init__Q24FMOD12SegmentQueueFi																				= 0x;
+//release__Q24FMOD12SegmentQueueFv																			= 0x;
+//enqueue__Q24FMOD12SegmentQueueFPQ24FMOD7Segment																= 0x;
+//dequeue__Q24FMOD12SegmentQueueFPPQ24FMOD7Segment															= 0x;
+//clear__Q24FMOD12SegmentQueueFv																				= 0x;
+//endPos__Q24FMOD12SegmentQueueCFv																			= 0x;
+//getMemoryUsedImpl__Q24FMOD12SegmentQueueFPQ24FMOD13MemoryTracker											= 0x;
+//__ct__Q24FMOD15PlaybackHelperIFv																			= 0x;
+//init__Q24FMOD15PlaybackHelperIFPQ24FMOD13SegmentPlayer														= 0x;
+//setFadeout__Q24FMOD15PlaybackHelperIFb																		= 0x;
+//setFadein__Q24FMOD15PlaybackHelperIFb																		= 0x;
+//updateFadeState__Q24FMOD15PlaybackHelperIFv																	= 0x;
+//getPlaying__Q24FMOD15PlaybackHelperICFv																		= 0x;
+//clearFadeState__Q24FMOD15PlaybackHelperIFv																	= 0x;
+//fireSegmentStart__Q24FMOD15PlaybackHelperICFUi																= 0x;
+//fireSegmentEnd__Q24FMOD15PlaybackHelperICFUi																= 0x;
+//firePositionChange__Q24FMOD15PlaybackHelperICFUiUi															= 0x;
+//calcSamples__Q24FMOD15PlaybackHelperICFf																	= 0x;
+//calcSeconds__Q24FMOD15PlaybackHelperICFUx																	= 0x;
+//getFadeEnd__Q24FMOD15PlaybackHelperICFv																		= 0x;
+//startFade__Q24FMOD15PlaybackHelperICFUx																		= 0x;
+//delaySyncStart__Q24FMOD15PlaybackHelperICFUx																= 0x;
+//updateSync__Q24FMOD15PlaybackHelperICFUxPCQ24FMOD7Segmentb													= 0x;
+//getNextSyncTime__Q24FMOD15PlaybackHelperICFUx																= 0x;
+//getDSPClock__Q24FMOD15PlaybackHelperICFPUx																	= 0x;
+playSound__Q24FMOD15PlaybackHelperICFPQ24FMOD5SoundPPQ24FMOD7Channel										= 0x004034d8;
+//__ct__Q24FMOD13SegmentBufferFv																				= 0x;
+//init__Q24FMOD13SegmentBufferFPQ24FMOD15PlaybackHelperI														= 0x;
+//release__Q24FMOD13SegmentBufferFv																			= 0x;
+//cacheNextSegment__Q24FMOD13SegmentBufferFv																	= 0x;
+//cacheSegment__Q24FMOD13SegmentBufferFPQ24FMOD7Segment														= 0x;
+//clear__Q24FMOD13SegmentBufferFv																				= 0x;
+//start__Q24FMOD13SegmentBufferFv																				= 0x;
+//stop__Q24FMOD13SegmentBufferFv																				= 0x;
+//update__Q24FMOD13SegmentBufferFv																			= 0x;
+//getPaused__Q24FMOD15PlaybackHelperICFv																		= 0x;
+//getCurrentTime__Q24FMOD15PlaybackHelperICFv																	= 0x;
+//getCacheDelay__Q24FMOD15PlaybackHelperICFv																	= 0x;
+//advanceStart__Q24FMOD13SegmentBufferFv																		= 0x;
+//advanceEnd__Q24FMOD13SegmentBufferFv																		= 0x;
+//stopEntries__Q24FMOD13SegmentBufferFv																		= 0x;
+//setPaused__Q24FMOD13SegmentBufferFb																			= 0x;
+//getMinimumDelay__Q24FMOD15PlaybackHelperICFv																= 0x;
+//getPauseTime__Q24FMOD15PlaybackHelperICFv																	= 0x;
+//setPosition__Q24FMOD13SegmentBufferFUi																		= 0x;
+//getPosition__Q24FMOD13SegmentBufferCFPUi																	= 0x;
+//getStarving__Q24FMOD13SegmentBufferCFPb																		= 0x;
+//getStartSegment__Q24FMOD13SegmentBufferCFv																	= 0x;
+//getEndSegment__Q24FMOD13SegmentBufferCFv																	= 0x;
+//calcIndex__Q24FMOD13SegmentBufferCFi																		= 0x;
+//__ct__Q24FMOD13SegmentPlayerFv																				= 0x;
+//init__Q24FMOD13SegmentPlayerFPQ24FMOD6SystemPQ24FMOD12ChannelGroupi											= 0x;
+//release__Q24FMOD13SegmentPlayerFv																			= 0x;
+//start__Q24FMOD13SegmentPlayerFv																				= 0x;
+//stop__Q24FMOD13SegmentPlayerFv																				= 0x;
+//update__Q24FMOD13SegmentPlayerFv																			= 0x;
+//getNextSyncTime__Q24FMOD13SegmentPlayerFUx																	= 0x;
+//isEmpty__Q24FMOD13SegmentPlayerCFv																			= 0x;
+//addSegment__Q24FMOD13SegmentPlayerFUi																		= 0x;
+//clearQueue__Q24FMOD13SegmentPlayerFv																		= 0x;
+//stopAll__Q24FMOD13SegmentPlayerFv																			= 0x;
+//clearAll__Q24FMOD13SegmentPlayerFv																			= 0x;
+//setCallback__Q24FMOD13SegmentPlayerFPF31FMOD_SEGMENTPLAYER_CALLBACKTYPEPvPvPv_11FMOD_RESULTPv				= 0x;
+//fireCallback__Q24FMOD13SegmentPlayerF31FMOD_SEGMENTPLAYER_CALLBACKTYPEPvPv									= 0x;
+//update__Q34FMOD13SegmentBuffer5EntryFPCQ34FMOD13SegmentBuffer5Entry											= 0x;
+//cache__Q34FMOD13SegmentBuffer5EntryFPCQ24FMOD14PlaybackHelperPCQ34FMOD13SegmentBuffer5EntryPQ24FMOD7Segment	= 0x;
+//stop__Q34FMOD13SegmentBuffer5EntryFv																		= 0x;
+//clear__Q34FMOD13SegmentBuffer5EntryFv																		= 0x;
+//getPosition__Q34FMOD13SegmentBuffer5EntryCFUxRUx															= 0x;
+//getLength__Q34FMOD13SegmentBuffer5EntryFRUx																	= 0x;
+//pause__Q34FMOD13SegmentBuffer5EntryFv																		= 0x;
+//unpause__Q34FMOD13SegmentBuffer5EntryFUx																	= 0x;
+//seek__Q34FMOD13SegmentBuffer5EntryFxUxUx																	= 0x;
+//getStarving__Q34FMOD13SegmentBuffer5EntryCFPb																= 0x;
+//getState__Q34FMOD13SegmentBuffer5EntryCFv																	= 0x;
+//getSegment__Q34FMOD13SegmentBuffer5EntryCFv																	= 0x;
+//getStartTime__Q34FMOD13SegmentBuffer5EntryCFv																= 0x;
+//getEndTime__Q34FMOD13SegmentBuffer5EntryCFv																	= 0x;
+//getNextSegment__Q24FMOD13SegmentPlayerFPPQ24FMOD7Segment													= 0x;
+//getMemoryUsedImpl__Q24FMOD13SegmentPlayerFPQ24FMOD13MemoryTracker											= 0x;
+//getMemoryUsed__Q24FMOD12SegmentQueueFPQ24FMOD13MemoryTracker												= 0x;
+//getMemoryUsed__Q24FMOD13SegmentPlayerFPQ24FMOD13MemoryTracker												= 0x;
+//getFadeStart__Q24FMOD15PlaybackHelperICFv																	= 0x;
+//getFadeout__Q24FMOD15PlaybackHelperICFv																		= 0x;
+//getFadein__Q24FMOD15PlaybackHelperICFv																		= 0x;
+//getOutputRate__Q24FMOD15PlaybackHelperICFv																	= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_compositionconditions.cpp
+//getMemoryUsedImpl__Q24FMOD9ConditionFPQ24FMOD13MemoryTracker			= 0x;
+//release__Q24FMOD17RefCountConditionFv									= 0x;
+//clone__Q24FMOD17RefCountConditionCFv									= 0x;
+//destroy__Q24FMOD17RefCountConditionFv									= 0x;
+//getMemoryUsedImpl__Q24FMOD17RefCountConditionFPQ24FMOD13MemoryTracker	= 0x;
+//__ct__Q24FMOD18ParameterConditionFv										= 0x;
+//__ct__Q24FMOD17RefCountConditionFv										= 0x;
+//__dt__Q24FMOD17RefCountConditionFv										= 0x;
+//init__Q24FMOD18ParameterConditionFUi									= 0x;
+//evaluate__Q24FMOD18ParameterConditionCFRCQ24FMOD10MusicStateRb			= 0x;
+//getMemoryUsedImpl__Q24FMOD18ParameterConditionFPQ24FMOD13MemoryTracker	= 0x;
+//__ct__Q24FMOD19MusicStateConditionFv									= 0x;
+//evaluate__Q24FMOD19MusicStateConditionCFRCQ24FMOD10MusicStateRb			= 0x;
+//getMemoryUsedImpl__Q24FMOD19MusicStateConditionFPQ24FMOD13MemoryTracker	= 0x;
+//__ct__Q24FMOD17ConstantConditionFv										= 0x;
+//evaluate__Q24FMOD17ConstantConditionCFRCQ24FMOD10MusicStateRb			= 0x;
+//getMemoryUsedImpl__Q24FMOD17ConstantConditionFPQ24FMOD13MemoryTracker	= 0x;
+//type__Q24FMOD17ConstantConditionCFv										= 0x;
+//getMemoryUsed__Q24FMOD17ConstantConditionFPQ24FMOD13MemoryTracker		= 0x;
+//type__Q24FMOD19MusicStateConditionCFv									= 0x;
+//getMemoryUsed__Q24FMOD19MusicStateConditionFPQ24FMOD13MemoryTracker		= 0x;
+//type__Q24FMOD18ParameterConditionCFv									= 0x;
+//getMemoryUsed__Q24FMOD18ParameterConditionFPQ24FMOD13MemoryTracker		= 0x;
+//getMemoryUsed__Q24FMOD17RefCountConditionFPQ24FMOD13MemoryTracker		= 0x;
+//getMemoryUsed__Q24FMOD9ConditionFPQ24FMOD13MemoryTracker				= 0x;
+//__dt__Q24FMOD18ParameterConditionFv										= 0x;
+//__dt__Q24FMOD19MusicStateConditionFv									= 0x;
+//__dt__Q24FMOD17ConstantConditionFv										= 0x;
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventenvelope.cpp
+//__ct__Q24FMOD18EventEnvelopePointFv										= 0x;
+//__ct__Q24FMOD13EventEnvelopeFv											= 0x;
+//init__Q24FMOD13EventEnvelopeFPQ24FMOD16EventEnvelopeDef					= 0x;
+//release__Q24FMOD13EventEnvelopeFv										= 0x;
+//getMemoryUsedImpl__Q24FMOD13EventEnvelopeFPQ24FMOD13MemoryTracker		= 0x;
+//getMemoryUsed__Q24FMOD16EventEnvelopeDefFPQ24FMOD13MemoryTracker		= 0x;
+//__ct__Q24FMOD16EventEnvelopeDefFv										= 0x;
+//init__Q24FMOD16EventEnvelopeDefFPQ24FMOD6System							= 0x;
+//release__Q24FMOD16EventEnvelopeDefFv									= 0x;
+//getValue__Q24FMOD16EventEnvelopeDefFfPf									= 0x;
+//getMemoryUsedImpl__Q24FMOD16EventEnvelopeDefFPQ24FMOD13MemoryTracker	= 0x;
+//getMemoryUsed__Q24FMOD18EventEnvelopePointFPQ24FMOD13MemoryTracker		= 0x;
+//getMemoryUsed__Q24FMOD13EventEnvelopeFPQ24FMOD13MemoryTracker			= 0x;
+
+
+
+// src/SH1R/Code/game/libs/FMOD/src/fmod_sound.cpp
+//release__Q24FMOD5SoundFv											= 0x;
+//setDefaults__Q24FMOD5SoundFfffi										= 0x;
+//getDefaults__Q24FMOD5SoundFPfPfPfPi									= 0x;
+//set3DMinMaxDistance__Q24FMOD5SoundFff								= 0x;
+//setSubSound__Q24FMOD5SoundFiPQ24FMOD5Sound							= 0x;
+//getSubSound__Q24FMOD5SoundFiPPQ24FMOD5Sound							= 0x;
+//getLength__Q24FMOD5SoundFPUiUi										= 0x;
+//getFormat__Q24FMOD5SoundFP15FMOD_SOUND_TYPEP17FMOD_SOUND_FORMATPiPi	= 0x;
+//getNumSubSounds__Q24FMOD5SoundFPi									= 0x;
+//getOpenState__Q24FMOD5SoundFP14FMOD_OPENSTATEPUiPb					= 0x;
+//getNumSyncPoints__Q24FMOD5SoundFPi									= 0x;
+//getSyncPoint__Q24FMOD5SoundFiPP14FMOD_SYNCPOINT						= 0x;
+//getSyncPointInfo__Q24FMOD5SoundFP14FMOD_SYNCPOINTPciPUiUi			= 0x;
+//setMode__Q24FMOD5SoundFUi											= 0x;
+//getMode__Q24FMOD5SoundFPUi											= 0x;
+//getMemoryInfo__Q24FMOD5SoundFUiUiPUiPUi								= 0x;
+
+
+
+// Unknown files
+
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_eventinstancepool.cpp
+// src/SH1R/Code/game/libs/FMOD/tools/fmod_event/src/fmod_buckethash.cpp

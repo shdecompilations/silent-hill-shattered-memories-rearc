@@ -1,0 +1,2167 @@
+// src/RenderWare/rwsdk/src/babinfrm.c
+_rwFrameListStreamRead          		= 0x002e7d60;
+RwFrameRegisterPluginStream     		= 0x002e80b0;
+_rwFrameListDeinitialize        		= 0x002e80e8;
+
+
+// src/RenderWare/rwsdk/src/babintex.c
+RwTextureStreamWrite            		= 0x002e8130;
+RwTextureStreamRead             		= 0x002e8278;
+RwTexDictionaryStreamRead       		= 0x002e84b8;
+RwTextureRegisterPluginStream   		= 0x002e8790;
+RwTextureStreamGetSize          		= 0x002e87c8;
+destroyTexture							= 0x002E8848;
+
+
+// src/RenderWare/rwsdk/src/bacamera.c
+CameraBuildPerspClipPlanes      		= 0x002e8870;
+CameraBuildPerspViewMatrix      		= 0x002e9290;
+CameraBuildParallelClipPlanes   		= 0x002e9468;
+CameraBuildParallelViewMatrix   		= 0x002e99d0;
+RwCameraCreate                  		= 0x002e9ba8;
+RwCameraClone                   		= 0x002e9d28;
+RwCameraBeginUpdate             		= 0x002e9ea8;
+RwCameraEndUpdate               		= 0x002e9ec8;
+RwCameraClear                   		= 0x002e9ee8;
+RwCameraShowRaster              		= 0x002e9f20;
+RwCameraDestroy                 		= 0x002e9f58;
+RwCameraSetViewOffset           		= 0x002e9fb8;
+RwCameraSetViewWindow           		= 0x002ea000;
+RwCameraSetProjection           		= 0x002ea078;
+RwCameraSetNearClipPlane        		= 0x002ea1a8;
+RwCameraSetFarClipPlane         		= 0x002ea298;
+RwCameraRegisterPlugin          		= 0x002ea380;
+RwCameraFrustumTestSphere       		= 0x002ea3d0;
+_rwCameraClose                  		= 0x002ea4d8;
+_rwCameraOpen                   		= 0x002ea550;
+CameraSync                      		= 0x002ea5e0;
+CameraEndUpdate                 		= 0x002ea6a8;
+CameraBeginUpdate               		= 0x002ea700;
+
+
+// src/RenderWare/rwsdk/src/badevice.c
+CorePluginAttach               			= 0x002EA760;
+RwEngineGetNumSubSystems       			= 0x002EA950;
+RwEngineGetNumVideoModes       			= 0x002EA9A0;
+RwEngineGetCurrentVideoMode    			= 0x002EAA10;
+RwEngineSetVideoMode           			= 0x002EAA80;
+RwEngineStop   	        	   			= 0x002EAAE8;
+RwEngineStart                  			= 0x002EAB98;
+RwEngineClose  	        	   			= 0x002EACA0;
+RwEngineOpen   	        	   			= 0x002EAD28;
+RwEngineGetVersion	        			= 0x002EAE68;
+RwEngineInit                   			= 0x002EAE78;
+RwEngineRegisterPlugin         			= 0x002EAFB0;
+RwEngineGetPluginOffset        			= 0x002EAFF0;
+RwEngineTerm   	        	   			= 0x002EB018;
+RwEngineGetSubSystemInfo       			= 0x002EB060;
+RwEngineSetSubSystem           			= 0x002EB118;
+RwEngineGetVideoModeInfo       			= 0x002EB1A0;
+_rwDeviceSystemRequest         			= 0x002EB220;
+_rwGetNumEngineInstances       			= 0x002EB328;
+MallocWrapper                  			= 0x002EB330;
+FreeWrapper                    			= 0x002EB358;
+
+
+// src/RenderWare/rwsdk/src/baframe.c
+rwFrameCloneRecurse						= 0x002eb390;
+rwFrameInternalInit						= 0x002eb4e8;
+RwFrameTranslate						= 0x002eb5e0;
+RwFrameRotate							= 0x002eb670;
+RwFrameTransform						= 0x002eb708;
+RwFrameSetIdentity						= 0x002eb798;
+RwFrameDestroyHierarchy					= 0x002eb860;
+RwFrameForAllChildren					= 0x002eb918;
+RwFrameRemoveChild						= 0x002eb988;
+RwFrameAddChild							= 0x002eba90;
+RwFrameAddChildNoUpdate					= 0x002ebbb8;
+RwFrameGetRoot							= 0x002ebc48;
+RwFrameGetLTM							= 0x002ebc50;
+RwFrameUpdateObjects					= 0x002ebc90;
+RwFrameSetFreeListCreateParams			= 0x002ebd00;
+RwFrameCreate							= 0x002ebd10;
+RwFrameDestroy							= 0x002ebd70;
+RwFrameDirty							= 0x002ebe30;
+RwFrameRegisterPlugin					= 0x002ebe50;
+RwFrameGetPluginOffset					= 0x002ebe98;
+_rwFrameCloneAndLinkClones				= 0x002ebec0;
+_rwFramePurgeClone						= 0x002ebf08;
+_rwFrameClose							= 0x002ebfa8;
+_rwFrameOpen							= 0x002ec020;
+rwSetHierarchyRoot						= 0x002ec0b8;
+rwFrameDestroyRecurse					= 0x002ec118;
+
+
+// src/RenderWare/rwsdk/src/baimage.c
+_rwImageOpen							= 0x002ec1c8;
+_rwImageClose							= 0x002ec398;
+RwImageMakeMask							= 0x002ec500;
+RwImageApplyMask						= 0x002ec610;
+ImagePathForAllFullNames				= 0x002ecae8;
+RwImageRead								= 0x002ecdf8;
+RwImageRegisterImageFormat				= 0x002ecf20;
+RwImageReadMaskedImage					= 0x002ed0c0;
+ImageConvertDepth						= 0x002ed290;
+RwImageGammaCorrect						= 0x002ed458;
+RwImageCreate							= 0x002ed7b8;
+RwImageDestroy							= 0x002ed860;
+RwImageAllocatePixels					= 0x002ed8d0;
+RwImageFreePixels						= 0x002ed9e0;
+RwImageCopy								= 0x002eda30;
+RwImageSetPath							= 0x002edb60;
+RwImageFindFileType						= 0x002edc70;
+ImageAttempRead							= 0x002edcb0;
+ImageDetermineExtender					= 0x002edd08;
+
+
+// src/RenderWare/rwsdk/src/baimras.c
+RwImageSetFromRaster					= 0x002eddf0;
+RwRasterSetFromImage					= 0x002ede58;
+RwImageFindRasterFormat					= 0x002edec0;
+
+
+// src/RenderWare/rwsdk/src/batextur.c
+PalettizeMipmaps						= 0x002EF428;
+TextureImageReadAndSize					= 0x002EF630;
+TextureDefaultNormalRead				= 0x002EFA60;
+TextureDefaultMipmapRead				= 0x002EFCD8;
+TextureRasterDefaultBuildMipmaps		= 0x002F0260;
+RwTextureRead							= 0x002F0538;
+_rwTextureClose							= 0x002F0688;
+_rwTextureOpen							= 0x002F0850;
+RwTextureSetMipmapping					= 0x002F0A98;
+RwTextureGetMipmapping					= 0x002F0AB8;
+RwTextureSetAutoMipmapping				= 0x002F0AD8;
+RwTextureGetAutoMipmapping				= 0x002F0AF8;
+RwTextureGenerateMipmapName				= 0x002F0B28;
+RwTextureRasterGenerateMipmaps			= 0x002F0B70;
+RwTextureSetName						= 0x002F0BC8;
+RwTextureSetMaskName					= 0x002F0C68;
+RwTexDictionaryCreate					= 0x002F0D10;
+RwTexDictionaryDestroy					= 0x002F0DF8;
+RwTextureCreate							= 0x002F0EA8;
+RwTextureDestroy						= 0x002F0F38;
+RwTextureSetRaster						= 0x002F0FF0;
+RwTexDictionaryAddTexture				= 0x002F1040;
+RwTexDictionaryRemoveTexture			= 0x002F1098;
+RwTexDictionaryFindNamedTexture			= 0x002F10D0;
+RwTexDictionaryGetCurrent				= 0x002F11A0;
+RwTexDictionarySetCurrent				= 0x002F11C0;
+RwTexDictionaryForAllTextures           = 0x002F11E0;
+RwTexDictionaryForAllTexDictionaries    = 0x002F1250;
+RwTextureRegisterPlugin					= 0x002F12C8;
+TextureDefaultMipmapName				= 0x002F1310;
+TextureDefaultRead						= 0x002F13C8;
+TextureDefaultFind						= 0x002F1410;
+
+
+// src/RenderWare/rwsdk/src/batypehf.c
+_rwObjectHasFrameSetFrame				= 0x002F1498;
+_rwObjectHasFrameReleaseFrame			= 0x002F1508;
+
+
+// src/RenderWare/rwsdk/src/babbox.c
+RwBBoxCalculate							= 0x00316870;
+
+
+// src/RenderWare/rwsdk/src/baraster.c
+_rwRasterOpen							= 0x002EDF68;
+RwRasterCreate							= 0x002EE060;
+RwRasterDestroy							= 0x002EE168;
+RwRasterGetNumLevels					= 0x002EE1E0;
+RwRasterSubRaster						= 0x002EE230;
+RwRasterRenderFast						= 0x002EE2D0;
+RwRasterPushContext						= 0x002EE318;
+RwRasterPopContext						= 0x002EE390;
+RwRasterShowRaster						= 0x002EE400;
+RwRasterLock							= 0x002EE468;
+RwRasterUnlock							= 0x002EE4A8;
+RwRasterLockPalette						= 0x002EE4E8;
+RwRasterUnlockPalette					= 0x002EE520;
+RwRasterRegisterPlugin					= 0x002EE568;
+_rwRasterClose							= 0x002EE5B8;
+
+
+// src/RenderWare/rwsdk/src/baresamp.c
+ImageResampleGetSpan					= 0x002EE630;
+ImageResampleGetAvgPixel				= 0x002EE988;
+RwImageResample							= 0x002EEC18;
+RwImageCreateResample					= 0x002EEE28;
+
+
+// src/RenderWare/rwsdk/src/basync.c
+FrameSyncHierarchy						= 0x002EEF40;
+_rwFrameSyncDirty						= 0x002EF120;
+_rwFrameSyncHierarchyLTM				= 0x002EF188;
+FrameSyncHierarchyRecurse				= 0x002EF250;
+FrameSyncHierarchyRecurseNoLT			= 0x002EF318;
+FrameSyncHierarchyLTMRecurse			= 0x002EF3A0;
+
+
+// src/RenderWare/rwsdk/src/pipe/p2/im3dpipe.c
+RwIm3DRenderIndexedPrimitive			= 0x002F1538;
+RwIm3DRenderPrimitive					= 0x002F16F8;
+RwIm3DSetRenderPipeline					= 0x002F18B0;
+_rwIm3DOpen								= 0x002F1BF0;
+_rwIm3DClose							= 0x002F1CD0;
+RwIm3DTransform							= 0x002F1D40;
+RwIm3DEnd								= 0x002F1DF0;
+RwIm3DRenderLine						= 0x002F1E40;
+RwIm3DGetRenderPipeline					= 0x002F1E58;
+RwIm3DSetTransformPipeline				= 0x002F1F90;
+
+
+// src/RenderWare/rwsdk/src/pipe/p2/bapipe.c
+_rwPipeInitForCamera					= 0x002F1FF0;
+_rwPipeAttach							= 0x002F2020;
+_rwRenderPipelineClose					= 0x002F2048;
+_rwRenderPipelineOpen					= 0x002F2050;
+
+
+// src/RenderWare/rwsdk/src/pipe/p2/p2core.c
+_rxPipelineOpen							= 0x002F2058;
+PipelineNodeDestroy						= 0x002F2118;
+_rxPipelineClose						= 0x002F2548;
+RxPipelineCreate						= 0x002F25B0;
+_rxPipelineDestroy						= 0x002F2640;
+RxHeapGetGlobalHeap						= 0x002F26F8;
+RxPipelineExecute						= 0x002F2700;
+
+                                
+// src/RenderWare/rwsdk/src/pipe/p2/p2heap.c
+HeapSuperBlockReset						= 0x002F27F8;
+RxHeapFree								= 0x002F29D8;
+RxHeapCreate							= 0x002F2C60;
+RxHeapDestroy							= 0x002F2DF8;
+_rxHeapReset							= 0x002F2E98;
+
+
+// src/RenderWare/rwsdk/src/pipe/p2/p2renderstate.c
+RxRenderStateVectorSetDefaultRenderStateVector	= 0x002F2F50;
+
+
+// src/RenderWare/rwsdk/src/pipe/p2/im3dpipe.c
+_rwIm3DCreatePlatformTransformPipeline	= 0x002F30C8;
+_rwIm3DCreatePlatformRenderPipelines	= 0x002F30D0;
+_rwIm3DDestroyPlatformTransformPipeline	= 0x002F30E0;
+_rwIm3DDestroyPlatformRenderPipelines	= 0x002F30D8;
+
+
+// src/RenderWare/rwsdk/src/pipe/p2/p2altmdl.c
+_rxPacketDestroy						= 0x00316970;
+
+
+// src/RenderWare/rwsdk/src/plcore/babinary.c
+ChunkIsComplex							= 0x002F30E8;
+RwStreamFindChunk						= 0x002F3130;
+RwStreamReadChunkHeaderInfo				= 0x002F3310;
+_rwStreamWriteVersionedChunkHeader		= 0x002F3488;
+RwStreamWriteReal						= 0x002F34E0;
+RwStreamWriteInt32						= 0x002F3578;
+RwStreamWriteInt16						= 0x002F35A0;
+RwStreamReadReal						= 0x002F35C8;
+RwStreamReadInt32						= 0x002F3618;
+RwStreamReadInt16						= 0x002F3668;
+_rwStreamReadChunkHeader				= 0x002F36B8;
+
+
+// src/RenderWare/rwsdk/src/plcore/bacolor.c
+_rwColorOpen							= 0x002F37E0;
+_rwColorClose							= 0x002F3800;
+
+
+// src/RenderWare/rwsdk/src/plcore/baerr.c
+_rwerror								= 0x002F3820;
+_rwErrorOpen							= 0x002F3860;
+_rwErrorClose							= 0x002F38A0;
+RwErrorGet								= 0x002F38C0;
+RwErrorSet								= 0x002F3908;
+
+
+// src/RenderWare/rwsdk/src/plcore/balist.c
+_rwSListCreate							= 0x002F3978;
+_rwSListDestroy							= 0x002F3A80;
+_rwSListDestroyEndEntries				= 0x002F3AE8;
+_rwSListGetEntry						= 0x002F3B00;
+_rwSListGetNewEntry						= 0x002F3B18;
+_rwSListGetNewEntries					= 0x002F3C20;
+_rwSListGetNumEntries					= 0x002F3D40;
+_rwSListGetBegin						= 0x002F3D50;
+_rwSListGetEnd							= 0x002F3D58;
+
+
+// src/RenderWare/rwsdk/src/plcore/bamatrix.c
+MatrixMultiply							= 0x002F3D70;
+MatrixOrthoNormalize					= 0x002F3FD0;
+MatrixInvertGeneric						= 0x002F4500;
+MatrixQueryRotateDegenerateUnitAxis		= 0x002F4738;
+MatrixQueryRotate						= 0x002F48C0;
+RwMatrixOptimize						= 0x002F4BD8;
+RwMatrixRotateOneMinusCosineSine		= 0x002F4E00;
+RwMatrixInvert							= 0x002F5088;
+RwMatrixScale							= 0x002F5208;
+RwMatrixTranslate						= 0x002F5448;
+RwEngineGetMatrixTolerances				= 0x002F5608;
+RwEngineSetMatrixTolerances				= 0x002F5640;
+RwMatrixDestroy							= 0x002F5678;
+RwMatrixCreate							= 0x002F56C0;
+RwMatrixMultiply						= 0x002F5750;
+RwMatrixTransform						= 0x002F57D0;
+RwMatrixOrthoNormalize					= 0x002F5990;
+RwMatrixRotate							= 0x002F59B0;
+RwMatrixQueryRotate						= 0x002F5AD8;
+RwMatrixUpdate							= 0x002F5AF8;
+_rwMatrixDeterminant					= 0x002F5B18;
+_rwMatrixNormalError					= 0x002F5B98;
+_rwMatrixOrthogonalError				= 0x002F5C40;
+_rwMatrixSetMultFn						= 0x002F5CD8;
+_rwMatrixOpen							= 0x002F5D08;
+_rwMatrixClose							= 0x002F5DD0;
+
+
+// src/RenderWare/rwsdk/src/plcore/bamemory.c
+RwFreeListCreate						= 0x002f5e48;
+RwFreeListCreateAndPreallocateSpace		= 0x002f6000;
+RwFreeListPurgeAllFreeLists				= 0x002f6378;
+RwFreeListDestroy						= 0x002f64d0;
+RwFreeListForAllUsed 					= 0x002f66c8;
+_rwMemoryClose 							= 0x002f6850;
+_rwMemoryOpen 							= 0x002f68a8;
+_rwFreeListEnable 						= 0x002f69b8;
+_RwFreeListFree		 					= 0x002f69c0;
+FreeListCreate		 					= 0x002f6a80;
+HMalloc		 							= 0x002f6c30;
+HRealloc		 						= 0x002f6c50;
+HCalloc		 							= 0x002f6c70;
+
+
+// src/RenderWare/rwsdk/src/plcore/baresour.c
+_rwResourcesOpen						= 0x002F6C90;
+RwResourcesAllocateResEntry				= 0x002F6DC0;
+RwResourcesFreeResEntry					= 0x002F71E0;
+_rwResourcesPurge						= 0x002F7288;
+_rwResourcesClose						= 0x002F7318;
+
+
+// src/RenderWare/rwsdk/src/plcore/bastream.c
+_rwStreamInitialize						= 0x002F73A0;
+RwStreamRead							= 0x002F7600;
+RwStreamWrite							= 0x002F7790;
+RwStreamSkip							= 0x002F7968;
+RwStreamOpen							= 0x002F7A98;
+RwStreamClose							= 0x002F7B50;
+_rwStreamModuleOpen						= 0x002F7C60;
+_rwStreamModuleClose					= 0x002F7CE8;
+                                            
+
+// src/RenderWare/rwsdk/src/plcore/batkbin.c
+_rwPluginRegistryReadDataChunks			= 0x002F7D48;
+_rwPluginRegistryAddPluginStream		= 0x002F7ED8;
+_rwPluginRegistryAddPlgnStrmlwysCB		= 0x002F7F18;
+_rwPluginRegistryAddPlgnStrmRightsCB	= 0x002F7F50;
+_rwPluginRegistryWriteDataChunks		= 0x002F7F88;
+_rwPluginRegistrySkipDataChunks			= 0x002F80C8;
+_rwPluginRegistryGetSize				= 0x002F8170;
+_rwPluginRegistryInvokeRights			= 0x002F81E8;
+
+
+// src/RenderWare/rwsdk/src/plcore/batkreg.c
+_rwPluginRegistryClose					= 0x002F8258;
+_rwPluginRegistryAddPlugin				= 0x002F8398;
+_rwPluginRegistryOpen					= 0x002F8680;
+_rwPluginRegistryGetPluginOffset		= 0x002F86E0;
+_rwPluginRegistryInitObject				= 0x002F8710;
+_rwPluginRegistryDeInitObject			= 0x002F87A8;
+_rwPluginRegistryCopyObject				= 0x002F8808;
+rwDestroyEntry							= 0x002F8878;
+PluginDefaultConstructor				= 0x002F88C8;
+PluginDefaultDestructor					= 0x002F88D0;
+PluginDefaultCopy						= 0x002F88D8;
+
+
+// src/RenderWare/rwsdk/src/plcore/bavector.c
+RwV3dNormalize							= 0x002F88E0;
+RwV3dLength								= 0x002F8960;
+RwV2dLength								= 0x002F8998;
+RwV2dNormalize							= 0x002F89C0;
+RwV3dTransformPoint						= 0x002F8A78;
+RwV3dTransformPoints					= 0x002F8AB8;
+RwV3dTransformVector					= 0x002F8AF8;
+_rwV3dNormalize							= 0x002F8B38;
+_rwVectorOpen							= 0x002F8BC0;
+_rwVectorClose							= 0x002F8C20;
+_rwVectorSetMultFn						= 0x002F8C40;
+VectorMultPoints						= 0x002F8C98;
+VectorMultPoint							= 0x002F8D50;
+VectorMultVectors						= 0x002F8DE8;
+VectorMultVector						= 0x002F8E88;
+
+
+// src/RenderWare/rwsdk/src/plcore/resmem.c
+_rwResHeapAlloc							= 0x002f8f08;
+_rwResHeapInit							= 0x002f9038;
+_rwResHeapClose							= 0x002f9090;
+_rwResHeapCalloc						= 0x002F9098;
+_rwResHeapFree							= 0x002f90a0;
+
+
+// src/RenderWare/rwsdk/src/plcore/rwgrp.c
+_rwChunkGroupOpen						= 0x002F9158;
+_rwChunkGroupClose						= 0x002F91E0;
+
+
+// src/RenderWare/rwsdk/src/plcore/rwstring.c
+_rwStringOpen							= 0x002f9258;
+_rwStringStreamFindAndRead				= 0x002f9360;
+_rwStringClose							= 0x002f9630;
+_rwStringStreamGetSize					= 0x002f9638;
+_rwStringStreamWrite					= 0x002f9670;
+StrICmp									= 0x002F9710;
+StrUpr									= 0x002F9780;
+StrLwr									= 0x002F97C8;
+StrChr									= 0x002F9810;
+StrRChr									= 0x002F9848;
+
+
+// src/RenderWare/rwsdk/driver/common/palquant.c
+LeafAddPixel							= 0x002f98c0;
+LeafCalcStats							= 0x002f9a20;
+StatsAdd								= 0x02f9b58;
+StatsSub								= 0x002f9cb0;
+RepresentativeColor						= 0x002f9de8;
+RwPalQuantAddImage						= 0x002f9f08;
+assignindex								= 0x002fa3a0;
+addvolume								= 0x002fa568;
+nCut									= 0x002fa7a0;
+RwPalQuantResolvePalette				= 0x002fada8;
+RwPalQuantMatchImage					= 0x002fb278;
+RwPalQuantInit							= 0x002fb8d8;
+RwPalQuantTerm							= 0x002fb9e0;
+CalcNodeWeights							= 0x002fba90;
+CountLeafs								= 0x002fbbd8;
+ExtractNodes							= 0x002fbc50;
+GetIndex								= 0x002fbcf8;
+DeleteOctTree							= 0x002fbd40;
+
+
+// src/RenderWare/rwsdk/driver/common/imrascnv.c
+_rwImageFindAlphaType	= 0x00316A10;
+
+
+// src/RenderWare/rwsdk/driver/sky2/badma.c
+rwDMAHandler							= 0x002fbde0;
+rwDMAVSYNCHandler						= 0x002fc3a8;
+_rwDMAClosePkt							= 0x002fc678;
+_rwDMAForceBufferSwap					= 0x002fcbf8;
+_rwDMAAddPkt							= 0x002fced0;
+_rwDMAReqFlip							= 0x002fd0f0;
+_rwDMAOpenGIFPkt						= 0x002fd278;
+_rwDMAOpenVIFPkt						= 0x002fd880;
+_rwDMAFreeSPR							= 0x002fde28;
+_rwDMADMAPktAllocHigh					= 0x002fdfb0;
+_rwDMAAddImageUpload					= 0x002fe270;
+_rwDMAHook								= 0x002fe4a8;
+_rwDMAUnhook							= 0x002fe5e0;
+_rwDMADmaOpen							= 0x002fe848;
+_rwDMAYieldCallbackSet					= 0x002feb40;
+_rwDMAAddPURef							= 0x002feb50;
+_rwDMAWaitQueue							= 0x002fec10;
+_rwDMAUnhookPrimitive					= 0x002fee20;
+_rwDMADmaClose							= 0x002feeb8;
+
+
+// src/RenderWare/rwsdk/driver/sky2/basky.c
+_rwSkySetRenderState					= 0x002FEF48;
+SkyGetRenderState						= 0x002FFA88;
+RpSkyRenderStateSet						= 0x002FFEB8;
+SkyCameraBeginUpdate					= 0x003000D0;
+SkyGetRasterFormat						= 0x003016F0;
+calcOffsets								= 0x00301AD0;
+SkyRasterCreate							= 0x00302C50;
+_skyRasterRecreateDMATags				= 0x00304488;
+SkyRasterSubRaster						= 0x003048F8;
+SkyRasterDestroy						= 0x00304CA0;
+SkyRasterLock_32to8						= 0x00304DF0;
+SkyRasterLock_16to4						= 0x00305038;
+SkyRasterUnlock_8to32					= 0x00305348;
+SkyRasterUnlock_4to16					= 0x003055B0;
+SkyRasterLock							= 0x003058D8;
+SkyRasterUnlock							= 0x00306128;
+writeTEXToStream						= 0x00306338;
+readTEXFromStream						= 0x00306598;
+SkyNativeTextureWrite					= 0x003068C0;
+SkyNativeTextureRead					= 0x003069B0;
+setInitialRenderState					= 0x00306BF0;
+SkyUseMode								= 0x00306DA0;
+SkyOpen									= 0x00306EE0;
+SkyFinalizeStart						= 0x00307260;
+setUpFSAA0								= 0x00307350;
+skyCustomModeIsOk						= 0x003079C0;
+SkyStart								= 0x00307D18;
+SkySystem								= 0x00308A48;
+_rpSkyFrameBufferRastersUpdate			= 0x00308D30;
+SkyCreateFBRaster						= 0x00308E68;
+SkyCreateDBRaster						= 0x00309048;
+_rpSkyCreateFrameBufferRasters			= 0x00309238;
+SkyGSMipGenerate						= 0x00309310;
+_rwDeviceGetHandle						= 0x00309A78;
+_rpSkyDestroyFrameBufferRasters			= 0x00309A88;
+RpSkySelectDeepZBuffer					= 0x00309B20;
+RpSkyTextureSetMipmapK					= 0x00309B90;
+RpSkySelectTrueTSClipper				= 0x00309C18;
+RpSkySelectTrueTLClipper				= 0x00309C28;
+RpSkyRenderStateGet						= 0x00309C38;
+RpSkyGetDisplayBufferRaster				= 0x00309CE8;
+_rwDeviceRegisterPlugin					= 0x00309CF0;
+skyReadTexCB							= 0x00309DB0;
+skyWriteTexCB							= 0x00309E28;
+skyGetSizeTexCB							= 0x00309E80;
+SkyRasterShowRaster						= 0x00309EA0;
+SkyRasterLockPalette					= 0x00309F48;
+SkyRasterUnlockPalette					= 0x0030A000;
+SkyNativeTextureGetSize					= 0x0030A160;
+SkyNoStandard							= 0x0030A1F8;
+
+
+// src/RenderWare/rwsdk/driver/sky2/baskytran.c
+matrixASMMult							= 0x0030A208;
+vectorASMMultPointSingle				= 0x0030A280;
+vectorASMMultPoints						= 0x0030A2E0;
+vectorASMMultVectorSingle				= 0x0030A370;
+vectorASMMultVectors					= 0x0030A3C8;
+
+
+// src/RenderWare/rwsdk/driver/sky2/skyblit.c
+spriteSetup								= 0x0030A450;
+spriteUV								= 0x0030A740;
+spriteUnsetup							= 0x0030A8E0;
+_rwSkyRasterClearRect					= 0x0030AA70;
+unScaledSpriteClip						= 0x0030AEA8;
+scaledSpriteClip						= 0x0030AFE8;
+skyRasterSetupForUpload					= 0x0030B1B0;
+_rwSkyRasterRender						= 0x0030B568;
+_rwSkyRasterRenderScaled				= 0x0030CEB8;
+_rwSkyRasterRenderFast					= 0x0030E530;
+_rwSkyRasterFinaliseStart				= 0x0030F4D8;
+_rwSkyRasterInitiateStop				= 0x0030F550;
+_rwSkyRasterClear						= 0x0030F5A0;
+
+
+// src/RenderWare/rwsdk/driver/sky2/skyconv.c
+_rwSkyImageFindRasterFormat				= 0x0030F620;
+_rwSkyImageGetRaster					= 0x0030F7B8;
+copyRGBAPalette							= 0x003101D0;
+SkyRasterSetImageNormalPalettised		= 0x00310428;
+SkyRasterSetImageNormal					= 0x00310718;
+_rwSkyRGBToPixel						= 0x00310B78;
+_rwSkyPixelToRGB						= 0x00310C70;
+_rwSkyRasterSetImage					= 0x00310D50;
+
+
+// src/RenderWare/rwsdk/driver/sky2/skyinst.c
+open2DVU1Pkt							= 0x00310E60;
+openVU1SetupPktNew						= 0x00311048;
+closeAndDispatchVU1Packet				= 0x003112A0;
+initVu1DispatchStuff					= 0x00311318;
+addCopyVU1Line							= 0x003116C8;
+addCopyVU1Triangle						= 0x00311860;
+addCopyVU1PrimLineList					= 0x00311A50;
+addCopyVU1PrimTriStrip					= 0x00312410;
+addCopyVU1PrimTriFan					= 0x003126F8;
+addCopyVU1IndPrimLineList				= 0x003129C0;
+addCopyVU1IndPrimPolyLine				= 0x00312C40;
+addCopyVU1IndPrimTriList				= 0x00312EC0;
+addCopyVU1IndPrimTriStrip				= 0x003131A8;
+addCopyVU1IndPrimTriFan					= 0x003134B8;
+_rwSkyPipeSetupForCamera				= 0x003137A8;
+_rwSkyOverloadPipelines					= 0x00313B88;
+_rwSkyUnOverloadPipelines				= 0x00313BD8;
+SkyIm2DRenderLine						= 0x00313BE0;
+SkyIm2DRenderTriangle					= 0x00313C38;
+SkyIm2DRenderPrimitive					= 0x00313C98;
+SkyIm2DRenderIndexedPrimitive			= 0x00313D08;
+                                          
+
+// src/RenderWare/rwsdk/driver/sky2/texcache.c
+_SkyBuildPktForUpLoadAlignedContiguousRectangle	= 0x00313D70;
+skyPrepareUploadRaster							= 0x00313FC8;
+_SkyDdispatchUpLoadAlignedContiguousRectangle	= 0x003141C8;
+_SkyUpLoadAlignedRectangle						= 0x00314438;
+skyTexCacheMemRasterToGs						= 0x00314700;
+_skyTexCacheUploadRaster						= 0x00314EC8;
+skyTexCacheOpenCache							= 0x00315408;
+skyTexCacheCloseCache							= 0x00315508;
+skyTexCacheUploadPalette						= 0x00315630;
+RpSkyTexCacheAccessRaster						= 0x00315960;
+RpSkyTexCacheReleaseRaster						= 0x00315EC8;
+RpSkyTexCacheRasterLock							= 0x003160D0;
+RpSkyTexCacheRestore							= 0x003163C0;
+RpSkyTexCacheAccessSpeculate					= 0x00316638;
+RpSkyTexCacheFlush								= 0x00316718;
+RpSkyTexGetTex0									= 0x00316748;
+RpSkyTexCalcTex1								= 0x00316770;
+skyTexCacheEndFrame								= 0x003167E8;
+_skyTexCacheNullUploadRaster					= 0x00316818;
+
+
+// src/RenderWare/rwsdk/driver/sky2/baevent.c
+_rwSkyInitConfigSystem					= 0x00316b98;
+
+
+// src/RenderWare/rwsdk/os/sky/osintf.c
+_rwpathisabsolute						= 0x002f9878;
+
+
+// src/RenderWare/rwsdk/plugin/pds/rppds.c
+RpPDSPluginAttach						= 0x00316c00;
+RpPDSRegisterPipe						= 0x00316ce0;
+RpPDSGetPipe							= 0x00316d30;
+PDSEngineOpen							= 0x00316d68;
+PDSEngineClose							= 0x00316db8;
+PDSMaterialRights						= 0x00316e00;
+PDSAtomicRights							= 0x00316e30;
+PDSSectorRights							= 0x00316e60;
+
+
+// src/RenderWare/rwsdk/plugin/pds/PDS_register.c
+PDSRegistryAddPipe						= 0x00317C18;
+PDSRegistryCreatePipes					= 0x00317E20;
+PDSRegistrySetup						= 0x00317F78;
+PDSRegistryEmpty						= 0x00317FE0;
+PDSRegistryGetPipe						= 0x00318078;
+
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_MatfxGeneric/G3_MatfxGeneric_Node.c
+RpPDS_G3_Matfx_PS2AllMatBridgeCallBack  = 0x00316e90;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_SkinGeneric/G3_SkinGeneric_Node.c
+RpPDS_G3_Skin_PS2AllObjectSetupCallBack	= 0x00316f18;
+RpPDS_G3_Skin_PS2AllInstanceCallBack	= 0x00317628;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/PDS_Matfx/G3_MatfxCommon.c
+_rpMatFXSyncEffectMatrix	 			= 0x003176a8;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/PDS_Skin/G3_SkinCommon.c
+_rpSkinMatrixUpdating		 			= 0x003177d8;
+_rpSkinWeightsInstancing	 			= 0x00317b98;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_BemGeneric/G3_BemGeneric_Node.c
+RpPDS_G3_Bem_PS2AllMatBridgeCallBack 	= 0x003183a8;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_DupGeneric/G3_DupGeneric_Node.c
+RpPDS_G3_Dup_PS2AllMatBridgeCallBack 	= 0x00319040;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_DupUva/G3_DupUva_Node.c
+RpPDS_G3_DupUva_PS2AllMatBridgeCallBack = 0x00319b28;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_EmbGeneric/G3_EmbGeneric_Node.c
+RpPDS_G3_Emb_PS2AllMatBridgeCallBack 	= 0x0031a6c0;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_GemGeneric/G3_GemGeneric_Node.c
+RpPDS_G3_Gem_PS2AllMatBridgeCallBack 	= 0x0031b0e0;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/G3_Uva/G3_Uva_Node.c
+RpPDS_G3_Uva_PS2AllMatBridgeCallBack 	= 0x0031bc10;
+
+
+// src/RenderWare/rwsdk/plugin/pds/sky2/PDS_pipe.c
+RpPDSSkyMatPipeCreate					= 0x003180B0;
+RpPDSSkyObjPipeCreate					= 0x003182E0;
+
+
+// src/RenderWare/rwsdk/plugin/collis/colldata.c
+RpCollisionPluginAttach					= 0x0031C508;
+CollisionOpen							= 0x0031C630;
+CollisionClose							= 0x0031C698;
+CollisionDataDestructor					= 0x0031C6B0;
+CollisionDataConstructor				= 0x0031C6F8;
+CollisionDataStreamGetSize				= 0x0031C708;
+CollisionDataStreamWrite				= 0x0031C738;
+CollisionDataStreamRead					= 0x0031C7B0;
+CollisionAtomicInit						= 0x0031C938;
+
+
+// src/RenderWare/rwsdk/plugin/collis/ctdata.c
+_rpCollTreeStreamWrite					= 0x0031C958;
+_rpCollTreeStreamRead					= 0x0031CAF0;
+_rpCollTreeStreamReadPre36001			= 0x0031CD60;
+_rpCollTreeDestroy						= 0x0031D138;
+_rpCollTreeStreamGetSize				= 0x0031D160;
+
+
+// src/RenderWare/rwsdk/plugin/matfx/rpmatfx.c
+MatFXMaterialDataClean							= 0x0031F048;
+MatFXMaterialCopy								= 0x0031F130;
+MatFXMaterialStreamWrite						= 0x0031F3C8;
+MatFXMaterialStreamRead							= 0x0031F660;
+MatFXMaterialStreamGetSize						= 0x0031FB38;
+_rpMatFXTextureMaskCreate						= 0x0031FC48;
+RpMatFXPluginAttach								= 0x0031FFF0;
+RpMatFXMaterialSetEffects						= 0x00320120;
+RpMatFXMaterialSetBumpMapTexture				= 0x00320288;
+RpMatFXAtomicEnableEffects						= 0x003204C0;
+RpMatFXWorldSectorEnableEffects					= 0x00320528;
+RpMatFXMaterialGetEffects						= 0x00320590;
+RpMatFXMaterialSetBumpMapFrame					= 0x003205B0;
+RpMatFXMaterialSetBumpMapCoefficient			= 0x00320600;
+RpMatFXMaterialGetBumpMapFrame					= 0x00320658;
+RpMatFXMaterialGetBumpMapCoefficient			= 0x003206A0;
+RpMatFXMaterialSetEnvMapTexture					= 0x003206F0;
+RpMatFXMaterialSetEnvMapFrame					= 0x00320798;
+RpMatFXMaterialSetEnvMapFrameBufferAlpha		= 0x003207E8;
+RpMatFXMaterialSetEnvMapCoefficient				= 0x00320858;
+RpMatFXMaterialGetEnvMapTexture					= 0x003208B0;
+RpMatFXMaterialGetEnvMapFrame					= 0x003208F8;
+RpMatFXMaterialGetEnvMapFrameBufferAlpha		= 0x00320940;
+RpMatFXMaterialGetEnvMapCoefficient				= 0x00320988;
+RpMatFXMaterialSetDualTexture					= 0x003209D0;
+RpMatFXMaterialSetDualBlendModes				= 0x00320A90;
+RpMatFXMaterialGetDualTexture					= 0x00320B30;
+RpMatFXMaterialGetDualBlendModes				= 0x00320B78;
+RpMatFXMaterialSetUVTransformMatrices			= 0x00320BE0;
+RpMatFXMaterialGetUVTransformMatrices			= 0x00320C38;
+MatFXClose										= 0x00320CA8;
+MatFXOpen										= 0x00320D10;
+MatFXMaterialConstructor						= 0x00320DB0;
+MatFXMaterialDestructor							= 0x00320DC8;
+MatFXAtomicConstructor							= 0x00320E38;
+MatFXAtomicDestructor							= 0x00320E50;
+MatFXAtomicCopy									= 0x00320E68;
+MatFXAtomicStreamWrite							= 0x00320E90;
+MatFXAtomicStreamRead							= 0x00320EC0;
+MatFXAtomicStreamGetSize						= 0x00320F20;
+MatFXWorldSectorConstructor						= 0x00320F38;
+MatFXWorldSectorDestructor						= 0x00320F50;
+MatFXWorldSectorCopy							= 0x00320F68;
+MatFXWorldSectorStreamWrite						= 0x00320F90;
+MatFXWorldSectorStreamRead						= 0x00320FC0;
+MatFXWorldSectorStreamGetSize					= 0x00321020;
+
+
+// src/RenderWare/rwsdk/plugin/matfx/sky2/effectPipesSky.c
+_rpMatFXPipelinesCreate					= 0x00321258;
+_rpMatFXPipelinesDestroy				= 0x00321260;
+_rpMatFXPipelineAtomicSetup				= 0x00321268;
+_rpMatFXPipelineWorldSectorSetup		= 0x003212C0;
+_rpMatFXSetupBumpMapTexture				= 0x00321318;
+
+
+// src/RenderWare/rwsdk/plugin/matfx/sky2/effectpipesdriver.c
+_rpMatFXMaterialSkyDualSetBlend			= 0x00321038;
+_rpMatFXMaterialSkyInitialize			= 0x00321148;
+_rpMatFXMaterialSkyEnvMapSetBlend		= 0x003211E8;
+_rpMatFXSetupDualRenderState			= 0x00321248;
+
+
+// src/RenderWare/rwsdk/plugin/hanim/rphanim.c
+HAnimWrite								= 0x00321338;
+HAnimRead								= 0x003214A0;
+RpHAnimHierarchyCreateSubHierarchy		= 0x003216B0;
+HAnimHierarchyUpdateFramesOnly			= 0x00321860;
+RpHAnimHierarchyUpdateMatrices			= 0x00321CF8;
+RpHAnimHierarchyCreate					= 0x00322250;
+RpHAnimHierarchyDestroy					= 0x003223D8;
+RpHAnimHierarchyAttach					= 0x00322488;
+RpHAnimFrameGetHierarchy				= 0x00322520;
+RpHAnimHierarchyGetMatrixArray			= 0x00322530;
+RpHAnimIDGetIndex						= 0x00322538;
+RpHAnimPluginAttach						= 0x00322590;
+RpHAnimFrameGetID						= 0x00322630;
+HAnimFramesLinkToHierarchy				= 0x00322648;
+HAnimOpen								= 0x003226E0;
+HAnimClose								= 0x003227C0;
+HAnimConstructor						= 0x00322800;
+HAnimDestructor							= 0x00322820;
+HAnimCopy								= 0x003228B0;
+HAnimSize								= 0x003229B8;
+
+
+// src/RenderWare/rwsdk/plugin/hanim/stdkey.c
+RpHAnimKeyFrameApply					= 0x00322A28;
+RpHAnimKeyFrameInterpolate				= 0x00322B38;
+RpHAnimKeyFrameBlend					= 0x00323178;
+RpHAnimKeyFrameMulRecip					= 0x00323798;
+RpHAnimKeyFrameAdd						= 0x00323908;
+RpHAnimKeyFrameStreamRead				= 0x00323A58;
+RpHAnimKeyFrameStreamWrite				= 0x00323B30;
+RpHAnimKeyFrameStreamGetSize			= 0x00323BF0;
+
+
+// src/RenderWare/rwsdk/plugin/matfx/sky2/rppvs.c
+PVSCalculateSectorBounds				= 0x00323C30;
+PVSCopyAndTagSectors					= 0x00323E60;
+PVSWorldConstructor						= 0x003240E8;
+RpPVSPluginAttach						= 0x003241F0;
+RpPVSSetViewPosition					= 0x003242C8;
+RpPVSWorldSectorVisible					= 0x00324338;
+RpPVSUnhook								= 0x00324398;
+RpPVSHook								= 0x003243F0;
+PVSWorldSectorRenderCallBack			= 0x00324460;
+GetEntireSector							= 0x00324540;
+PVSWorldDestructor						= 0x00324620;
+PVSSectorConstructor					= 0x003246D0;
+PVSSectorDestructor						= 0x00324708;
+PVSSectorGetChunkSize					= 0x00324770;
+PVSSectorWriteChunk						= 0x003247A0;
+PVSSectorReadChunk						= 0x00324820;
+PVSWorldGetChunkSize					= 0x003248B8;
+PVSWorldWriteChunk						= 0x003248D8;
+PVSWorldReadChunk						= 0x00324938;
+
+
+// src/RenderWare/rwsdk/plugin/pvs/rppvsaux.c
+_rpPVSDestroyPoly						= 0x00324A40;
+_rpPVSDestroyPolyList					= 0x00324AB0;
+_rpPVSWorldGetNumWorldSectors			= 0x00324B10;
+PVSGetNumSectors						= 0x00324B70;
+
+
+// src/RenderWare/rwsdk/plugin/random/rprandom.c
+RpRandom								= 0x00324DF0;
+RpRandomPluginAttach					= 0x00324E80;
+RpRandomSeed							= 0x00324EC0;
+RandomClose								= 0x00324F70;
+RandomOpen								= 0x00324FD0;
+
+
+// src/RenderWare/rwsdk/plugin/uvanim/rpuvanim.c
+_rwStreamReadSingleUVAnim				= 0x00327D58;
+UVAnimRead								= 0x00327EF8;
+RpMaterialUVAnimApplyUpdate				= 0x003280F0;
+_rpUVAnimCustomDataStreamRead			= 0x003283E8;
+_rpUVAnimCustomDataStreamWrite			= 0x00328470;
+_rpUVAnimCustomDataStreamGetSize		= 0x003284D0;
+RpUVAnimPluginAttach					= 0x003284D8;
+RpUVAnimCreate							= 0x00328580;
+RpUVAnimDestroy							= 0x00328670;
+RpUVAnimAddRef							= 0x003286E0;
+RpUVAnimGetName							= 0x003286F8;
+RpMaterialUVAnimGetInterpolator			= 0x00328700;
+RpMaterialUVAnimAddAnimTime				= 0x00328728;
+RpMaterialUVAnimExists					= 0x003287A8;
+UVAnimConstructor						= 0x003287E0;
+UVAnimDestructor						= 0x00328818;
+UVAnimCopy								= 0x003288C8;
+UVAnimWrite								= 0x003289F8;
+UVAnimSize								= 0x00328AF0;
+UVAnimOpen								= 0x00328B58;
+UVAnimClose								= 0x00328BE0;
+
+
+// src/RenderWare/rwsdk/plugin/uvanim/stdkey.c
+RpUVAnimKeyFrameStreamRead				= 0x00328C40;	
+RpUVAnimKeyFrameStreamWrite				= 0x00328D28;	
+RpUVAnimKeyFrameStreamGetSize			= 0x00328E18;		
+RpUVAnimKeyFrameInit					= 0x00328E50;
+
+
+// src/RenderWare/rwsdk/plugin/uvanim/linear.c
+RpUVAnimLinearKeyFrameMulRecip					= 0x00328EF0;
+RpUVAnimLinearKeyFrameApply						= 0x00328FF0;
+RpUVAnimLinearKeyFrameBlend						= 0x00329058;
+RpUVAnimLinearKeyFrameInterpolate				= 0x003290F8;
+RpUVAnimLinearKeyFrameAdd						= 0x003291B0;
+RpUVAnimLinearKeyFrameDataInitFromMatrix		= 0x00329260;
+
+
+// src/RenderWare/rwsdk/plugin/uvanim/param.c
+RpUVAnimParamKeyFrameApply						= 0x00329298;
+RpUVAnimParamKeyFrameBlend						= 0x00329388;
+RpUVAnimParamKeyFrameInterpolate				= 0x00329490;
+RpUVAnimParamKeyFrameAdd						= 0x003295B0;
+RpUVAnimParamKeyFrameMulRecip					= 0x003295B8;
+RpUVAnimParamKeyFrameDataInitFromMatrix			= 0x003295C0;
+
+
+// src/RenderWare/rwsdk/world/babinwor.c
+WorldSectorStreamRead	= 0x00329700;
+PlaneSectorStreamRead	= 0x00329C30;
+RpWorldStreamRead		= 0x00329FD0;
+_rpBinaryWorldOpen		= 0x0032A4A8;
+_rpBinaryWorldClose		= 0x0032A4C8;
+_rpReadWorldRights		= 0x0032A4E8;
+_rpWriteWorldRights		= 0x0032A560;
+_rpSizeWorldRights		= 0x0032A5C8;
+_rpReadSectRights		= 0x0032A5F0;
+_rpWriteSectRights		= 0x0032A668;
+_rpSizeSectRights		= 0x0032A6D0;
+
+
+// src/RenderWare/rwsdk/world/baclump.c
+GeometryListStreamRead				= 0x0032A708;
+ClumpAtomicStreamRead				= 0x0032A9B0;
+_rpAtomicResyncInterpolatedSphere	= 0x0032AC18;
+RpAtomicGetWorldBoundingSphere		= 0x0032AD88;
+RpAtomicCreate						= 0x0032AEF8;
+RpClumpDestroy						= 0x0032B020;
+RpClumpStreamRead					= 0x0032B158;
+_rpClumpOpen						= 0x0032B820;
+_rpClumpClose						= 0x0032B908;
+_rpReadAtomicRights					= 0x0032B9D0;
+_rpWriteAtomicRights				= 0x0032BA48;
+_rpSizeAtomicRights					= 0x0032BAB0;
+_rpClumpRegisterExtensions			= 0x0032BAD8;
+RpAtomicSetFreeListCreateParams		= 0x0032BB48;
+AtomicDefaultRenderCallBack			= 0x0032BB60;
+RpClumpForAllAtomics				= 0x0032BBC8;
+RpClumpForAllLights					= 0x0032BC40;
+RpClumpForAllCameras				= 0x0032BCC0;
+RpAtomicSetFrame					= 0x0032BD40;
+RpClumpRender						= 0x0032BD80;
+RpClumpRemoveAtomic					= 0x0032BE08;
+RpClumpAddAtomic					= 0x0032BE30;
+RpClumpRemoveLight					= 0x0032BE60;
+RpClumpRemoveCamera					= 0x0032BEA0;
+RpClumpCreate						= 0x0032BEE0;
+RpClumpClone						= 0x0032BF98;
+RpAtomicDestroy						= 0x0032C090;
+RpAtomicClone						= 0x0032C148;
+RpAtomicSetGeometry					= 0x0032C2C0;
+RpAtomicStreamRead					= 0x0032C3A8;
+RpAtomicRegisterPlugin				= 0x0032C3D0;
+RpClumpRegisterPlugin				= 0x0032C418;
+RpAtomicRegisterPluginStream		= 0x0032C460;
+RpAtomicSetStreamAlwaysCallBack		= 0x0032C498;
+RpAtomicSetStreamRightsCallBack		= 0x0032C4C0;
+RpAtomicGetPluginOffset				= 0x0032C4E8;
+ClumpTidyDestroyClump				= 0x0032C518;
+ClumpTidyDestroyAtomic				= 0x0032C538;
+AtomicSync							= 0x0032C570;
+ClumpAtomicCloneAndAttach			= 0x0032C5B8;
+ClumpInitCameraExt					= 0x0032C658;
+ClumpDeInitCameraExt				= 0x0032C678;
+ClumpInitLightExt					= 0x0032C680;
+ClumpDeInitLightExt					= 0x0032C6A0;
+DestroyClumpLight					= 0x0032C6A8;
+DestroyClumpCamera					= 0x0032C6E8;
+ClumpCallBack						= 0x0032C740;
+DestroyClumpAtomic					= 0x0032C768;
+
+
+// src/RenderWare/rwsdk/world/bageomet.c
+RpMorphTargetCalcBoundingSphere	= 0x0032C778;
+RpGeometryAddMorphTargets		= 0x0032C9C0;
+RpGeometryUnlock				= 0x0032C9C8;
+RpGeometryCreate				= 0x0032CC98;
+RpGeometryStreamRead			= 0x0032CF58;
+_rpGeometryClose				= 0x0032D998;
+_rpGeometryOpen					= 0x0032D9B8;
+RpGeometryLock					= 0x0032DA88;
+RpGeometryDestroy				= 0x0032DAE0;
+RpGeometryAddRef				= 0x0032DBA0;
+RpGeometryRegisterPlugin		= 0x0032DBB8;
+RpGeometryRegisterPluginStream	= 0x0032DC00;
+RpGeometryGetPluginOffset		= 0x0032DC38;
+
+
+// src/RenderWare/rwsdk/world/balight.c
+RpLightGetConeAngle				= 0x0032DC60;
+RpLightStreamRead				= 0x0032E028;
+_rpLightOpen					= 0x0032E198;
+_rpLightClose					= 0x0032E228;
+RpLightCreate					= 0x0032E2C0;
+RpLightDestroy					= 0x0032E3B0;
+RpLightSetRadius				= 0x0032E410;
+RpLightSetColor					= 0x0032E450;
+RpLightSetConeAngle				= 0x0032E4B0;
+RpLightRegisterPlugin			= 0x0032E530;
+RpLightRegisterPluginStream		= 0x0032E578;
+LightTidyDestroyLight			= 0x0032E5B8;
+LightSync						= 0x0032E5D8;
+
+
+// src/RenderWare/rwsdk/world/bamateri.c
+RpMaterialStreamRead				= 0x0032E5E0;
+_rpMaterialClose					= 0x0032E960;
+_rpMaterialOpen						= 0x0032E9D8;
+_rpReadMaterialRights				= 0x0032EA68;
+_rpWriteMaterialRights				= 0x0032EAE0;
+_rpSizeMaterialRights				= 0x0032EB48;
+RpMaterialSetFreeListCreateParams	= 0x0032EB70;
+RpMaterialDestroy					= 0x0032EB80;
+RpMaterialSetTexture				= 0x0032EC08;
+RpMaterialRegisterPlugin			= 0x0032EC60;
+RpMaterialRegisterPluginStream		= 0x0032ECA8;
+RpMaterialSetStreamRightsCallBack	= 0x0032ECE8;
+RpMaterialGetPluginOffset			= 0x0032ED10;
+
+
+// src/RenderWare/rwsdk/world/bamatlst.c
+_rpMaterialListAppendMaterial		= 0x0032ED38;
+_rpMaterialListStreamRead			= 0x0032EE50;
+_rpMaterialListInitialize			= 0x0032F258;
+_rpMaterialListDeinitialize			= 0x0032F270;
+_rpMaterialListGetMaterial			= 0x0032F308;
+_rpMaterialListFindMaterialIndex	= 0x0032F320;
+
+
+// src/RenderWare/rwsdk/world/bamesh.c
+_rpMeshOpen					= 0x0032F360;
+_rpMeshWrite				= 0x0032F460;
+_rpMeshRead					= 0x0032F628;
+_rpMeshClose				= 0x0032F890;
+_rpBuildMeshCreate			= 0x0032F8F0;
+_rpBuildMeshDestroy			= 0x0032F9E8;
+_rpMeshDestroy				= 0x0032FA48;
+_rpBuildMeshAddTriangle		= 0x0032FAA0;
+_rpMeshHeaderForAllMeshes	= 0x0032FC80;
+_rpMeshSize					= 0x0032FD10;
+_rpMeshHeaderCreate			= 0x0032FD88;
+
+
+// src/RenderWare/rwsdk/world/bameshop.c
+SortPolygons						= 0x0032FDB0;
+SortPolygonsInTriListMesh			= 0x0032FF08;
+TriStripBinEntryArrayCreate			= 0x003301A8;
+TriStripMarkTriUsed					= 0x00330548;
+TriStripFollow						= 0x003306E0;
+TriStripStripTris					= 0x00330AC0;
+TriStripJoin						= 0x00331660;
+TriStripMeshGenerate				= 0x00331A80;
+_rpTriListMeshGenerate				= 0x00332098;
+RpBuildMeshGenerateDefaultTriStrip	= 0x00332388;
+_rpMeshOptimise						= 0x003323B8;
+
+
+// src/RenderWare/rwsdk/world/basector.c
+_rpSectorOpen									= 0x00332458;
+_rpSectorClose									= 0x00332478;
+RpWorldSectorRender								= 0x00332498;
+RpWorldSectorRegisterPlugin						= 0x003324C8;
+RpWorldSectorRegisterPluginStream				= 0x00332510;
+RpWorldSectorSetStreamAlwaysCallBack			= 0x00332548;
+RpWorldSectorSetStreamRightsCallBack			= 0x00332570;
+
+
+// src/RenderWare/rwsdk/world/baworld.c
+WorldBuildMeshAtomicSector			= 0x003325A0;
+_rpWorldSectorDestroyRecurse		= 0x00332858;
+RpWorldDestroy						= 0x00332A60;
+RpWorldCreate						= 0x00332CE0;
+RpWorldPluginAttach					= 0x003330B0;
+_rpWorldSetupSectorBoundingBoxes	= 0x00333208;
+_rpWorldSectorDeinstanceAll			= 0x00333358;
+_rpWorldForAllGlobalLights			= 0x00333468;
+_rpWorldSectorForAllLocalLights		= 0x003334E8;
+_rpSectorDefaultRenderCallBack		= 0x00333568;
+RpWorldUnlock						= 0x003335E8;
+_rpWorldRegisterWorld				= 0x003336C8;
+RpWorldForAllClumps					= 0x00333790;
+RpWorldForAllWorldSectors			= 0x003338A0;
+RpWorldSetSectorRenderCallBack		= 0x00333950;
+RpWorldGetSectorRenderCallBack		= 0x00333970;
+RpWorldSectorGetWorld				= 0x00333978;
+RpWorldRegisterPlugin				= 0x00333A48;
+RpWorldRegisterPluginStream			= 0x00333A90;
+WorldFindSector						= 0x00333AD0;
+WorldClose							= 0x00333AF0;
+WorldOpen							= 0x00333B68;
+
+
+// src/RenderWare/rwsdk/world/baworobj.c
+WorldAttachAtomicSphere			= 0x00333C00;
+WorldLightSync					= 0x00333E10;
+WorldSyncCamera					= 0x003340F0;
+_rpWorldObjRegisterExtensions	= 0x00334470;
+RpWorldRemoveCamera				= 0x00334790;
+RpWorldAddCamera				= 0x003347B8;
+RwCameraGetWorld 				= 0x00334800;
+RpWorldRemoveAtomic				= 0x00334810;
+RpWorldAddAtomic				= 0x003348F8;
+RpAtomicGetWorld				= 0x00334940;
+RpWorldAddClump					= 0x00334950;
+RpWorldRemoveClump				= 0x00334A40;
+RpClumpGetWorld					= 0x00334B30;
+RpWorldAddLight					= 0x00334B40;
+RpWorldRemoveLight				= 0x00334BE0;
+RpLightGetWorld					= 0x00334CC0;
+RwCameraForAllAtomicsInFrustum	= 0x00334CD8;
+_rpTieDestroy					= 0x00334D68;
+_rpLightTieDestroy				= 0x00334DF0;
+WorldObjectOpen					= 0x00334E60;
+WorldObjectClose				= 0x00334F48;
+WorldInitCameraExt				= 0x00334FE0;
+WorldCopyCameraExt				= 0x00335040;
+WorldDeInitCameraExt			= 0x00335090;
+WorldInitAtomicExt				= 0x00335100;
+WorldCopyAtomicExt				= 0x00335138;
+WorldDeInitAtomicExt			= 0x00335140;
+WorldInitClumpExt				= 0x00335210;
+WorldCopyClumpExt				= 0x00335240;
+WorldDeInitClumpExt				= 0x00335280;
+WorldInitLightExt				= 0x00335288;
+WorldCopyLightExt				= 0x003352B0;
+WorldDeInitLightExt				= 0x003352F0;
+WorldAddClumpAtomic				= 0x003353A0;
+WorldRemoveClumpAtomic			= 0x003353D0;
+WorldAddClumpLight				= 0x00335418;
+WorldRemoveClumpLight			= 0x00335448;
+WorldAddClumpCamera				= 0x00335490;
+WorldRemoveClumpCamera			= 0x003354C0;
+writeGeometryMesh				= 0x00335508;
+readGeometryMesh				= 0x00335538;
+sizeGeometryMesh				= 0x00335580;
+writeGeometryNative				= 0x003355A0;
+readGeometryNative				= 0x003355C0;
+sizeGeometryNative				= 0x003355F0;
+writeWorldSectorNative			= 0x00335610;
+readWorldSectorNative			= 0x00335630;
+sizeWorldSectorNative			= 0x00335660;
+writeSectorMesh					= 0x00335680;
+readSectorMesh					= 0x003356C8;
+sizeSectorMesh					= 0x00335720;
+WorldCameraBeginUpdate			= 0x00335750;
+WorldCameraEndUpdate			= 0x00335798;
+WorldCameraSync					= 0x003357C8;
+WorldAtomicSync					= 0x00335850;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/bapipew.c
+_rpWorldPipelineOpen			= 0x00335CF0;
+_rpWorldPipeAttach				= 0x00335DA0;
+_rpWorldPipelineClose			= 0x00335DA8;
+RpWorldSetDefaultSectorPipeline	= 0x00335DE0;
+RpAtomicSetDefaultPipeline		= 0x00335E10;
+RpMaterialSetDefaultPipeline	= 0x00335E40;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/fastim3d.c
+_rwfastIm3DPipesOpen			= 0x00337358;
+_rwfastIm3DPipesClose			= 0x003374E0;
+PS2Im3DFastTransformNodeBody	= 0x003375A0;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/matputil.c
+rpObjectGetMeshCacheResize	= 0x003375F8;
+rpObjectDestroyMeshCache	= 0x00337718;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/native.c
+_rpGeometryNativeWrite		= 0x003377D0;
+_rpGeometryNativeRead		= 0x00337A48;
+_rpWorldSectorNativeWrite	= 0x00337D28;
+_rpWorldSectorNativeRead	= 0x00337FA0;
+_rpGeometryNativeSize		= 0x00338290;
+_rpWorldSectorNativeSize	= 0x00338308;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/nodeps2all.c
+PS2AllNodeBody						= 0x003383A8;
+PS2AllNodeInstance					= 0x00338850;
+RxNodeDefinitionGetPS2All			= 0x00338B18;
+RxPipelineNodePS2AllSetCallBack		= 0x00338B28;
+RxPipelineNodePS2AllGroupMeshes		= 0x00338B80;
+PS2AllPipelineNodeInit				= 0x00338BB8;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/ps2allatomic.c
+RpAtomicPS2AllObjInstanceTestFunc		= 0x00338C88;
+RpAtomicPS2AllLightingSetupFunc			= 0x00338DB0;
+RpAtomicPS2AllObjectSetupCallBack		= 0x00339028;
+RpMeshPS2AllResEntryAllocCallBack		= 0x00339348;
+RpMeshPS2AllBridgeCallBack				= 0x00339450;
+RpAtomicPS2AllInstance					= 0x00339C50;
+RpMeshPS2AllMeshInstanceTestCallBack	= 0x0033AC30;
+RpMeshPS2AllInstanceCallBack			= 0x0033ACC0;
+_rpAtomicPS2AllDoApplyLight				= 0x0033AD08;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/ps2allim3d.c
+RwIm3DPS2AllObjectSetupCallBack		= 0x0033AD70;
+RwIm3DPS2AllBridgeCallBack			= 0x0033AF68;
+RwIm3DPS2AllInstance				= 0x0033B4A8;
+RwIm3DPS2AllResEntryAllocCallBack	= 0x0033B950;
+RwIm3DPS2AllInstanceCallBack		= 0x0033B9E8;
+RwIm3DPS2AllPostMeshCallBack		= 0x0033BA08;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/ps2alllighting.c
+RxPipelineNodePS2AllApplyLight	= 0x0033BA18;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/ps2allmat.c
+PS2AllMatProcessInitData								= 0x0033BFF8;
+RxPipelineNodePS2AllMatGenerateCluster					= 0x0033C460;
+RxNodeDefinitionGetPS2AllMat							= 0x0033C6D0;
+RxPipelineNodePS2AllMatSetTriangleVUBufferSizes			= 0x0033C6E0;
+RxPipelineNodePS2AllMatSetLineVUBufferSizes				= 0x0033C800;
+RxPipelineNodePS2AllMatSetPointListVUBufferSize			= 0x0033C918;
+RxPipelineNodePS2AllMatSetVIFOffset						= 0x0033CA10;
+RxPipelineNodePS2AllMatSetVU1CodeArray					= 0x0033CA40;
+RxPipelineNodePS2AllMatSetCallBack						= 0x0033CAA0;
+PS2AllMatPipelineNodeInit								= 0x0033CB38;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/ps2allsector.c
+RpWorldSectorPS2AllObjectSetupCallBack	= 0x0033CBB0;
+RpWorldSectorPS2AllInstance				= 0x0033CEB0;
+_rpWorldSectorPS2AllDoApplyLight		= 0x0033D890;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/wrldpipe.c
+_rxWorldDevicePluginAttach				= 0x0033D908;
+_rpCreatePlatformMaterialPipelines		= 0x0033DA08;
+_rpCreatePlatformWorldSectorPipelines	= 0x0033DA90;
+_rpCreatePlatformAtomicPipelines		= 0x0033DB18;
+_rpDestroyPlatformMaterialPipelines		= 0x0033DBA0;
+_rpDestroyPlatformAtomicPipelines		= 0x0033DBC0;
+_rpDestroyPlatformWorldSectorPipelines	= 0x0033DBE0;
+_pluginObjectCreate						= 0x0033DC00;
+_pluginObjectDestroy					= 0x0033DC10;
+_pluginGeometryCopy						= 0x0033DC50;
+_pluginAtomicCopy						= 0x0033DCD8;
+_pluginSectorCopy						= 0x0033DD70;
+_initAtomicMeshCache					= 0x0033DDF8;
+_initSectorMeshCache					= 0x0033DEC8;
+
+
+// src/RenderWare/rwsdk/world/pipe/p2/sky2/matinstance.c
+_rwPS2AllRabinsConstructionTimeCode	= 0x0033DF30;
+DMADataSizeRecalc					= 0x0033E610;
+DMADataFillTags						= 0x0033EC40;
+reDestroyCallBack					= 0x0033F408;
+
+
+// src/RenderWare/rwsdk/plugin/skin2/rpskin.c
+SkinCreate						= 0x0033F438;
+SkinGeometryWrite				= 0x0033F7E8;
+SkinGeometryRead				= 0x0033F918;
+SkinAtomicRead					= 0x0033FA60;
+RpSkinPluginAttach				= 0x0033FD48;
+RpSkinAtomicSetHAnimHierarchy	= 0x0033FE48;
+RpSkinAtomicGetHAnimHierarchy	= 0x0033FE60;
+RpSkinGeometrySetSkin			= 0x0033FE78;
+RpSkinGeometryGetSkin			= 0x0033FF00;
+RpSkinDestroy					= 0x0033FF20;
+RpSkinGetNumBones				= 0x0033FF88;
+RpSkinGetVertexBoneWeights		= 0x0033FF90;
+RpSkinGetVertexBoneIndices		= 0x0033FF98;
+RpSkinGetSkinToBoneMatrices		= 0x0033FFA0;
+SkinOpen						= 0x0033FFB8;
+SkinClose						= 0x003400A8;
+SkinGeometryConstructor			= 0x00340118;
+SkinGeometryDestructor			= 0x00340130;
+SkinGeometryCopy				= 0x003401A0;
+SkinAtomicConstructor			= 0x003401A8;
+SkinAtomicDestructor			= 0x003401C0;
+SkinAtomicCopy					= 0x003401E0;
+SkinAtomicAlways				= 0x00340200;
+SkinAtomicRights				= 0x003402D0;
+SkinGeometrySize				= 0x00340370;
+SkinAtomicWrite					= 0x00340400;
+SkinAtomicGetSize				= 0x00340408;
+
+
+// src/RenderWare/rwsdk/plugin/skin2/skinmatfxsky.c
+_rpSkinPipelinesCreate							= 0x00340410;
+_rpSkinPipelinesDestroy							= 0x00340418;
+_rpSkinPipelinesAttach							= 0x00340420;
+
+
+// src/RenderWare/rwsdk/plugin/skin2/skinskycommon.c
+_rpSkinInitialize								= 0x003404F0;
+_rpSkinGeometryNativeWrite						= 0x00340780;
+_rpSkinGeometryNativeRead						= 0x003408D8;
+_rpSkinDeinitialize								= 0x00340AB8;
+_rpSkinGeometryNativeSize						= 0x00340AC0;
+
+
+// src/RenderWare/rwsdk/plugin/skin2/bsplit.c
+_rpSkinSplitDataStreamRead						= 0x00340B10;
+_rpSkinSplitDataDestroy							= 0x00340CA0;
+_rpSkinSplitDataStreamWrite						= 0x00340D00;
+_rpSkinSplitDataStreamGetSize					= 0x00340DB8;
+
+
+// src/RenderWare/rwsdk/tool/fsyst/rtfsmgr.c
+RtFSManagerUnregister							= 0x00341418;
+RtFSManagerFOpen								= 0x003415A8;
+RtFSManagerGetFileSystemFromFileName			= 0x003416E8;
+RwFopen											= 0x003416F0;
+RwFclose										= 0x003417E0;
+RwFread											= 0x00341840;
+RwFwrite										= 0x00341888;
+RwFseek											= 0x003418D0;
+RwFeof											= 0x003419A0;
+RwFexist										= 0x003419C8;
+RwFtell											= 0x00341A10;
+RtFSManagerOpen									= 0x00341A30;
+RtFSManagerRegister								= 0x00341AA8;
+RtFSManagerGetFileSystemFromName				= 0x00341B60;
+RtFSManagerSetDefaultFileSystem					= 0x00341BF8;
+_rtFSManagerIsNewFSRegistrable					= 0x00341C08;
+_rtFSManagerIsFSNameInUse						= 0x00341C60;
+_rtGetFileSystemFromDeviceName					= 0x00341D18;
+_rtFSManagerFOpenOnFS							= 0x00341D88;
+_rtGetFSManager									= 0x00341F28;
+
+
+// src/RenderWare/rwsdk/tool/fsyst/rtfsyst.c
+_rtFSInit										= 0x00341F38;
+_rtGetFileNameFromDeviceName					= 0x00342030;
+_rtFSBuildFileName								= 0x003420A0;
+_rtFSFileExists									= 0x00342188;
+_rtFSIsEOF										= 0x003421D8;
+_rtFileSystemTriggerCallBack					= 0x00342208;
+RtFileSystemSetDeviceName						= 0x00342268;
+rtFSTriggerFileOutstandingOpCallback			= 0x00342310;
+
+
+// src/RenderWare/rwsdk/tool/fsyst/rtfsseei.c
+TkSkyIOPFSystemFOpen							= 0x00342398;
+TkSkyIOPFSystemFRead							= 0x003425A0;
+TkSkyIOPFSystemSetPosition						= 0x00342A40;
+RtSkyIOPFSystemInit								= 0x00342C60;
+TkSkyIOPFSGetFileObject							= 0x00342F90;
+TkSkyIOPFSystemFClose							= 0x00342FB8;
+TkSkyIOPFSystemFWrite							= 0x00343030;
+TkSkyIOPFSystemFSync							= 0x00343040;
+TkSkyIOPFSystemAbort							= 0x003430C0;
+TkSkyIOPFSFileExists							= 0x00343170;
+TkSkyIOPFSFileGetStatus							= 0x00343190;
+TkSkyIOPFSGetDeviceName							= 0x00343198;
+TkSkyIOPFSClose									= 0x003431A8;
+TkSkyIOPFSystemCmdReadCompleteHandler			= 0x00343278;
+TkSkyIOPFSystemCmdErrorHandler					= 0x00343350;
+
+
+// src/RenderWare/rwsdk/tool/anim/rtanim.c
+RtAnimAnimationStreamRead						= 0x003433A8;
+RtAnimInterpolatorSetCurrentAnim				= 0x003435F0;
+RtAnimInterpolatorSubAnimTime					= 0x00343730;
+RtAnimInterpolatorAddAnimTime					= 0x00343918;
+RtAnimInitialize								= 0x00343E40;
+RtAnimAnimationDestroy							= 0x00344118;
+RtAnimAnimationStreamWrite						= 0x00344150;
+RtAnimAnimationStreamGetSize					= 0x00344228;
+RtAnimAnimationGetNumNodes						= 0x00344250;
+RtAnimInterpolatorCreate						= 0x00344290;
+RtAnimInterpolatorDestroy						= 0x00344338;
+RtAnimInterpolatorSetKeyFrameCallBacks			= 0x00344360;
+RtAnimInterpolatorSetAnimLoopCallBack			= 0x00344418;
+RtAnimInterpolatorCopy							= 0x00344428;
+RtAnimInterpolatorSetCurrentTime				= 0x00344470;
+RtAnimInterpolatorBlend							= 0x00344580;
+RtAnimInterpolatorCreateSubInterpolator			= 0x00344620;
+AnimOpen										= 0x003446F0;
+AnimClose								        = 0x00344748;
+
+
+// src/RenderWare/rwsdk/tool/quat/rtquat.c
+RtQuatRotate									= 0x00344788;
+RtQuatQueryRotate								= 0x00344C08;
+RtQuatTransformVectors							= 0x00344DC0;
+RtQuatConvertFromMatrix							= 0x00344F38;
+QuatFromXDiagDomMatrix							= 0x00345068;
+QuatFromYDiagDomMatrix							= 0x003450F8;
+QuatFromZDiagDomMatrix							= 0x00345188;
+
+
+// src/RenderWare/rwsdk/tool/dict/rtdict.c
+RtDictSchemaStreamReadDict						= 0x00345218;
+RtDictSchemaInit								= 0x003454F0;
+RtDictSchemaDestruct							= 0x00345540;
+RtDictSchemaGetCurrentDict						= 0x00345570;
+RtDictSchemaSetCurrentDict						= 0x00345578;
+RtDictDestroy									= 0x00345588;
+RtDictFindNamedEntry							= 0x003456B0;
+_rtDictSchemaInitDict							= 0x00345770;
+
+
+// src/RenderWare/rwsdk/tool/mipmapk/rtmipk.c
+RtMipKClumpCalculateKValues						= 0x00345800;
+MipKCalculateClumpKValue						= 0x00345898;
+
+
+// src/RenderWare/rwsdk/tool/mipmapk/mipkgeneric.c
+MipKSumKValuesForAtomic							= 0x00345950;
+
+
+// src/RenderWare/rwsdk/tool/mipmapk/mipkworld.c
+MipKProcessMaterial								= 0x00345990;
+
+
+// src/RenderWare/rwsdk/tool/mipmapk/mipkcalc.c
+MipKAddTriangle									= 0x003459A0;
+MipKSumKValuesForAtomicProcess					= 0x00345BF0;
+
+
+// src/RenderWare/Rwp37Active/src/core/arthur/src/arthurSolver_ps2.c
+makeHiMaskAndLoMask								= 0x00349d80;
+findSteepestAxis_mmi_vcallms					= 0x0034a030;
+copyJMtoSPR										= 0x0034a4d8;
+applyImpulsePair								= 0x0034a7a0;
+doIterations									= 0x0034ada8;
+solve_ps2										= 0x0034b390;
+Multiply46BlockByMBlock_ps2						= 0x0034b8d0;
+Multiply46BlockBy61Vector_ps2					= 0x0034bba8;
+calcJinvMandRHS_ps2								= 0x0034bd20;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpBox.c
+_rwpBoxGetMassProperties						= 0x0034c3d8;
+_rwpBoxGetBBox                                  = 0x0034c748;
+_rwpBoxGetMaximumFeature                        = 0x0034c8a8;
+_rwpBoxLineSegIntersect                         = 0x0034ce10;
+RwpBoxTerm                                      = 0x0034dbe0;
+RwpBoxInit                                      = 0x0034dc30;
+RwpBoxGetDimensions                             = 0x0034dc78;
+RwpBoxSetDimensions                             = 0x0034dc98;
+_rwpBoxGetBSphere                               = 0x0034dcb8;
+_rwpBoxMaximumPoint                             = 0x0034dd28;
+_rwpBoxGetUniqueDirections                      = 0x0034dd88;
+_rwpBoxGetDirectionalExtent                     = 0x0034de50;
+_rwpBoxGetMinimumWidth                          = 0x0034dea0;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpCapsule.c
+_rwpCapsuleLineSegIntersect                     = 0x0034df08;
+RwpCapsuleInit                                  = 0x0034e510;
+RwpCapsuleGetRadius								= 0x0034e570;
+RwpCapsuleGetHalfHeight                         = 0x0034e578;
+_rwpCapsuleGetBSphere                           = 0x0034e580;
+_rwpCapsuleGetMassProperties                    = 0x0034e5a8;
+_rwpCapsuleGetBBox                              = 0x0034e638;
+_rwpCapsuleMaximumPoint                         = 0x0034e700;
+_rwpCapsuleGetMaximumFeature                    = 0x0034e740;
+_rwpCapsuleGetUniqueDirections                  = 0x0034e850;
+_rwpCapsuleGetDirectionalExtent                 = 0x0034e870;
+_rwpCapsuleGetMinimumWidth                      = 0x0034e898;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpCylinder.c
+_rwpCylinderGetBBox								= 0x0034e8a8;
+_rwpCylinderGetMaximumFeature					= 0x0034ea58;
+_rwpCylinderLineSegIntersect					= 0x0034edd0;
+RwpCylinderTerm									= 0x0034f608;
+RwpCylinderInit									= 0x0034f610;
+RwpCylinderGetInnerRadius						= 0x0034f660;
+RwpCylinderGetHalfHeight						= 0x0034f668;
+_rwpCylinderGetBSphere							= 0x0034f670;
+_rwpCylinderGetMassProperties					= 0x0034f6b0;
+_rwpCylinderMaximumPoint						= 0x0034f750;
+_rwpCylinderGetUniqueDirections					= 0x0034f888;
+_rwpCylinderGetDirectionalExtent				= 0x0034f890;
+_rwpCylinderGetMinimumWidth						= 0x0034f8f8;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpSphere.c
+_rwpSphereLineSegIntersect						= 0x0034f910;
+RwpSphereTerm                                   = 0x0034fa70;
+RwpSphereInit                                   = 0x0034fa78;
+_rwpSphereGetBSphere                            = 0x0034fab8;
+_rwpSphereGetMassProperties                     = 0x0034fad8;
+_rwpSphereGetBBox                               = 0x0034fb30;
+_rwpSphereMaximumPoint                          = 0x0034fbc8;
+_rwpSphereGetMaximumFeature                     = 0x0034fbe0;
+_rwpSphereGetUniqueDirections                   = 0x0034fc28;
+_rwpSphereGetDirectionalExtent                  = 0x0034fc30;
+_rwpSphereGetMinimumWidth                       = 0x0034fc48;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpVolume.c
+RwpVolumeGetBSphere								= 0x0034FC58;
+RwpVolumeGetMassProperties                      = 0x0034fdc0;
+RwpVolumeLineSegIntersect                       = 0x0034ff90;
+_rwpVolumeMaximumPoint                          = 0x003502d0;
+_rwpFeatureTransform                            = 0x00350478;
+RwpVolumeDestroy                                = 0x00350648;
+RwpVolumeTerm                                   = 0x00350678;
+RwpVolumeSetRadius                              = 0x003506a8;
+RwpVolumeSetGroup                               = 0x003506b0;
+RwpVolumeSetRelativeTransform                   = 0x003506c0;
+RwpVolumeGetBBox                                = 0x00350700;
+RwpVolumeSetSlide                               = 0x00350798;
+RwpVolumeSetBounce                              = 0x00350828;
+_rwpVolumeGetBSphere                            = 0x003508c0;
+_rwpVolumeGetBBox                               = 0x003509c0;
+_rwpVolumeGetMaximumFeature                     = 0x003509e8;
+_rwpVolumeGetDirectionalExtent                  = 0x00350ae8;
+RwpVolumeInit                                   = 0x00350c08;
+RwpDefaultGetDirectionalExtent                  = 0x00350c80;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpVolumeUtils.c
+RwpLineSegCylinderIntersect						= 0x00350d90;
+RwpLineSegTorusIntersect						= 0x00350f90;
+RwpNormalizeA									= 0x003511a0;
+RwpLineSegCoordSideIntersect					= 0x00351298;
+RwpLineSegPlaneSideIntersect					= 0x00351328;
+RwpLineSegSphereIntersect						= 0x003513f8;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpTrilist.c
+_rwpTrilistGetBSphere							= 0x00351528;
+_rwpTrilistGetMassProperties                    = 0x00351680;
+_rwpTrilistGetBBox                              = 0x003517b0;
+_rwpTrilistSectorForAllIntersections            = 0x00351a88;
+_rwpTrilistQueryBBox                            = 0x00351ce0;
+RwpTrilistTerm                                  = 0x00351fa0;
+RwpTrilistCreate                                = 0x00351fb0;
+RwpTrilistInit                                  = 0x00352010;
+_rwpTrilistMaximumPoint                         = 0x00352070;
+_rwpTrilistGetMaximumFeature                    = 0x00352078;
+_rwpTrilistGetUniqueDirections                  = 0x00352080;
+_rwpTrilistGetDirectionalExtent                 = 0x00352088;
+_rwpTrilistGetMinimumWidth                      = 0x00352118;
+_rwpTrilistLineSegIntersect                     = 0x00352170;
+_rwpTrilistCallBack                             = 0x00352178;
+_rwpTrilistGeomCallBack                         = 0x00352300;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpCollFlagsPlugin.c
+RpWorldSectorGetCollFlags						= 0x00352450;
+RpGeometryGetCollFlags                          = 0x00352478;
+
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpObj.c
+_rwpObjInit										= 0x003524d0;
+_rwpObjTerm                                     = 0x003525c8;
+RwpObjSyncTransform                             = 0x00352658;
+
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpMgr.c
+_rwpDynStateInitialize							= 0x003526c8;
+_rwpMgrGetSize                                  = 0x00352830;
+_rwpMgrInitialize                               = 0x00352940;
+RwpMgrInsertObj                                 = 0x00353020;
+RwpMgrRemoveObj                                 = 0x00353278;
+RwpMgrGetPairsForObj                            = 0x00353398;
+RwpMgrGetOverlapPairs                           = 0x003536f8;
+RwpMgrSetGroup                                  = 0x00353920;
+RwpMgrCreate                                    = 0x00353a58;
+RwpMgrDestroy                                   = 0x00353ad8;
+RwpMgrSetMoving                                 = 0x00353af8;
+RwpMgrSetEnabled                                = 0x00353b68;
+RwpMgrUpdateBBox                                = 0x00353c38;
+RwpMgrGetBBox                                   = 0x00353d20;
+RwpMgrActivate                                  = 0x00353d90;
+RwpMgrDeactivate                                = 0x00353e88;
+RwpMgrAllocDyn                                  = 0x00353f48;
+RwpMgrFreeDyn                                   = 0x00353f78;
+RwpMgrAllocJoint                                = 0x00353fa0;
+RwpMgrFreeJoint                                 = 0x00353fe0;
+RwpMgrGetGroup                                  = 0x00354008;
+RwpMgrSetGroupTable                             = 0x00354028;
+RwpMgrGetFreeDynCount                           = 0x00354058;
+RwpMgrGetFreeJointCount                         = 0x00354060;
+RwpMgrForAllObjs								= 0x00354068;
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpContext.c
+RwpContextCreate								= 0x00354100;
+RwpContextInit                                  = 0x00354168;
+RwpContextDestroy                               = 0x00354300;
+RwpContextGetPipeline                           = 0x00354378;
+RwpContextGetMgr                                = 0x00354380;
+RwpContextAddFixedVolume                        = 0x00354388;
+RwpContextRemoveFixedVolume                     = 0x00354418;
+RwpContextGetVolumeType                         = 0x00354478;
+
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpDyn.c
+_rwpDynInit										= 0x003544a0;
+RwpDynSetNonSphericalInertiaTensor              = 0x00354830;
+_rwpDynCreate                                   = 0x00354a30;
+_rwpDynTerm                                     = 0x00354b08;
+_rwpDynDestroy                                  = 0x00354b70;
+RwpDynGetLinearVelocityAtPosition               = 0x00354ba8;
+RwpDynSetMass                                   = 0x00354bb8;
+RwpDynSyncTransform                             = 0x00354c00;
+RwpDynSetIsotropicInertia                       = 0x00354c90;
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpPipeline.c
+_rwpTimeOfImpactAllocate						= 0x00354cd0;
+RwpPipelineGetPoolSize                          = 0x00354d98;
+RwpPipelineGetSize                              = 0x00354f88;
+RwpPipelineInit                                 = 0x003551f8;
+RwpPipelineGenerateContacts                     = 0x00355980;
+_rwpPipelineActivateObject                      = 0x00356208;
+_rwpPipelineProcessObjectExtJoints              = 0x00356358;
+RwpPipelineGenerateSelfCollisionContacts        = 0x003564f0;
+RwpPipelinePartition                            = 0x003567a8;
+RwpGenerateConstraints                          = 0x00356c40;
+RwpPipelineUpdateVelocitiesPartitionChunk       = 0x003572c8;
+RwpPipelineUpdateVelocities                     = 0x00358078;
+_rwpObjGetComBSphere                            = 0x003582f8;
+RwpPipelineObjIsFast                            = 0x00358480;
+RwpPipelineUpdatePositions                      = 0x00358660;
+RwpPipelineFindMoving                           = 0x003592e0;
+RwpPipelineCreate                               = 0x00359510;
+RwpPipelineDestroy                              = 0x00359580;
+RwpPipelineSetTimeStep                          = 0x003595d0;
+RwpPipelineGenerateFixedVolumeContacts          = 0x003595f8;
+RwpPipelineStepPart2                            = 0x00359640;
+RwpPipelineSetGravity                           = 0x003596f8;
+
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpPartDef.c
+RwpPartDefInit									= 0x00359778;
+RwpPartDefTerm                                  = 0x00359840;
+RwpPartDefSetMassProperties                     = 0x00359860;
+
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpSizes.c
+RwpSizesInit									= 0x003599f0;
+RwpSizesSetMaxPairs                             = 0x00359a70;
+RwpSizesSetMaxQuads		                        = 0x00359a80;
+RwpSizesSetExtJointSpace                        = 0x00359a90;
+RwpSizesSetCollisionSpace                       = 0x00359ac0;
+
+
+// src/RenderWare/Rwp37Active/src/core/utils/src/RwpMath.c
+RwpInertiaTensorIsValid							= 0x00359ad8;
+RwpInertiaTensorToInertiaMatrix                 = 0x00359af8;
+jacobi_update_cols                              = 0x00359d38;
+jacobi_update_rows                              = 0x00359de8;
+RwpInertiaMatrixJacobi                          = 0x00359e98;
+RwpBBoxTransform                                = 0x0035a150;
+RwpBBoxInverseTransform                         = 0x0035a2f0;
+RwpPolynomialRoots                              = 0x0035a490;
+RwpInertiaMatrixToInertiaTensor                 = 0x0035ab08;
+RwpBBoxUnion                                    = 0x0035ac40;
+RwpBBoxIntersection                             = 0x0035acb0;
+RwpBBoxOverlapsBBox                             = 0x0035ad28;
+RwpBBoxForCapsule                               = 0x0035adb8;
+RwpBBoxAddPoint                                 = 0x0035ae68;
+RwSphereUnion                                   = 0x0035af00;
+RwSphereAddPoint                                = 0x0035b060;
+RwSphereFromBBox                                = 0x0035b180;
+RwpMatrixIsTM                                   = 0x0035b218;
+RwV3dNearestAxis                                = 0x0035b2a8;
+RwpNormalize                                    = 0x0035b308;
+RwV3dPerpendicular                              = 0x0035b390;
+
+
+// src/RenderWare/Rwp37Active/src/core/utils/src/RwpBitTable.c
+RwpBitTableCreate								= 0x0035b480;
+RwpBitTableDestroy                              = 0x0035b4f0;
+
+
+// src/RenderWare/Rwp37Active/src/core/utils/src/RwpMemory.c
+rwpMemset										= 0x0035b518;
+RwpAlignedMalloc                                = 0x0035b5a8;
+RwpAlignedFree                                  = 0x0035b618;
+
+
+// src/RenderWare/Rwp37Active/src/core/arthur/src/RwpArthur.c
+RwpArthurSolvePartitions						= 0x0035b640;
+
+
+// src/RenderWare/Rwp37Active/src/core/arthur/src/arthurCalcConstraintForce.c
+multiply64blockByVector4						= 0x0035bca0;
+calcJTransLambda                                = 0x0035bec0;
+
+
+// src/RenderWare/Rwp37Active/src/core/arthur/src/arthurConverter.c
+convertArthurJTBlockToArthurJBlock				= 0x0035c6e0;
+convertArthurJTtoArthurJ                        = 0x0035c840;
+
+// src/RenderWare/Rwp37Active/src/core/farfield/src/RwpFarfield.c
+boxInCorner										= 0x0035cf40;
+findChild                                       = 0x0035d078;
+RwpFarfieldInitialize                           = 0x0035d328;
+preInsertGetOverlaps                            = 0x0035d4e0;
+RwpFarfieldInsert                               = 0x0035dc38;
+RwpFarfieldRemove                               = 0x0035de10;
+SplitTermNode                                   = 0x0035e2f8;
+NodeInsertObj                                   = 0x0035e548;
+RwpFarfieldGetBBox                              = 0x0035e720;
+RwpFarfieldSetGroup                             = 0x0035e7a0;
+RwpFarfieldGetGroup                             = 0x0035e7c0;
+RwpFarfieldSetGroupTable                        = 0x0035e7e0;
+
+
+// src/RenderWare/Rwp37Active/src/core/farfield/src/RwpOverlapSet.c
+RwpOverlapSetAddOverlap							= 0x0035e800;
+RwpOverlapSetRemoveAllOverlaps                  = 0x0035e8c0;
+RwpOverlapSetSpill                              = 0x0035e978;
+_rwpOverlapSetInitialize                        = 0x0035eb78;
+_rwpOverlapSetGetSize                           = 0x0035ecc8;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpCalcAcceleration_vanilla.c
+RwpSolverUtilsStepAcceleration					= 0x0035ecf8;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpCalcInvMworldandUnconstVel_vanilla.c
+rwpInertiaRotate								= 0x0035f1a8;
+RwpSolverUtilsCalcInvMworldAndUnconstVel		= 0x0035f450;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpConstraints.c
+writeRow										= 0x0035fcb0;
+RwpConstraintsEndConstraint                     = 0x0035feb8;
+RwpConstraintsAddContactQuad                    = 0x003600f8;
+RwpJointRefFrameToWorld                         = 0x00360c10;
+RwpJointQuat                                    = 0x00360ff8;
+RwpConstraintsAddJoint                          = 0x00361210;
+_rwpJointCalcNumDriveRows                       = 0x00364018;
+_rwpJointCalcNumLimitRows                       = 0x003643f0;
+RwpConstraintsInit                              = 0x00364860;
+RwpConstraintsStartPartition                    = 0x003648d0;
+RwpConstraintsEndPartition                      = 0x00364928;
+_rwpJointCalcNumRows                            = 0x00364998;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpIntegrate_vanilla.c
+RwpQuaternionFiniteRotation						= 0x00364a50;
+RwpQuaterionAddSpinVector                       = 0x00364bd0;
+RwpSolverUtilsStepPositionSingle                = 0x00364cf8;
+RwpSolverUtilsStepPosition                      = 0x00365008;
+RwpSolverUtilsStepPositionSparse                = 0x003653a0;
+RwpSolverUtilsStepVelocity                      = 0x00365770;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpPartition.c
+_rwpPartitionBucketUnion						= 0x00365840;
+_rwpPartitioning                                = 0x00365a88;
+_rwpPartitionShutdown                           = 0x003666b0;
+_rwpPartitionDo                                 = 0x00366c98;
+_rwpPartitioningGetPoolableSize                 = 0x00366e00;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpSolverAlloc.c
+_rwpArthurGetPoolableSize						= 0x00366e40;
+RwpArthurAllocate                               = 0x00366f08;
+_rwpSolverGetPoolableSize                       = 0x00367220;
+RwpSolverAllocate                               = 0x00367358;
+RwpQueryCPUResources                            = 0x00367988;
+RwpArthurDataInit                               = 0x00367990;
+RwpSolverInputInit                              = 0x003679f0;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpPreconditioner.c
+preConRap										= 0x00367a38;
+preconditionInput                               = 0x00367b38;
+
+
+// src/RenderWare/Rwp37Active/src/core/solverutils/src/RwpMatrixCap.c
+validate										= 0x003686c8;
+merge                                           = 0x00368790;
+splitQuad                                       = 0x003688e8;
+RwpMatrixCap                                    = 0x00368c70;
+RwpMatrixCapAllocate                            = 0x0036b388;
+_rwpMatrixCapGetPoolableSize                    = 0x0036b410;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpBatch.c
+RwpBatchAllocate								= 0x0036b488;
+_rwpBatchMain                                   = 0x0036b608;
+_rwpBatchGetPoolableSize                        = 0x0036bc08;
+RwpBatchDeallocate                              = 0x0036bc58;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpRefine.c
+_rwpBatchConvertTriangles						= 0x0036bcf8;
+_rwpRefineVolume                                = 0x0036c098;
+_rwpRefine                                      = 0x0036c760;
+_rwpRefineIter                                  = 0x0036cc10;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpCollDetect.c
+_rwpCollDetect									= 0x0036ce60;
+_rwpGetFeaturePair                              = 0x0036d3a0;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpQuadGenerate.c
+_rwpAddPointToQuad								= 0x0036d468;
+_rwpRemoveSmallest                              = 0x0036d578;
+_rwpBestFourPoints                              = 0x0036da68;
+_rwpQuadFromFP                                  = 0x0036e518;
+_rwpGenerateQuads                               = 0x0036e7c8;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpQuadSimplify.c
+_rwpBatchAutoEdgeCulling						= 0x0036ed10;
+_rwpQuadSimplify                                = 0x0036f798;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpSafetime.c
+RwpSafetimeTest									= 0x00371510;
+RwpBatchSafetime                                = 0x00372330;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpGeneralPrimitive.c
+_rwpPolyPoint									= 0x00372748;
+_rwpSegmentSegment                              = 0x00372a98;
+_rwpFindSeparatingAxis                          = 0x00372ec0;
+_rwpAddPoint                                    = 0x00373840;
+RwpNearestFeatures                              = 0x00373a18;
+RwpGPIntersect                                  = 0x003753e0;
+RwpGPFindFeatures                               = 0x00375750;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpGjk.c
+RwpGjkBothConvexComputeSupport					= 0x003757d0;
+RwpGjkComputeSupport                            = 0x00376878;
+RwpGjkMain                                      = 0x00376a18;
+RwpEstimateMinOverlap                           = 0x00376df8;
+RwpGJKIntersect                                 = 0x00377808;
+RwpGJKFindFeatures                              = 0x00377d08;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpGrid.c
+_rwpGridDataQueryBBox							= 0x00377d88;
+RwpGridGetHashData                              = 0x00378348;
+RwpGridRestore                                  = 0x003787e8;
+RwpGridTerm                                     = 0x00379060;
+RwpGridGetVolumeList                            = 0x00379170;
+_rwpGridQueryBBox                               = 0x00379188;
+_rwpGridGetBSphere                              = 0x003791a8;
+_rwpGridGetMassProperties                       = 0x003791d8;
+_rwpGridGetBBox                                 = 0x00379298;
+_rwpGridMaximumPoint                            = 0x003792e8;
+_rwpGridGetMaximumFeature                       = 0x003792f0;
+_rwpGridGetUniqueDirections                     = 0x003792f8;
+_rwpGridGetDirectionalExtent                    = 0x00379300;
+_rwpGridGetMinimumWidth                         = 0x00379308;
+_rwpGridLineSegIntersect                        = 0x003793e0;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpFixedVolume.c
+_rwpFixedVolumeGetFixedPairs					= 0x003793e8;
+RwpFixedVolumeGenerateContacts                  = 0x00379688;
+RwpFixedVolumeSafetime                          = 0x003798e0;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpTriangle.c
+_rwpTriangleGetBSphere							= 0x00379978;
+_rwpTriangleGetBBox                             = 0x00379af8;
+_rwpTriangleGetMaximumFeature                   = 0x00379f38;
+_rwpTriangleGetUniqueDirections                 = 0x0037a3c8;
+LineSegIntersectsTube                           = 0x0037a728;
+TrianglePointSameSide                           = 0x0037a960;
+_rwpTriangleLineSegIntersect                    = 0x0037aa68;
+RwpTriangleTerm                                 = 0x0037af70;
+RwpTriangleGetNorm                              = 0x0037af80;
+_rwpTriangleGetMassProperties                   = 0x0037af88;
+_rwpTriangleMaximumPoint                        = 0x0037b028;
+_rwpTriangleGetDirectionalExtent                = 0x0037b120;
+_rwpTriangleGetMinimumWidth                     = 0x0037b240;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpGeneralPrimitive_ps2.c
+RwpGPPS2Initialize								= 0x0037b250;
+_rwpVolumeGetBBox_micro                         = 0x0037b548;
+RwpVolumeGetBBox_micro                          = 0x0037b5c8;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpGjk_ps2.c
+RwpGjkPS2SPRFetch								= 0x0037b6c0;
+RwpGjkPS2Initialize                             = 0x0037b9b0;
+RwpGjkPS2StepSimplex                            = 0x0037b9c0;
+RwpGjkPS2ClosestPoints                          = 0x0037b9e0;
+
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpFrictionHash.c
+RwpFrictionHashCreate							= 0x0037b9f8;
+RwpFrictionHashUpdateHash                       = 0x0037bbb0;
+RwpFrictionHashUpdateQuads                      = 0x0037be60;
+_rwpFrictionHashGetSize                         = 0x0037c048;
+
+
+// src/RenderWare/Rwp37Active/src/core/utils/src/RwpSkySupport_ps2.c
+_rwpSkySprPMalloc								= 0x0037c0e0;
+_rwpSkySprPAlignedMalloc                        = 0x0037c150;
+_rwpSkySprFree                                  = 0x0037c1b8;
+
+
+// src/RenderWare/Rwp37Active/src/core/utils/src/RwpSkyVU0Loader_ps2.c
+RwpLoadMProgram									= 0x0037c1c8;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpAggregate.c
+_rwpRotateTensor					= 0x0037c268;
+_rwpVolumeListGetMassProperties     = 0x0037c508;
+RwpAggregateTerm                    = 0x0037cb38;
+RwpAggregateInit                    = 0x0037cb58;
+RwpAggregateSetAggChildren          = 0x0037cba8;
+RwpAggregateGetAggChildren          = 0x0037cbf8;
+_rwpAggregateGetBSphere             = 0x0037cc00;
+_rwpAggregateGetMassProperties      = 0x0037cc58;
+_rwpAggregateGetBBox                = 0x0037cd18;
+_rwpAggregateMaximumPoint           = 0x0037cd78;
+_rwpAggregateGetMaximumFeature      = 0x0037cd98;
+_rwpAggregateGetUniqueDirections    = 0x0037cda0;
+_rwpAggregateGetDirectionalExtent   = 0x0037cda8;
+_rwpAggregateGetMinimumWidth        = 0x0037cdc8;
+_rwpAggregateLineSegIntersect       = 0x0037ce88;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpAggChildren.c
+RwpAggChildrenUpdate			= 0x0037cfd8;
+RwpAggChildrenCreate        	= 0x0037d230;
+RwpAggChildrenDestroy       	= 0x0037d3c0;
+RwpAggChildrenAddRef        	= 0x0037d460;
+RwpAggChildrenGetVolumeCount	= 0x0037d478;
+RwpAggChildrenGetVolume     	= 0x0037d480;
+RwpAggChildrenMaximumPoint  	= 0x0037d498;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpNull.c
+RwpNullTerm						= 0x0037d5e8;
+RwpNullInit                 	= 0x0037d5f0;
+_rwpNullGetBSphere          	= 0x0037d620;
+_rwpNullGetMassProperties   	= 0x0037d628;
+_rwpNullGetBBox             	= 0x0037d668;
+_rwpNullMaximumPoint        	= 0x0037d670;
+_rwpNullGetMaximumFeature   	= 0x0037d678;
+_rwpNullGetUniqueDirections 	= 0x0037d680;
+_rwpNullGetDirectionalExtent	= 0x0037d688;
+_rwpNullGetMinimumWidth     	= 0x0037d690;
+_rwpNullLineSegIntersect    	= 0x0037d6a0;
+
+
+// src/RenderWare/Rwp37Active/src/body/src/RwpBodyObj.c
+RwpBodyCalcBBox					= 0x0037d6a8;
+RwpBodyUpdateBBox               = 0x0037d6d8;
+RwpBodyUpdateGraphicsTransforms = 0x0037d728;
+_vRwpBodyActivate               = 0x0037d7d8;
+_vRwpBodyDeactivate             = 0x0037d850;
+RwpBodyCreate                   = 0x0037d898;
+RwpBodyDestroy                  = 0x0037d8f0;
+RwpBodyInit                     = 0x0037d928;
+RwpBodyTerm                     = 0x0037d9a0;
+RwpBodySetDef                   = 0x0037d9d0;
+RwpSizesAddBodySpace            = 0x0037da20;
+
+
+// src/RenderWare/Rwp37Active/src/body/src/RwpBodyDef.c
+RwpBodyDefCreate		= 0x0037da88;
+RwpBodyDefDestroy   	= 0x0037dad8;
+RwpBodyDefInit      	= 0x0037db20;
+RwpBodyDefTerm      	= 0x0037db78;
+RwpBodyDefStreamRead	= 0x0037dbc0;
+
+
+// src/RenderWare/Rwp37Active/src/body/src/RwpBodyStd.c
+_vRwpBodyCalcBBox					= 0x0037dc98;
+_vRwpBodyUpdateBBox                 = 0x0037dcb8;
+_vRwpBodyUpdateGraphicsTransforms   = 0x0037dcd8;
+
+
+// src/RenderWare/Rwp37Active/src/body/src/RwpBodyPlugin.c
+RwpBodyGraphicsPluginAttach					= 0x0037dd00;
+RpAtomicSetBody                             = 0x0037dd50;
+BodyGraphicsPluginUpdateGraphicsTransforms  = 0x0037ddd0;
+RwpBodyGraphicsPlugin_Constructor           = 0x0037de10;
+RwpBodyGraphicsPlugin_Destructor            = 0x0037de28;
+RwpBodyGraphicsPlugin_Copy                  = 0x0037de30;
+
+
+// src/RenderWare/Rwp37Active/src/generic/src/RwpGenericObj.c
+_vRwpGenericActivate				= 0x0037de38;
+RwpGenericUpdateGraphicsTransforms  = 0x0037e3f0;
+RwpGenericCalcBBox                  = 0x0037e590;
+RwpGenericUpdateBBox                = 0x0037e670;
+_vRwpGenericDeactivate              = 0x0037e760;
+
+
+// src/RenderWare/Rwp37Active/src/generic/src/RwpGenericDef.c
+RwpGenericDefInit			= 0x0037e860;
+_vRwpGenericDefDeserialize  = 0x0037ebd0;
+RwpGenericDefDestroy        = 0x0037EE10;
+RwpGenericDefTerm           = 0x0037ee58;
+RwpGenericDefStreamRead     = 0x0037ef78;
+
+
+// src/RenderWare/Rwp37Active/src/generic/src/RwpGenericGraphics
+RwpGenericGraphicsPluginAttach					= 0x0037eff8;
+GenericGraphicsPluginUpdateGraphicsTransforms   = 0x0037f018;
+
+
+// src/RenderWare/Rwp37Active/src/generic/src/RwpGenericStd.c
+_vRwpGenericCalcBBox					= 0x0037f060;
+_vRwpGenericUpdateBBox                  = 0x0037f080;
+_vRwpGenericUpdateGraphicsTransforms    = 0x0037f0a0;
+
+
+// src/RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollObj.c
+_vRwpRagdollActivate				= 0x0037f0c0;
+RwpRagdollUpdateGraphicsTransforms  = 0x0037f678;
+RwpRagdollCalcBBox                  = 0x0037f818;
+RwpRagdollUpdateBBox                = 0x0037f8f8;
+_vRwpRagdollDeactivate              = 0x0037f9e8;
+RwpSizesAddRagdollSpace             = 0x0037fad8;
+
+
+// src/RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollDef.c
+RwpRagdollDefInit			= 0x0037fb60;
+_vRwpRagdollDefDeserialize  = 0x0037fe68;
+RwpRagdollDefDestroy        = 0x003800E8;
+RwpRagdollDefTerm           = 0x00380130;
+RwpRagdollDefStreamRead     = 0x00380210;
+
+
+// src/RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollStd.c
+_vRwpRagdollCalcBBox					= 0x003802d8;
+_vRwpRagdollUpdateBBox                  = 0x003802f8;
+_vRwpRagdollUpdateGraphicsTransforms    = 0x00380318;
+
+
+// src/RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollGraphics.c
+RwpRagdollGraphicsPluginAttach					= 0x00380338;
+RagdollGraphicsPluginUpdateGraphicsTransforms   = 0x00380358;
+
+
+// src/RenderWare/rwsdk/src/babincam.c
+RwCameraStreamRead				= 0x00404a70;
+RwCameraRegisterPluginStream	= 0x00404b88;
+
+// src/RenderWare/rwsdk/src/pipe/p2/p2define.c
+ReallocAndFixupSuperBlock 		= 0x00404bd0;
+LockPipelineExpandData 			= 0x00404d48;
+_NodeCreate 					= 0x00405060;
+PipelineTopSort 				= 0x00405238;
+PipelineUnlockTopSort 			= 0x004055d8;
+RxLockedPipeUnlock 				= 0x004057c0;
+RxPipelineLock 					= 0x00405e00;
+RxLockedPipeAddFragment 		= 0x00405f98;
+PipelineCalcNumUniqueClusters 	= 0x004061f8;
+StalacTiteAlloc 				= 0x004062a8;
+StalacMiteAlloc 				= 0x00406320;
+RxPipelineNodeGetInitData 		= 0x004063b8;
+RxPipelineNodeCreateInitData 	= 0x004063c0;
+RxPipelineFindNodeByName 		= 0x00406470;
+RxLockedPipeAddPath 			= 0x004065a0;
+
+// src/RenderWare/rwsdk/src/pipe/p2/p2dep.c
+_PropDownElimPath												= 0x00406638;
+_PropagateDependenciesAndKillDeadPaths                          = 0x00406858;
+_ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields     = 0x00406db0;
+_TraceClusterScopes                                             = 0x00407130;
+_ForAllNodesWriteClusterAllocations                             = 0x00407468;
+_rxChaseDependencies                                            = 0x00407978;
+_MyEnumPipelineClustersCallBack                                 = 0x00407aa8;
+
+// src/RenderWare/rwsdk/src/pipe/p2/p2resort.c
+_rx_rxRadixExchangeSort	= 0x00407af8;
+
+// src/RenderWare/rwsdk/plugin/collis/collquery.c
+WorldForAllSectorsIntsecLine	        = 0x00407e28;
+WorldForAllSectorsIntsecSphere	        = 0x00408310;
+WorldForAllAtomicsIntsecLine	        = 0x004085c8;
+WorldForAllAtomicsIntsecBBox	        = 0x00408ce0;
+WorldForAllAtomicsIntsecSphere	        = 0x00408fb8;
+WorldForAllTriIntsecLine	            = 0x004093b8;
+WorldForAllTriIntsecBBox	            = 0x00409fc8;
+WorldForAllTriIntsecSphere	            = 0x0040a750;
+SimpleGeomForAllTriIntsecLine	        = 0x0040b128;
+SimpleGeomForAllTriIntsecBBox	        = 0x0040b5b0;
+GeometryForAllTriIntsecLine	            = 0x0040b7d0;
+GeometryForAllTriIntsecBBox	            = 0x0040c4b8;
+GeometryForAllTriIntsecSphere	        = 0x0040cb28;
+MorphGeomForAllTriIntsecLine	        = 0x0040d4c8;
+MorphGeomForAllTriIntsecSphere	        = 0x0040db10;
+RpWorldForAllWorldSectorIntersections	= 0x0040de38;
+RpAtomicForAllIntersections	            = 0x0040e1b0;
+RpWorldForAllAtomicIntersections	    = 0x0040e438;
+RpCollisionWorldForAllIntersections	    = 0x0040e578;
+RpCollisionGeometryForAllIntersections	= 0x0040e698;
+
+// src/RenderWare/rwsdk/plugin/collis/ctquery.c
+RpCollSectorBBoxItFindNextEntries	= 0x0040e7e0;
+RpCollSectorBBoxItInit				= 0x0040e9f0;
+
+// src/RenderWare/rwsdk/tool/intsec/rtintsec.c
+RtIntersectionSphereTriangle	= 0x0040ebe0;
+RtIntersectionBBoxTriangle		= 0x0040f3f0;
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpJoint.c
+RwpJointCreate	= 0x00410c30;
+RwpJointDestroy	= 0x00410ca0;
+
+// src/RenderWare/Rwp37Active/src/core/context/src/RwpJointDef.c
+RwpJointDefTerm	= 0x00410f80;
+
+// src/RenderWare/Rwp37Active/src/core/utils/src/RwpSerialize.c
+RwpSerializeInertiaTensor		= 0x00411010;
+RwpDeserializeInertiaTensor		= 0x00411180;
+RwpSerializeVolumeByType		= 0x00411310;
+RwpDeserializeVolumeByType		= 0x00411990;
+RwpDeserializeVolumeBox			= 0x00411b88;
+RwpSerializeVolumeCylinder		= 0x00411c88;
+RwpDeserializeVolumeCylinder	= 0x00411de0;
+RwpSerializeConvexHull			= 0x00411f50;
+RwpDeserializeConvexHull		= 0x00412140;
+RwpSerializeAggChildren			= 0x00412310;
+RwpDeserializeAggChildren		= 0x00412520;
+RwpSerializeVolumeGrid			= 0x00412758;
+RwpDeserializeVolumeGrid		= 0x004129f0;
+RwpDeserializeVolumeUser		= 0x00412d88;
+RwpSerializeVolume				= 0x00412eb8;
+RwpDeserializeVolume			= 0x00413228;
+RwpDeserializePartDef			= 0x00413610;
+RwpDeserializeJntLimitSizes		= 0x004139e8;
+RwpDeserializeJntStrength		= 0x00413c28;
+RwpDeserializeJointDef			= 0x00413df0;
+RwpDeserializeBitTable			= 0x004142c0;
+RwpSerializeInitContext			= 0x004145c8;
+RwpDeserializeUInt32			= 0x004145f8;
+RwpDeserializeUInt16			= 0x00414698;
+RwpDeserializeUInt32Seq			= 0x00414738;
+RwpSerializeVolumeNull			= 0x00414900;
+RwpSerializeVolumePlane			= 0x00414960;
+RwpSerializeVolumeSphere		= 0x004149c0;
+RwpSerializeVolumeCapsule		= 0x00414a20;
+RwpSerializeVolumeBox			= 0x00414b00;
+RwpSerializeVolumeConvex		= 0x00414bf8;
+RwpSerializeVolumeAggregate		= 0x00414c80;
+RwpSerializeVolumeTrilist		= 0x00414d08;
+RwpSerializeVolumeUser			= 0x00414df0;
+RwpDeserializeVolumeNull		= 0x00414f00;
+RwpDeserializeVolumePlane		= 0x00414f88;
+RwpDeserializeVolumeSphere		= 0x00415010;
+RwpDeserializeVolumeCapsule		= 0x004150a0;
+RwpDeserializeVolumeConvex		= 0x004151a0;
+RwpDeserializeVolumeAggregate	= 0x00415238;
+RwpDeserializeVolumeTrilist		= 0x004152d8;
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpConvex.c
+_rwpConvexGetMaximumFeature		= 0x004153d0;
+_rwpConvexHullLineSegIntersect	= 0x00415948;
+RwpConvexTerm					= 0x00416d30;
+RwpConvexInit					= 0x00416d50;
+RwpConvexGetHull				= 0x00416da0;
+RwpConvexSetHull				= 0x00416da8;
+_rwpConvexGetBSphere			= 0x00416e00;
+_rwpConvexGetMassProperties		= 0x00416e40;
+_rwpConvexGetBBox				= 0x00416ee0;
+_rwpConvexMaximumPoint			= 0x00416f90;
+_rwpConvexGetDirectionalExtent	= 0x00417010;
+_rwpConvexGetMinimumWidth		= 0x00417030;
+_rwpConvexLineSegIntersect		= 0x00417070;
+
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpConvexHull.c
+RwpConvexHullCreate				= 0x00417090;
+RwpConvexHullUpdate             = 0x004171d0;
+RwpConvexHullPrecomputeTensor   = 0x004173f8;
+RwpConvexHullMaximumPoint       = 0x00417598;
+RwpConvexHullDestroy            = 0x00417750;
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpPlane.c
+RwpPlaneInit					= 0x00417798;
+_rwpPlaneGetBSphere				= 0x004177c8;
+_rwpPlaneGetMassProperties		= 0x004177f0;
+_rwpPlaneGetBBox				= 0x00417830;
+_rwpPlaneMaximumPoint			= 0x00417928;
+_rwpPlaneGetMaximumFeature		= 0x00417978;
+_rwpPlaneGetUniqueDirections	= 0x004179a8;
+_rwpPlaneGetDirectionalExtent	= 0x00417a08;
+_rwpPlaneGetMinimumWidth		= 0x00417a60;
+_rwpPlaneLineSegIntersect		= 0x00417a70;
+
+// src/RenderWare/Rwp37Active/src/core/volume/src/RwpConvexHullMassProps.c
+compVolumeIntegrals				= 0x00417b80;
+RwpConvexHullGetMassProperties	= 0x004183c8;

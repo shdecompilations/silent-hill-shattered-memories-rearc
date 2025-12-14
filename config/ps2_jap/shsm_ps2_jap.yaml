@@ -1,0 +1,73 @@
+name: "Silent Hill: Shattered Memories (JAP)"
+sha1: 2A747136C27CD2ECD250B4D69128E08125620C67
+
+options:
+  basename: SLPM_552.31
+  target_path: disc/SLPM_552.31
+  elf_path: SLPM_552.31
+  base_path: ../..
+  platform: ps2
+  compiler: EEGCC
+
+  # Output paths
+  asm_path: asm
+  asset_path: asm
+  src_path: src
+  build_path: build
+
+  find_file_boundaries: False
+  disasm_unknown: True
+  ld_bss_is_noload: False
+  named_regs_for_c_funcs: False
+  use_gp_rel_macro_nonmatching: False
+  generate_asm_macros_files: False
+  auto_decompile_empty_functions: False
+
+  create_undefined_funcs_auto: True
+  undefined_funcs_auto_path: linkers/undefined_funcs_auto.txt
+  create_undefined_syms_auto: True
+  undefined_syms_auto_path: linkers/undefined_syms_auto.txt
+  ld_script_path: linkers/SLPM_552.31.ld
+  
+  symbol_addrs_path:
+  - config/ps2_jap/sym_no_file_defined.txt
+  - config/ps2_jap/sym_sony.txt
+  - config/ps2_jap/sym_climax.txt
+  - config/ps2_jap/sym_rw.txt
+  - config/ps2_jap/sym_libs.txt
+  - config/ps2_jap/sym_types.txt
+
+  section_order: [".text", ".vutext", ".data", ".vudata", ".rodata", ".gcc_except_table", ".lit4", ".sdata", ".sbss", ".bss"]
+  
+  string_encoding: ASCII
+  rodata_string_guesser_level: 3
+  
+  gp_value: 0x59D970
+
+  # Linker script options
+  subalign: 4
+
+segments:
+  - [0, databin, elf_header]
+
+  - name: main
+    type: code
+    start: 0x001000
+    vram: 0x100000
+    bss_size: 0x76CB4
+    align: 4
+    subalign: 4
+    subsegments:
+      - [0x1000, cpp, text]
+      - [0x333710, textbin, vutext]
+      - [0x345080, data]
+      - [0x43AD80, data, vudata]
+      - [0x43AE80, .rodata, text]
+      - [0x496800, gcc_except_table]
+      - [0x496980, lit4]
+      - [0x496C00, sdata]
+      - {start: 0x497380, type: sbss, vram: 0x00596380, name: sbss, size: 0x268}
+      - {start: 0x497398, type: bss, vram: 0x00596600, name: bss, size: 0x76A4C}
+      
+  - [0x497398, databin, shstrtab]
+  - [0x497610] # end of file

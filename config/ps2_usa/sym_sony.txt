@@ -1,0 +1,569 @@
+//////////////////////////////////////////////////////////////////////////
+//////////////////////////////Defined Files///////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+
+
+// src/Sony/libpad.c
+scePadInit         		= 0x00345D50;
+_send_to_iop       		= 0x00345FE8;
+scePadPortOpen     		= 0x00346100;
+scePadRead         		= 0x00346440;
+scePadGetState     		= 0x003464B8;
+scePadGetReqState  		= 0x003465F0;
+scePadInfoMode     		= 0x00346658;
+scePadSetMainMode  		= 0x00346790;
+scePadSetActDirect 		= 0x00346848;
+scePadSetActAlign  		= 0x00346910;
+scePadGetModVersion		= 0x00346A08;
+
+
+// src/Sony/graphdev.c
+sceGsResetGraph         = 0x00346A78;
+sceGsGetGParam			= 0x00346C08;
+sceGsResetPath          = 0x00346C18;
+checkModelVersion       = 0x00346C80;
+GetGsDxDyOffset         = 0x00346D20;
+sceGsSetDefDispEnv      = 0x00346D30;
+sceGsPutDispEnv         = 0x003470A8;
+sceGsSetDefDrawEnv      = 0x00347168;
+sceGsSyncV              = 0x00347350;
+sceGsSetDefStoreImage	= 0x00347700;
+sceGsSetDefDrawEnv2     = 0x00347ED0;
+sceGsSwapDBuff          = 0x003480B0;
+sceGszbufaddr           = 0x00348110;
+sceGsPutDrawEnv         = 0x003481D8;
+
+
+// src/Sony/eecdvd.c
+_sceCd_cd_callback  	= 0x003482C0;
+cmd_sem_init        	= 0x00348420;
+cdvd_exit           	= 0x00348508;
+_sceCd_Poff_Intr    	= 0x003485A8;
+PowerOffCB          	= 0x00348600;
+sceCdLayerSearchFile	= 0x00348678;
+sceCdSearchFile     	= 0x00348978;
+_sceCd_ncmd_prechk  	= 0x00348998;
+sceCdNcmdDiskReady  	= 0x00348AF0;
+sceCdSync           	= 0x00348B88;
+sceCdSyncS          	= 0x00348C28;
+_sceCd_scmd_prechk  	= 0x00348C98;
+sceCdInit           	= 0x00348DF0;
+sceCdDiskReady_old  	= 0x003490D8;
+sceCdDiskReady      	= 0x003492F0;
+sceCdStatus         	= 0x00349510;
+sceCdMmode          	= 0x003495C8;
+
+
+// src/Sony/libdma.c
+WaitDma      	= 0x003496A0;
+CheckAddress	= 0x00349718;
+memclr       	= 0x00349740;
+sceDmaReset  	= 0x003497A0;
+sceDmaPutEnv 	= 0x00349880;
+sceDmaSend   	= 0x00349A60;
+sceDmaSendN  	= 0x00349AC8;
+sceDmaSync   	= 0x00349B50;
+sceDmaPause  	= 0x00349B90;
+
+
+// src/Sony/libmc2.c
+sceMc2Init					= 0x003804f0;
+sceMc2End                   = 0x00380698;
+sceMc2CreateSocket          = 0x00380770;
+sceMc2ChangeThreadPriority	= 0x00380810;
+sceMc2FormatAsync           = 0x00380848;
+sceMc2GetInfoAsync          = 0x003808f8;
+sceMc2ReadFileAsync         = 0x003809b8;
+sceMc2WriteFileAsync        = 0x00380ad8;
+sceMc2CreateFileAsync       = 0x00380bf8;
+sceMc2DeleteAsync           = 0x00380cf0;
+sceMc2GetDirAsync           = 0x00380dd8;
+sceMc2MkdirAsync            = 0x00380f08;
+sceMc2CheckAsync            = 0x00381310;
+sceMc2Sync                  = 0x00381338;
+sceMc2GetInfo               = 0x00381360;
+
+
+// src/Sony/fat.c
+instr						= 0x00381418;
+isCorrNameSize              = 0x00381478;
+isCorrFname                 = 0x003814e8;
+isWildFit                   = 0x00381548;
+_strtok                     = 0x003816c8;
+_get_dir_nest               = 0x003817e8;
+_make_path                  = 0x00381830;
+_sceMcFatInit               = 0x003819b8;
+_sceMcFatInit2              = 0x00381a18;
+_sceMcFatGetFatClustNum     = 0x00381a80;
+_sceMcFatFlushFatCache      = 0x00381ba0;
+_sceMcFatReadFatData        = 0x00381c30;
+_sceMcFatGetNextClust       = 0x00381d48;
+_sceMcFatGetNextClustSelf   = 0x00381d90;
+_sceMcFatWriteFatData       = 0x00381df8;
+_sceMcFatGetFreeClust       = 0x00381f28;
+_sceMcFatGetFreeClustSize	= 0x00382058;
+_GetEntryByPos              = 0x00382130;
+_fat_chain_trace            = 0x003822b0;
+_reset_problem_patch        = 0x00382340;
+_sceMcFatGetInfo            = 0x00382398;
+_sceMcFatFormat             = 0x00382730;
+_sceMcFatUnFormat           = 0x00383060;
+_ConfInsert                 = 0x00383160;
+_CheckFileDiscript          = 0x00383200;
+_SearchEntry                = 0x00383260;
+_SearchFile                 = 0x003834d8;
+_SetEntryByPos              = 0x00383928;
+_GetFreeEntrySize           = 0x00383ad0;
+_CreateEntry                = 0x00383c00;
+_ParentDirUpdate            = 0x003840d0;
+_sceMcFatSearchFile         = 0x00384200;
+_sceMcFatCreateFile         = 0x003842f0;
+_sceMcFatReadFile           = 0x00384880;
+_sceMcFatWriteFile			= 0x00384dd8;
+_sceMcFatDeleteFile         = 0x00385b10;
+_sceMcFatChDir              = 0x00385d40;
+_sceMcFatGetDir             = 0x00385e68;
+_sceMcFatSetAttr            = 0x00386388;
+_sceMcFatRename             = 0x00386510;
+_sceMcFatGetEntSpace        = 0x00386690;
+
+
+// src/Sony/physical.c
+_sceMcpInit                   			= 0x00386758;
+_sceMcpGetCardSpec              		= 0x00386798;
+_sceMcpCheckNewCard             		= 0x003867b8;
+_sceMcpAuthentication           		= 0x003867d8;
+_sceMcpReadSysInfo              		= 0x003867f8;
+_sceMcpWriteSysInfo             		= 0x00386910;
+_sceMcpReadClust                		= 0x00386a30;
+_sceMcpWriteClust               		= 0x00386a70;
+_sceMcpFlushCache               		= 0x00386ab0;
+_sceMcpWriteUserClustOnCache    		= 0x00386b20;
+_sceMcpReadUserClustOnCache     		= 0x00386eb8;
+_sceMcpReadUserClust            		= 0x00386ff8;
+_sceMcpIsSpeckOutBlock          		= 0x00387120;
+_sceMcpIsSpeckOutClust          		= 0x00387168;
+_sceMcpMakeSpecoutBlock         		= 0x003871b0;
+
+
+// src/Sony/core.c
+SyncDma									= 0x00387328;
+SyncDmaForRead							= 0x003873f8;
+sceMc2SifCallback						= 0x00387450;
+_sceMcCoreInit							= 0x00387480;
+_sceMcCoreEnd							= 0x00387510;
+_sceMcCoreSetWriteBackHole				= 0x00387588;
+_sceMcCoreSetCardSpec					= 0x003875b0;
+_sceMcCoreGetCardSpec					= 0x003875f0;
+_sceMcCoreCheckNewCard					= 0x003877c8;
+_sceMcCoreWriteBack						= 0x00387ab8;
+_sceMcCoreReadPage2						= 0x00387d20;
+_sceMcCoreReadPage						= 0x00387ee8;
+_sceMcCoreGetConnection					= 0x00388590;
+_get_free_slot							= 0x003885c8;
+_sceMcCoreCreateSocket					= 0x00388600;
+_sceMcCoreChangeSocketTypeDbc2Mc		= 0x00388720;
+_sceMcCoreChangeSocketTypeMc2Dbc		= 0x00388768;
+
+
+// src/Sony/libdbc.c
+sceDbcGetModVersion						= 0x00388798;
+sceDbcInit								= 0x003887f0;
+sceDbcSetWorkAddr						= 0x00388a90;
+sceDbcCreateSocket						= 0x00388b00;
+sceDbcDeleteSocket						= 0x00388c30;
+sceDbcGetConnection						= 0x00388cf8;
+sceDbcSendData3							= 0x00388e10;
+DPRINT									= 0x00388f70;
+
+
+// src/Sony/libscf.c
+GetRomName          	 				= 0x00388f98;
+IsT10K              	 				= 0x00389008;
+sceScfGetLanguage   	 				= 0x00389048;
+sceScfGetAspect     	 				= 0x003890B0;
+
+// src/Sony/sce/ee/gcc/src/newlib/libm/math/wf_exp.c
+expf                                    = 0x00418548;
+
+// src/Sony/sce/ee/gcc/src/newlib/libm/math/wf_log10.c
+log10f = 0x004186C0;
+
+// src/Sony/sce/ee/gcc/src/newlib/libm/math/ef_exp.c
+__ieee754_expf = 0x00418810;
+
+
+// src/Sony/tty.c
+QueueInit            	= 0x00428498;
+QueuePeekWriteDone   	= 0x004284C0;
+QueuePeekReadDone    	= 0x00428500;
+sceTtyHandler        	= 0x00428540;
+sceTtyWrite          	= 0x004286D8;
+sceTtyRead           	= 0x00428850;
+sceTtyInit           	= 0x00428920;
+
+
+// src/Sony/kprintf2.c
+kputchar         		= 0x004289E0;
+deci2Putchar     		= 0x00428A18;
+serialPutchar    		= 0x00428AC8;
+ftoi             		= 0x00428B00;
+sceSnprintf      		= 0x00429B78;
+
+
+//////////////////////////////////////////////////////////////////////////
+/////////////////////////////Undefined Files//////////////////////////////
+//////////////////////////////////////////////////////////////////////////
+
+
+// /usr/local/sce/ee/gcc/build/gcc/dp-bit.c
+__pack_d         						= 0x0027CDA0;
+__unpack_d       						= 0x0027CED0;
+dpadd            						= 0x0027D1B0;
+dpsub            						= 0x0027D208;
+dpmul            						= 0x0027D270;
+dpdiv            						= 0x0027D518;
+__fpcmp_parts_d  						= 0x0027D680;
+dpcmp            						= 0x0027D798;
+litodp           						= 0x0027D7E8;
+dptoli           						= 0x0027D8A0;
+dptoul           						= 0x0027D938;
+__make_dp        						= 0x0027D9D8;
+dptofp           						= 0x0027DA08;
+
+
+// /usr/local/sce/ee/gcc/src/gcc/libgcc2.c
+__do_global_ctors   					= 0x0027cc68;
+__main              					= 0x0027cd18;
+__default_terminate 					= 0x0027DF50;
+__terminate         					= 0x0027DF60;
+__throw_type_match  					= 0x0027DF88;
+__get_eh_info       					= 0x0027E040;
+__sjthrow           					= 0x0027E120;
+__throw             					= 0x0027EAF8;
+__rethrow           					= 0x0027ECD8;
+
+
+// /usr/local/sce/ee/gcc/build/gcc/fp-bit.c
+__pack_f     							= 0x0027DA60;
+__unpack_f   							= 0x0027DB70;
+fptoui       							= 0x0027DC30;
+__make_fp    							= 0x0027DCC8;
+fptodp       							= 0x0027DCF8;
+
+
+// /usr/local/sce/ee/gcc/src/gcc/cp/exception.cc
+terminate__Fv            				= 0x0027EEC0;
+__default_unexpected__Fv 				= 0x0027EED8;
+unexpected__Fv           				= 0x0027EF08;
+__cp_eh_info             				= 0x0027EF48;
+__start_cp_handler       				= 0x0027EF68;
+__eh_alloc               				= 0x0027EFA0;
+__eh_free                				= 0x0027EFC8;
+__cplus_type_matcher     				= 0x0027EFE8;
+__cp_push_exception      				= 0x0027F058;
+__cp_pop_exception       				= 0x0027F0E8;
+__uncatch_exception      				= 0x0027F1B0;
+__check_eh_spec          				= 0x0027F1E0;
+__tf13bad_exception      				= 0x0027F540;
+__tf9exception           				= 0x0027F5D8;
+
+
+// /usr/local/sce/ee/gcc/src/gcc/frame.c
+__deregister_frame_info  				= 0x002801D8;
+__frame_state_for        				= 0x00280250;
+
+
+// /usr/local/sce/ee/gcc/src/gcc/cp/tinfo2.cc
+__eq__C9type_infoRC9type_info                                = 0x00280680;
+__rtti_si                                                    = 0x002806E8;
+__rtti_user                                                  = 0x00280708;
+dcast__C16__user_type_infoRC9type_infoiPvPC9type_infoT3      = 0x00280728;
+dcast__C14__si_type_infoRC9type_infoiPvPC9type_infoT3        = 0x00280758;
+dcast__C17__class_type_infoRC9type_infoiPvPC9type_infoT3     = 0x002807F0;
+__tf16__user_type_info                                       = 0x00280B00;
+__ne__C9type_infoRC9type_info                                = 0x00280CA0;
+before__C9type_infoRC9type_info                              = 0x00280D20;
+__throw_type_match_rtti                                      = 0x00280D48;
+__is_pointer__FPv                                            = 0x00281210;
+__dynamic_cast                                               = 0x00281328;
+__tfv                                                        = 0x002813D8;
+__tf17__array_type_info                                      = 0x00281790;
+__tf16__ptmd_type_info                                       = 0x00281800;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/sf_atan.c
+atanf = 0x00393D58;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/sf_cos.c
+cosf = 0x003940D8;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/sf_fabs.c
+fabsf = 0x003941C0;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/sf_floor.c
+floorf = 0x003941E0;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/wf_pow.c
+pow = 0x00394790;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/wf_acos.c
+acosf = 0x00394BC0;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/wf_asin.c
+asinf = 0x00394CC0;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/wf_log.c
+logf = 0x00395028;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/wf_sqrt.c
+sqrtf = 0x00395678;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/wf_atan2.c
+atan2f = 0x003982A8;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/ef_log.c
+__ieee754_logf = 0x003987E0;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/ef_rem_pio2.c
+__ieee754_rem_pio2f = 0x00399398;
+
+
+//  /usr/local/sce/ee/gcc/src/newlib/libm/math/ef_sqrt.c
+__ieee754_sqrtf = 0x00399778;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/kf_cos.c
+__kernel_cosf = 0x0039A840;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/kf_rem_pio2.c
+__kernel_rem_pio2f = 0x0039A998;
+
+
+// /usr/local/sce/ee/gcc/src/newlib/libm/math/kf_sin.c
+__kernel_sinf = 0x0039B2E8;
+
+
+
+// klib.s
+SetGsCrt                = 0x00427020;
+RemoveIntcHandler       = 0x00427120;
+RemoveDmacHandler       = 0x00427150;
+_EnableIntc             = 0x00427160;
+_DisableIntc            = 0x00427170;
+_EnableDmac             = 0x00427180;
+_DisableDmac            = 0x00427190;
+SetAlarm                = 0x004271A0;
+CreateThread            = 0x00427220;
+DeleteThread            = 0x00427230;
+TerminateThread         = 0x00427270;
+ChangeThreadPriority    = 0x004272B0;
+RotateThreadReadyQueue  = 0x004272D0;
+GetThreadId             = 0x00427310;
+ReferThreadStatus       = 0x00427320;
+WakeupThread            = 0x00427350;
+_iWakeupThread          = 0x00427360;
+SuspendThread           = 0x00427390;
+EndOfHeap               = 0x00427400;
+CreateSema              = 0x00427420;
+DeleteSema              = 0x00427430;
+SignalSema              = 0x00427440;
+iSignalSema             = 0x00427450;
+WaitSema                = 0x00427460;
+PollSema                = 0x00427470;
+iPollSema               = 0x00427480;
+ReferSemaStatus         = 0x00427490;
+iReferSemaStatus        = 0x004274A0;
+SetOsdConfigParam       = 0x004274C0;
+GetOsdConfigParam       = 0x004274D0;
+FlushCache              = 0x004276A0;
+iFlushCache             = 0x004276D0;
+sceSifStopDma           = 0x004276F0;
+GsGetIMR                = 0x00427740;
+iGsGetIMR               = 0x00427750;
+GsPutIMR                = 0x00427760;
+iGsPutIMR               = 0x00427770;
+SetPgifHandler          = 0x00427780;
+SetVSyncFlag            = 0x00427790;
+_print                  = 0x004277B0;
+sceSifDmaStat           = 0x004277C0;
+isceSifDmaStat          = 0x004277D0;
+sceSifSetDma            = 0x004277E0;
+isceSifSetDma           = 0x004277F0;
+sceSifSetDChain         = 0x00427800;
+isceSifSetDChain        = 0x00427810;
+sceSifSetReg            = 0x00427820;
+sceSifGetReg            = 0x00427830;
+ExecOSD                 = 0x00427840;
+Deci2Call               = 0x00427850;
+PSMode                  = 0x00427860;
+MachineType             = 0x00427870;
+GetMemorySize           = 0x00427880;
+
+
+// glue.c
+VSync        			= 0x004278B0;
+VSync2       			= 0x00427940;
+write        			= 0x004279E8;
+read         			= 0x00427A68;
+sbrk         			= 0x00427AF0;
+fstat        			= 0x00427BA0;
+
+
+// cache.c
+SyncDCache     			= 0x00427C60;
+InvalidDCache  			= 0x00427D90;
+
+
+// intr.c
+QueryIntrContext 		= 0x00427E18;
+DisableIntc      		= 0x00427E28;
+EnableIntc       		= 0x00427E90;
+DisableDmac      		= 0x00427EF8;
+EnableDmac       		= 0x00427F60;
+
+
+// thread.c
+topThread    			= 0x00427FC8;
+InitThread   			= 0x004280A0;
+DelayThread  			= 0x00428230;
+StartThread  			= 0x004282F8;
+
+
+// sifcmd.c
+sceSifGetSreg           = 0x00429CF0;
+sceSifInitCmd           = 0x00429E68;
+sceSifExitCmd           = 0x0042A0E8;
+sceSifAddCmdHandler     = 0x0042A138;
+sceSifRemoveCmdHandler  = 0x0042A1B0;
+_sceSifSendCmd          = 0x0042A200;
+sceSifSendCmd           = 0x0042A338;
+isceSifSendCmd          = 0x0042A378;
+_sceSifCmdIntrHdlr      = 0x0042A3B8;
+sceSifWriteBackDCache   = 0x0042A500;
+
+
+// sifrpc.c
+sceSifInitRpc        	= 0x0042A5B0;
+sceSifExitRpc        	= 0x0042A750;
+_sceRpcGetPacket     	= 0x0042A778;
+_sceRpcFreePacket    	= 0x0042A820;
+_sceRpcGetFPacket    	= 0x0042A840;
+_sceRpcGetFPacket2   	= 0x0042A870;
+_request_end         	= 0x0042A8B0;
+_alarm_rdata         	= 0x0042A980;
+_request_rdata       	= 0x0042A9C0;
+_search_svdata       	= 0x0042AA98;
+_alarm_bind          	= 0x0042AAE8;
+_request_bind        	= 0x0042AB28;
+sceSifBindRpc        	= 0x0042ABF8;
+sceSifCallRpc        	= 0x0042ADD8;
+sceSifCheckStatRpc   	= 0x0042AFD8;
+
+
+// filestub.c
+new_iob              	= 0x0042B0A8;
+get_iob              	= 0x0042B220;
+_sceFs_Rcv_Intr      	= 0x0042B290;
+_sceFsWaitS          	= 0x0042B6A0;
+sceFsInit            	= 0x0042B728;
+_fs_version          	= 0x0042B930;
+sceFsReset           	= 0x0042B9C0;
+sceOpen              	= 0x0042B9F8;
+sceClose             	= 0x0042BC88;
+sceLseek             	= 0x0042BE00;
+sceRead              	= 0x0042C040;
+
+
+// iopheap.c
+sceSifInitIopHeap    	= 0x0042C848;
+sceSifAllocIopHeap   	= 0x0042C8D0;
+
+
+// eeloadfile.c
+_lf_bind             	= 0x0042C9E8;
+_lf_version          	= 0x0042CAE8;
+_sceSifLoadModule    	= 0x0042CB88;
+sceSifLoadModule     	= 0x0042CDB0;
+
+
+// iopreset.c
+sceSifResetIop       	= 0x0042cdf8;
+sceSifSyncIop        	= 0x0042cf50;
+sceSifRebootIop      	= 0x0042cfa0;
+
+
+// diei.c
+DIntr 					= 0x0042D0B0;
+EIntr 					= 0x0042D100;
+
+
+// initsys.c
+InitSystemCallTableAddress   = 0x0042D210;
+_InitSys                     = 0x0042D320;
+
+
+// libosd.c
+PatchIsNeeded   		= 0x0042D3E0;
+InitExecPS2     		= 0x0042D448;
+
+
+// alarm.c
+InitAlarm 				= 0x0042D5C8;
+
+
+// timer.c
+SetT2                	= 0x0042D6A0;
+SetT2_COUNT          	= 0x0042D710;
+SetT2_MODE           	= 0x0042D720;
+SetT2_COMP           	= 0x0042D730;
+InitTimer            	= 0x0042D740;
+StartTimerSystemTime 	= 0x0042D8A0;
+SetNextComp          	= 0x0042D938;
+InsertAlarm          	= 0x0042DAC8;
+iGetTimerSystemTime  	= 0x0042DE40;
+iAllocTimerCounter   	= 0x0042DE98;
+AllocTimerCounter    	= 0x0042DF08;
+iStartTimerCounter   	= 0x0042DF68;
+StartTimerCounter    	= 0x0042E018;
+SetTimerHandler      	= 0x0042E1A8;
+TimerUSec2BusClock   	= 0x0042E228;
+
+
+// timeralarm.c
+_InitAlarm       		= 0x0042E2A8;
+AlarmHandler     		= 0x0042E2F8;
+SetTimerAlarm    		= 0x0042E358;
+iSetTimerAlarm   		= 0x0042E488;
+
+
+// iopnotify.c
+sceSifInitRebootNotify   = 0x0042E578;
+sceSifExecNotifyHandler  = 0x0042E5B0;
+
+
+// deci2.c
+sceDeci2Open     		= 0x0042E658;
+sceDeci2ReqSend  		= 0x0042E6A8;
+sceDeci2Poll     		= 0x0042E6D8;
+sceDeci2ExRecv   		= 0x0042E708;
+sceDeci2ExSend   		= 0x0042E740;
+kputs            		= 0x0042E788;
+
+
+// tlbfunc.c
+InitTLBFunctions = 0x0042E820;
+SetTLBEntry      = 0x0042E8E8;
+InitTLB32MB      = 0x0042E938;
