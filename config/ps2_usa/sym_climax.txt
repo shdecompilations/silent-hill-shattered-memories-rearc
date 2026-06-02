@@ -3,29 +3,127 @@
 //////////////////////////////////////////////////////////////////////////
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\DynamicTrails.cpp
-__9CBloomCfgRCQ23RWS16CAttributePacket = 0x00180920;
 UpdateData__Q27Effects21TrailAnimInterpolator = 0x0017bbd8;
 AddSpan__Q27Effects5TrailRQ27Effects8TrailKey = 0x0017bde0;
 
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\FullScreenEffectCfg.cpp
-GetAlpha__9CBloomCfgP11RwMatrixTagf = 0x00180d38;
-UpdateBloom__9CBloomCfgP11RwMatrixTagf = 0x00180fc0;
+__9CBloomCfgRCQ23RWS16CAttributePacket                       = 0x00180920;
+HandleAttributes__9CBloomCfgRCQ23RWS16CAttributePacket       = 0x00180A60;
+GetAlpha__9CBloomCfgP11RwMatrixTagf                          = 0x00180d38;
+UpdateBloom__9CBloomCfgP11RwMatrixTagf                       = 0x00180fc0;
+HandleAttributes__14CMotionBlurCfgRCQ23RWS16CAttributePacket = 0x00181240;
+GetBlur__14CMotionBlurCfgf                                   = 0x00181378;
+__static_initialization_and_destruction_0                    = 0x001814B8; // allow_duplicated:true visibility:lsym
+_$_9CBloomCfg                                                = 0x00181600;
+//                                                           = 0x001816F8;
+__14CMotionBlurCfgRCQ23RWS16CAttributePacket                 = 0x001817A0;
+_$_14CMotionBlurCfg                                          = 0x00181858;
+HandleEvents__9CBloomCfgRQ23RWS4CMsg                         = 0x00181940;
+GetTotalBlur__14CMotionBlurCfgf                              = 0x001819E8;
+//                                                           = 0x00181A48;
+//                                                           = 0x00181A68;
 
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\SFXManager.cpp
-FindSFXType__Q27Effects10SFXManagerRQ27Effects8SFX_type = 0x00183e98;
-AddSFX__Q27Effects10SFXManagerPCQ23RWS7RWSGUIDPCcPQ27Effects14SFX_attach_tagUc = 0x00184498;
-Create__Q27Effects10SFXManager          					= 0x00185f58;
-
+FindSFXType__Q27Effects10SFXManagerRQ27Effects8SFX_type                                                                           = 0x00183e98;
+AddSFX__Q27Effects10SFXManagerPCQ23RWS7RWSGUIDPCcPQ27Effects14SFX_attach_tagUc                                                    = 0x00184498;
+ProcessSFXUserData__Q27Effects10SFXManagerPcPCQ23RWS7RWSGUID                                                                      = 0x00183F70;
+AddSFX__Q27Effects10SFXManagerPCQ23RWS9CResource                                                                                  = 0x001847B8;
+CreateSFXImpl__Q27Effects10SFXManagerPQ27Effects8SFX_typeP5CZoneRQ27Effects22SFX_instance_callbacksUsUiPQ27Effects12SFX_instanceb = 0x00184A50;
+DestroySFX__Q27Effects10SFXManagerPQ27Effects12SFX_instance                                                                       = 0x00185168;
+GetCurrentMatrix__Q27Effects10SFXManagerPQ27Effects12SFX_instanceR11RwMatrixTag                                                   = 0x001852F8;
+//                                                                                                                                = 0x00185648;
+//                                                                                                                                = 0x00185A90;
+CreateHitEffect__Q27Effects10SFXManagerPQ27Effects8SFX_typeP5CZoneRQ27Effects22SFX_instance_callbacksPC5RwV3dT4                   = 0x00185BB0;
+__static_initialization_and_destruction_0                                                                                         = 0x00185DD0; // allow_duplicated:true visibility:lsym
+CalculateEase__7Effectsfff                                                                                                        = 0x00185E28;
+Create__Q27Effects10SFXManager          					                                                                      = 0x00185f58;
+//UNK_Climax_CreateEffectsSFXManager                                                                                              = 0x00185EF8;
+//                                                                                                                                = 0x00186030;
+Initialize__Q27Effects10SFXManagerP5CZone                                                                                         = 0x00186080;
+//                                                                                                                                = 0x00186180;
+//                                                                                                                                = 0x00186298;
+GetAvailResourceIndex__Q27Effects10SFXManager                                                                                     = 0x001862A0;
+GetAvailSFXType__Q27Effects10SFXManager                                                                                           = 0x00186350;
+AddSFX__Q27Effects10SFXManagerPCQ23RWS7RWSGUID                                                                                    = 0x001863D0;
+CacheSFX__Q27Effects10SFXManagerPQ23RWS9CResource                                                                                 = 0x00186458;
+UnCacheSFX__Q27Effects10SFXManagerPQ23RWS9CResource                                                                               = 0x00186588;
+SetInstanceAttachType__Q27Effects10SFXManagerPQ27Effects12SFX_instanceUc                                                          = 0x001865E0;
+GetTypeAttachType__Q27Effects10SFXManagerPQ27Effects8SFX_typeUc                                                                   = 0x001865F8;
+HasConstants__Q27Effects10SFXManagerPQ27Effects8SFX_type                                                                          = 0x00186610;
+GetTypeNumAttach__Q27Effects10SFXManagerPQ27Effects8SFX_type                                                                      = 0x00186658;
+//                                                                                                                                = 0x00186660;
+AddChildType__Q27Effects10SFXManagerPQ27Effects8SFX_typeT1                                                                        = 0x00186668;
+WillLastForever__Q27Effects10SFXManagerPQ27Effects12SFX_instance                                                                  = 0x00186670;
+LinkedToAnim__Q27Effects10SFXManagerPQ27Effects12SFX_instance                                                                     = 0x001866B0;
+GetMatrixByTag__7EffectsUiR11RwMatrixTagPv                                                                                        = 0x001866F0;
+GetBaseMatrix__7EffectsR11RwMatrixTagPv                                                                                           = 0x00186780;
+CreateSFX__Q27Effects10SFXManagerPQ27Effects8SFX_typeP5CZoneRQ27Effects22SFX_instance_callbacksUsb                                = 0x00186910;
+//                                                                                                                                = 0x00186950;
+func_00186958                                                                                                                     = 0x00186958;
+SFX_ReplaceTexture__7EffectsP8RpAtomicPv                                                                                          = 0x001869C8;
+ReplaceClumpTextures__Q27Effects10SFXManagerP7RpClumpPFP9RwTexturePv_P9RwTexturePv                                                = 0x00186AD8;
+//                                                                                                                                = 0x00186B40;
+//                                                                                                                                = 0x00186B60;
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Generic\basebehaviour.cpp
-IsFiltered__14CBaseBehaviourPCcPCQ23RWS16CAttributePacket = 0x00192ef0;
+IsFiltered__14CBaseBehaviourPCcPCQ23RWS16CAttributePacket    = 0x00192ef0;
+//                                                           = 0x00192FB0;
+HandleAttributes__14CBaseBehaviourRCQ23RWS16CAttributePacket = 0x00193188;
+__static_initialization_and_destruction_0                    = 0x00193338; // allow_duplicated:true visibility:lsym
+//                                                           = 0x00193370;
+__14CBaseBehaviourRCQ23RWS16CAttributePacket                 = 0x00193388;
+//                                                           = 0x00193418;
+SetFrame__14CBaseBehaviourP7RwFrame                          = 0x001934B0;
+HandleEvents__14CBaseBehaviourRQ23RWS4CMsg                   = 0x001934F8;
+SetPosition__14CBaseBehaviourRC5RwV3d                        = 0x00193508;
+SetPosition__14CBaseBehaviourPC5RwV3d                        = 0x00193540;
+GetPosition__C14CBaseBehaviourR5RwV3d                        = 0x00193580;
+GetPosition__14CBaseBehaviour                                = 0x001935A8;
+GetPosition__C14CBaseBehaviour                               = 0x001935B8;
+GetRight__14CBaseBehaviour                                   = 0x001935C8;
+GetRight__C14CBaseBehaviourR5RwV3d                           = 0x001935D8;
+GetUp__14CBaseBehaviour                                      = 0x00193600;
+GetUp__C14CBaseBehaviourR5RwV3d                              = 0x00193610;
+GetAt__14CBaseBehaviour                                      = 0x00193638;
+GetAt__C14CBaseBehaviourR5RwV3d                              = 0x00193648;
+GetMatrix__C14CBaseBehaviourR11RwMatrixTag                   = 0x00193670;
+SetMatrix__14CBaseBehaviourPC11RwMatrixTag                   = 0x00193700;
+func_001937B8                                                = 0x001937B8;
 
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Clumps\ClumpBehaviour.cpp
-GetColliderSphere__CQ214ClumpBehaviour15CClumpBehaviourR8RwSphere = 0x00194210;
-
+func_00193BD0                                                               = 0x00193BD0;
+func_00193D98                                                               = 0x00193D98;
+func_00193EE0                                                               = 0x00193EE0;
+func_00193FF8                                                               = 0x00193FF8;
+SetIsVisibleCallback__Q214ClumpBehaviour15CClumpBehaviourP8RpAtomicPv       = 0x001940E8;
+__static_initialization_and_destruction_0                                   = 0x001941D8; // allow_duplicated:true visibility:lsym
+GetColliderSphere__CQ214ClumpBehaviour15CClumpBehaviourR8RwSphere           = 0x00194210;
+func_00194268                                                               = 0x00194268;
+func_00194310                                                               = 0x00194310;
+func_001943C8                                                               = 0x001943C8;
+func_001944E8                                                               = 0x001944E8;
+func_00194550                                                               = 0x00194550;
+func_00194640                                                               = 0x00194640;
+func_001946A8                                                               = 0x001946A8;
+func_001946E8                                                               = 0x001946E8;
+func_00194718                                                               = 0x00194718;
+func_00194750                                                               = 0x00194750;
+func_00194758                                                               = 0x00194758;
+func_001947D0                                                               = 0x001947D0;
+func_00194810                                                               = 0x00194810;
+ProcEnvMaterialCallback__Q214ClumpBehaviour15CClumpBehaviourP10RpMaterialPv = 0x00194840;
+ProcEnvAtomicCallback__Q214ClumpBehaviour15CClumpBehaviourP8RpAtomicPv      = 0x001948E8;
+func_00194928                                                               = 0x00194928;
+SetContext__Q214ClumpBehaviour15CClumpBehaviourP10RwpContext                = 0x00194990;
+UpdateTrackingDetails__Q214ClumpBehaviour15CClumpBehaviour                  = 0x00194A08;
+__17StTrackingDetails                                                       = 0x00194A50;
+func_00194AA8                                                               = 0x00194AA8;
+func_00194AF8                                                               = 0x00194AF8;
+func_00194B28                                                               = 0x00194B28;
+func_00194B30                                                               = 0x00194B30;
 
 // E:\p4_helene1667\GhostRider\code\game\System\Graphics\FullScreenEffects\ps2\Packet.cpp
 GifPacketEnd__Fb											= 0x002b8380;
@@ -43,11 +141,12 @@ SetIsVisible__6AtomicR8RpAtomicb							= 0x002c4378;
 
 
 // src/SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands.cpp
-FindFirstResource__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacket			= 0x00197c18; // type:func
-FindFirstResourceOfType__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacketPCc	= 0x00197ca8; // type:func
-UpdateFrame__Q23RWS15CSystemCommandsR7RwFrameRCQ23RWS17CAttributeCommand		= 0x00197dd0; // type:func
-UpdateFrame__Q23RWS15CSystemCommandsR7RwFramePC11RwMatrixTag					= 0x00197df0; // type:func
-
+FindFirstResource__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacket          = 0x00197c18; // type:func
+FindFirstResourceOfType__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacketPCc = 0x00197ca8; // type:func
+__static_initialization_and_destruction_0                                     = 0x00197D98; // allow_duplicated:true visibility:lsym
+UpdateFrame__Q23RWS15CSystemCommandsR7RwFrameRCQ23RWS17CAttributeCommand      = 0x00197dd0; // type:func
+UpdateFrame__Q23RWS15CSystemCommandsR7RwFramePC11RwMatrixTag                  = 0x00197df0; // type:func
+func_00197EC0                                                                 = 0x00197EC0;
 
 // src/SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase.cpp
 __Q28Triggers15AreaTriggerBaseRCQ23RWS16CAttributePacket	= 0x001c5a78;

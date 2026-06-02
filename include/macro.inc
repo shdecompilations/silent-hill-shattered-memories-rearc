@@ -8,7 +8,11 @@
 
 # A function symbol.
 .macro glabel label, visibility=global
+.ifc "\visibility", "lsym"
+    .local "\label"
+.else
     .\visibility "\label"
+.endif
     .type "\label", @function
     "\label":
         .ent "\label"

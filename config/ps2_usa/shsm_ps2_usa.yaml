@@ -20,6 +20,7 @@ options:
   ld_bss_is_noload: False
   named_regs_for_c_funcs: False
   use_gp_rel_macro_nonmatching: False
+  migrate_rodata_to_functions: True
   generate_asm_macros_files: False
   auto_decompile_empty_functions: False
 
@@ -91,36 +92,36 @@ segments:
       - [0x77500,  asm, text_77500] # - Car sequence related (Michelle or Dahlia)
       - [0x78470,  asm, text_78470]
       - [0x7A5A8,  asm, text_7A5A8]
-      - [0x7A990,  cpp, SH1R/code/game/modules/Objects/Effects/DynamicTrails] # cpp
+      - [0x7A990,  cpp, SH1R/code/game/modules/Objects/Effects/DynamicTrails]
       - [0x7D060,  asm, SH1R/code/game/modules/Objects/Effects/text_7D060] # Water related
       - [0x80070,  asm, SH1R/code/game/modules/Objects/Effects/text_80070] # Graphic related
       - [0x80E90,  asm, SH1R/code/game/modules/Objects/Effects/text_80E90] # Fog effect related
-      - [0x81920,  cpp, SH1R/code/game/modules/Objects/Effects/FullScreenEffectCfg] # cpp
+      - [0x81920,  cpp, SH1R/code/game/modules/Objects/Effects/FullScreenEffectCfg]
       - [0x82A88,  asm, SH1R/code/game/modules/Objects/Effects/text_82A88] # Ice graphics related
       - [0x82DF8,  asm, SH1R/code/game/modules/Objects/Effects/text_82DF8] # Ice transition graphics related
       - [0x83A08,  asm, SH1R/code/game/modules/Objects/Effects/text_83A08] # Graphic related
-      - [0x84E98,  cpp, SH1R/code/game/modules/Objects/Effects/SFXManager] # cpp
+      - [0x84E98,  cpp, SH1R/code/game/modules/Objects/Effects/SFXManager]
       - [0x87B80,  asm, SH1R/code/game/modules/Objects/Effects/text_87B80] # Snow effect related
       - [0x89B38,  asm, SH1R/code/game/modules/Objects/Effects/text_89B38] # Texture transition graphics related
-      - [0x8A5C8,  asm, text_8A5C8] # Texture swap related
-      - [0x8BEF0,  asm, text_8BEF0] # VHS Effect related
-      - [0x8C318,  asm, text_8C318] # Wind effect? related
-      - [0x8CAC0,  asm, text_8CAC0] # Fog effect related
+      - [0x8A5C8,  asm, SH1R/code/game/modules/Objects/Effects/text_8A5C8] # Texture swap related
+      - [0x8BEF0,  asm, SH1R/code/game/modules/Objects/Effects/text_8BEF0] # VHS Effect related
+      - [0x8C318,  asm, SH1R/code/game/modules/Objects/Effects/text_8C318] # Wind effect? related
+      - [0x8CAC0,  asm, SH1R/code/game/modules/Objects/Effects/text_8CAC0] # Fog effect related
       - [0x8DD10,  asm, text_8DD10]
       - [0x91B98,  asm, text_91B98]
       - [0x93EF0,  cpp, SH1R/code/game/modules/Objects/Generic/basebehaviour] # cpp
       - [0x947D8,  asm, text_947D8]
-      - [0x94BD0,  cpp, SH1R/code/game/modules/Objects/Clumps/ClumpBehaviour] # cpp
-      - [0x95B50,  asm, text_95B50]
-      - [0x95E00,  asm, text_95E00]
-      - [0x98C18,  cpp, SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands] # cpp
-      - [0x98EE0,  asm, text_98EE0] # - Some sort of texture handler
-      - [0x9A708,  cpp, SH1R/code/game/modules/Objects/Generic/PhysicsObject] # cpp
+      - [0x94BD0,  asm, SH1R/code/game/modules/Objects/Clumps/ClumpBehaviour] # cpp
+      - [0x95B50,  asm, SH1R/code/game/modules/Objects/Clumps/text_95B50] # cpp - SwapClump?
+      - [0x95E00,  asm, text_95E00] # GFX
+      - [0x98C18,  asm, SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands] # cpp
+      - [0x98EE0,  asm, text_98EE0] # - Some sort of texture handler `CMultiTextureSequenceObject`
+      - [0x9A708,  asm, SH1R/code/game/modules/Objects/Generic/PhysicsObject] # cpp
       - [0x9B5D8,  asm, text_9B5D8]
       - [0x9BD00,  asm, text_9BD00]
-      - [0x9BF78,  cpp, SH1R/code/game/modules/Objects/Generic/SequenceObject] # cpp
-      - [0x9D0E0,  cpp, SH1R/code/game/modules/Objects/SkyDome/SkyDome] # cpp
-      - [0x9D860,  cpp, SH1R/code/game/modules/Objects/Generic/SmashableObject] # cpp
+      - [0x9BF78,  asm, SH1R/code/game/modules/Objects/Generic/SequenceObject] # cpp
+      - [0x9D0E0,  asm, SH1R/code/game/modules/Objects/SkyDome/SkyDome] # cpp
+      - [0x9D860,  asm, SH1R/code/game/modules/Objects/Generic/SmashableObject] # cpp
       - [0x9E358,  asm, text_9E358]
       - [0x9E7F8,  asm, text_9E7F8] # - Cutscene borders related
       - [0x9F870,  asm, text_9F870] # - Multiple splits
@@ -132,7 +133,7 @@ segments:
       - [0xA8D20,  asm, text_A8D20] # - Cutscene related + Multiple splits
       - [0xABD28,  asm, text_ABD28] # - Cutscene related
       - [0xAD990,  asm, text_AD990] # - Multiple splits between a fading effect and something related to lighting
-      - [0xAEA18,  cpp, SH1R/code/game/modules/Objects/Lights/Colorlight] # cpp
+      - [0xAEA18,  asm, SH1R/code/game/modules/Objects/Lights/Colorlight] # cpp
       - [0xAF2A0,  asm, text_AF2A0] # - Lighting related
       - [0xB0140,  asm, text_B0140] # - Lighting related
       - [0xB0A20,  asm, text_B0A20] # - Lighting and player related?
@@ -157,14 +158,14 @@ segments:
       - [0xBF3E8,  asm, text_BF3E8] # - FMV related | Possible path: SH1R/code/game/modules/Objects/Fmv/*.cpp
       - [0xBF748,  asm, text_BF748] # - Echo photos related
       - [0xC0830,  asm, text_C0830] # - UI related
-      - [0xC0BE8,  cpp, SH1R/code/game/modules/Objects/Triggers/MessageRelay] # cpp
+      - [0xC0BE8,  asm, SH1R/code/game/modules/Objects/Triggers/MessageRelay] # cpp
       - [0xC16E0,  asm, text_C16E0] # - Tutorials related
       - [0xC1D58,  asm, text_C1D58] # - Music handling related
       - [0xC2210,  asm, text_C2210] # - UI related
-      - [0xC2850,  cpp, SH1R/code/game/modules/Objects/Triggers/PadRumbleTrigger] # cpp
+      - [0xC2850,  asm, SH1R/code/game/modules/Objects/Triggers/PadRumbleTrigger] # cpp
       - [0xC2D30,  asm, text_C2D30] # - Phone related
       - [0xC33E8,  asm, text_C33E8] # - Phone messages related
-      - [0xC3800,  cpp, SH1R/code/game/modules/Objects/Triggers/PlaneTrigger] # cpp
+      - [0xC3800,  asm, SH1R/code/game/modules/Objects/Triggers/PlaneTrigger] # cpp
       - [0xC4228,  asm, text_C4228]
       - [0xC4570,  asm, text_C4570] # - Psychological profile trigger related
       - [0xC4850,  asm, text_C4850] # - Psychological profile trigger related
@@ -172,12 +173,12 @@ segments:
       - [0xC4ED8,  asm, text_C4ED8] # - Shaking effect related
       - [0xC52B0,  asm, text_C52B0] # - Slow motion related
       - [0xC5780,  asm, text_C5780] # - Splash screen related
-      - [0xC5FD0,  cpp, SH1R/code/game/modules/Objects/Triggers/StaticInit] # cpp
+      - [0xC5FD0,  asm, SH1R/code/game/modules/Objects/Triggers/StaticInit] # cpp
       - [0xC62D8,  asm, text_C62D8] # - Swimming related (ending)
       - [0xC6660,  asm, text_C6660] # - Voice mails related
-      - [0xC6A78,  cpp, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase] # cpp
-      - [0xC72C8,  cpp, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox] # cpp
-      - [0xC7A18,  cpp, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerLogic] # cpp
+      - [0xC6A78,  asm, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase] # cpp
+      - [0xC72C8,  asm, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox] # cpp
+      - [0xC7A18,  asm, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerLogic] # cpp
       - [0xC8090,  asm, text_C8090] # - Multiple splits: animation and player focus related?
       - [0xCD460,  asm, text_CD460] # - Screen text related
       - [0xCDB20,  asm, text_CDB20] # - Multiple splits: one handles the ending credits song and other UI related stuff
@@ -185,31 +186,31 @@ segments:
       - [0xF2DE8,  asm, text_F2DE8] # - Multiple splits: UI related
       - [0xF63C8,  asm, text_F63C8] # - Multiple splits: UI related
       - [0xFBF00,  asm, text_FBF00] # - Multiple splits: XAML/XML related
-      - [0x102960, cpp, SH1R/code/game/modules/Objects/Cameras/text_102960] # - Cutscene camera related
-      - [0x103798, cpp, SH1R/code/game/modules/Objects/Cameras/BaseCamera] # cpp
-      - [0x103EB0, cpp, SH1R/code/game/modules/Objects/Cameras/CameraDirector] # cpp
-      - [0x106A70, cpp, SH1R/code/game/modules/Objects/Cameras/text_106A70] # - Camera handling when being grab during Nightmare sections?
-      - [0x1077D8, cpp, SH1R/code/game/modules/Objects/Cameras/text_1077D8] # - Player camera related
-      - [0x10BBA0, cpp, SH1R/code/game/modules/Objects/Cameras/text_10BBA0] # - Camera when inspecting interactible objects
-      - [0x10CF78, cpp, SH1R/code/game/modules/Objects/Cameras/text_10CF78] # - Static camera?
-      - [0x10D100, cpp, SH1R/code/game/modules/Objects/Cameras/StaticCam] # cpp
-      - [0x10E010, cpp, SH1R/code/game/modules/Objects/Cameras/text_10E010] # - Camera during swimming section (ending)
+      - [0x102960, asm, SH1R/code/game/modules/Objects/Cameras/text_102960] # - Cutscene camera related
+      - [0x103798, asm, SH1R/code/game/modules/Objects/Cameras/BaseCamera] # cpp
+      - [0x103EB0, asm, SH1R/code/game/modules/Objects/Cameras/CameraDirector] # cpp
+      - [0x106A70, asm, SH1R/code/game/modules/Objects/Cameras/text_106A70] # - Camera handling when being grab during Nightmare sections?
+      - [0x1077D8, asm, SH1R/code/game/modules/Objects/Cameras/text_1077D8] # - Player camera related
+      - [0x10BBA0, asm, SH1R/code/game/modules/Objects/Cameras/text_10BBA0] # - Camera when inspecting interactible objects
+      - [0x10CF78, asm, SH1R/code/game/modules/Objects/Cameras/text_10CF78] # - Static camera?
+      - [0x10D100, asm, SH1R/code/game/modules/Objects/Cameras/StaticCam] # cpp
+      - [0x10E010, asm, SH1R/code/game/modules/Objects/Cameras/text_10E010] # - Camera during swimming section (ending)
       - [0x10EFA8, asm, text_10EFA8] # - Multiple splits: likely something related to cameras and to the AI of the frozen lake at the end of the game
       - [0x110898, asm, text_110898] # - Multiple splits:
       - [0x11BE00, asm, SH1R/code/game/modules/text_11BE00] # cpp - Multiple splits: AI related
-      - [0x12C0E8, cpp, SH1R/code/game/modules/misc/AINavMeshLoader] # cpp
-      - [0x12C390, cpp, SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool] # cpp
-      - [0x12C460, cpp, SH1R/code/game/modules/Ai/AICommon/AILine2] # cpp
-      - [0x12C848, cpp, SH1R/code/game/modules/Ai/AICommon/SplineCommon] # cpp
+      - [0x12C0E8, asm, SH1R/code/game/modules/misc/AINavMeshLoader] # cpp
+      - [0x12C390, asm, SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool] # cpp
+      - [0x12C460, asm, SH1R/code/game/modules/Ai/AICommon/AILine2] # cpp
+      - [0x12C848, asm, SH1R/code/game/modules/Ai/AICommon/SplineCommon] # cpp
       - [0x12D450, asm, SH1R/code/game/modules/Ai/text_12D450] # - Multiple splits: AI related
       - [0x12D650, asm, SH1R/code/game/modules/Ai/text_12D650] # - Multiple splits: AI related
-      - [0x12EE90, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIPathFinderManager] # cpp
-      - [0x12F1C8, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIPathManager] # cpp
-      - [0x12F6A0, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIRWSplinePath] # cpp
-      - [0x12FE88, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIAgentGoTo] # cpp
+      - [0x12EE90, asm, SH1R/code/game/modules/Ai/Pathfinder/AIPathFinderManager] # cpp
+      - [0x12F1C8, asm, SH1R/code/game/modules/Ai/Pathfinder/AIPathManager] # cpp
+      - [0x12F6A0, asm, SH1R/code/game/modules/Ai/Pathfinder/AIRWSplinePath] # cpp
+      - [0x12FE88, asm, SH1R/code/game/modules/Ai/Pathfinder/AIAgentGoTo] # cpp
       - [0x130740, asm, text_130740]
-      - [0x1312F0, cpp, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringPath] # cpp
-      - [0x131950, cpp, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringSpline] # cpp - Likely incorrect.
+      - [0x1312F0, asm, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringPath] # cpp
+      - [0x131950, asm, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringSpline] # cpp - Likely incorrect.
       # They could also be now using functions that went unused in Ghost Rider game.
       - [0x131EC8, asm, text_131EC8] # cpp - Multiple splits
       - [0x136310, asm, text_136310] # cpp - Car sequence related
@@ -251,66 +252,66 @@ segments:
       - [0x179C28, asm, text_179C28] # cpp - Map related
       - [0x179F78, asm, text_179F78] # cpp - Map related
       - [0x17C9E8, asm, text_17C9E8] # cpp - Map related
-      - [0x17CCA8, cpp, SH1R/code/game/System/startup/PS2/sky] # cpp
-      - [0x17D8A0, cpp, SH1R/code/game/System/startup/PS2/skyregisterpipes] # cpp
+      - [0x17CCA8, asm, SH1R/code/game/System/startup/PS2/sky] # cpp
+      - [0x17D8A0, asm, SH1R/code/game/System/startup/PS2/skyregisterpipes] # cpp
       - [0x17DC68, asm, text_17DC68] # Mixed stuff from Sony's SDK
-      - [0x182AA0, cpp, SH1R/code/game/RWSFrameWork/attributehandler/cattributehandler] # cpp
-      - [0x184288, cpp, SH1R/code/game/RWSFrameWork/eventhandler/ceventhandler] # cpp
+      - [0x182AA0, asm, SH1R/code/game/RWSFrameWork/attributehandler/cattributehandler] # cpp
+      - [0x184288, asm, SH1R/code/game/RWSFrameWork/eventhandler/ceventhandler] # cpp
       - [0x185478, asm, text_185478]
       # Contains `SH1R\code\game\RWSFrameWork\resourcemanager\cresourcehandler` however it has been
       # severely changed.
-      - [0x187760, cpp, SH1R/code/game/RWSFrameWork/memoryhandler/MicroAllocator] # cpp
-      - [0x187F30, cpp, SH1R/code/game/RWSFrameWork/memoryhandler/TurboAllocator] # cpp
-      - [0x188568, cpp, SH1R/code/game/RWSFrameWork/AssetTracker/AssetTracker] # cpp
+      - [0x187760, asm, SH1R/code/game/RWSFrameWork/memoryhandler/MicroAllocator] # cpp
+      - [0x187F30, asm, SH1R/code/game/RWSFrameWork/memoryhandler/TurboAllocator] # cpp
+      - [0x188568, asm, SH1R/code/game/RWSFrameWork/AssetTracker/AssetTracker] # cpp
       - [0x189FF0, asm, text_189FF0]
-      - [0x18C3F0, cpp, SH1R/code/game/RWSFrameWork/FileSystem/FileSystem] # cpp
+      - [0x18C3F0, asm, SH1R/code/game/RWSFrameWork/FileSystem/FileSystem] # cpp
       # This file is likely bigger, but it has been heavily modified for this game so
       # I'm blindly assigning the space based that the function that it start it's
       # related to the .ARC loading
-      - [0x18DAD8, cpp, SH1R/code/game/RWSFrameWork/FileSystem/ZStream] # cpp
+      - [0x18DAD8, asm, SH1R/code/game/RWSFrameWork/FileSystem/ZStream] # cpp
       - [0x18E920, asm, text_18E920] # File streaming related
-      - [0x18EFE0, cpp, SH1R/code/game/RWSFrameWork/Utils/jpeg] # cpp
+      - [0x18EFE0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg] # cpp
       - [0x18F1B8, asm, text_18F1B8]
-      - [0x18F6C0, cpp, SH1R/code/game/modules/misc/StringHash] # cpp
+      - [0x18F6C0, asm, SH1R/code/game/modules/misc/StringHash] # cpp
       - [0x18F8A8, asm, text_18F8A8]
-      - [0x190DF8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapimin] # c
-      - [0x191470,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapistd] # c
-      - [0x191800,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdinput] # c
-      - [0x1920F8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmarker] # c
-      - [0x1943B8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmaster] # c
-      - [0x194F00,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmerge] # c
-      - [0x1956F0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdphuff] # c
-      - [0x1968D8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdpostct] # c
-      - [0x196DD0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdsample] # c
-      - [0x197770,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jerror] # c
-      - [0x1979E0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemmgr] # c
-      - [0x199160,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemnobs] # c
-      - [0x199230,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant1] # c
-      - [0x19A3F0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant2] # c
-      - [0x19BEF8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jutils] # c
-      - [0x19C008,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdatasrc_rw] # c
-      - [0x19C2E8,   c, SH1R/code/Common/ZLib/inflate] # c
-      - [0x19E0E8,   c, SH1R/code/Common/ZLib/inftrees] # c
-      - [0x19E728,   c, SH1R/code/Common/ZLib/zutil] # c
+      - [0x190DF8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapimin] # c
+      - [0x191470, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapistd] # c
+      - [0x191800, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdinput] # c
+      - [0x1920F8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmarker] # c
+      - [0x1943B8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmaster] # c
+      - [0x194F00, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmerge] # c
+      - [0x1956F0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdphuff] # c
+      - [0x1968D8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdpostct] # c
+      - [0x196DD0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdsample] # c
+      - [0x197770, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jerror] # c
+      - [0x1979E0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemmgr] # c
+      - [0x199160, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemnobs] # c
+      - [0x199230, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant1] # c
+      - [0x19A3F0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant2] # c
+      - [0x19BEF8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jutils] # c
+      - [0x19C008, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdatasrc_rw] # c
+      - [0x19C2E8, asm, SH1R/code/Common/ZLib/inflate] # c
+      - [0x19E0E8, asm, SH1R/code/Common/ZLib/inftrees] # c
+      - [0x19E728, asm, SH1R/code/Common/ZLib/zutil] # c
       - [0x19E768, asm, text_19E768] # XML/XAML parser
       - [0x1A13E8, asm, text_1A13E8]
       - [0x1A5AD0, asm, text_1A5AD0]
       - [0x1A6708, asm, text_1A6708] # Possible path: SH1R/code/game/System/Locale/locale.cpp
       - [0x1A69B8, asm, text_1A69B8]
-      - [0x1A77E8, cpp, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBsp] # cpp
-      - [0x1A86C0, cpp, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBspBuilder] # cpp
-      - [0x1A9AC8, cpp, SH1R/code/game/RWSFrameWork/CollisionBsp/GeomTypes] # cpp
+      - [0x1A77E8, asm, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBsp] # cpp
+      - [0x1A86C0, asm, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBspBuilder] # cpp
+      - [0x1A9AC8, asm, SH1R/code/game/RWSFrameWork/CollisionBsp/GeomTypes] # cpp
       - [0x1AB2E0, asm, text_1AB2E0] # cpp - Crucial graphics related
       - [0x1ABB00, asm, text_1ABB00]
-      - [0x1ABCF0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Animation] # cpp
-      - [0x1AD018, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Atomic] # cpp
-      - [0x1AFDE8, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Clump] # cpp
-      - [0x1B0008, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Dictionary] # cpp
-      - [0x1B03D8, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Effect] # cpp
-      - [0x1B0DC8, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Frame] # cpp
-      - [0x1B20C0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Geometry] # cpp
-      - [0x1B2330, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1KeyFrame] # cpp
-      - [0x1B2950, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Material] # cpp
+      - [0x1ABCF0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Animation] # cpp
+      - [0x1AD018, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Atomic] # cpp
+      - [0x1AFDE8, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Clump] # cpp
+      - [0x1B0008, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Dictionary] # cpp
+      - [0x1B03D8, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Effect] # cpp
+      - [0x1B0DC8, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Frame] # cpp
+      - [0x1B20C0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Geometry] # cpp
+      - [0x1B2330, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1KeyFrame] # cpp
+      - [0x1B2950, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Material] # cpp
       - [0x1B2F68, asm, text_1B2F68]
       - [0x1B35B8, asm, text_1B35B8] # - Possible path: SH1R/code/game/System/Graphics/Distortion/Distortion.cpp
       # Contains some functions, but many of them are absent, likely because they were only call by stripped
@@ -320,17 +321,17 @@ segments:
       - [0x1B7368, asm, text_1B7368] # - Possible path: SH1R/code/game/System/Graphics/FullScreenEffects/ps2/MotionBlur.cpp
       # Missing `RenderCFB__14cPS2MotionBlur`, maybe went unused?
       - [0x1B75D0, asm, text_1B75D0]
-      - [0x1B9380, cpp, SH1R/code/game/System/Graphics/FullScreenEffects/ps2/Packet] # cpp
+      - [0x1B9380, asm, SH1R/code/game/System/Graphics/FullScreenEffects/ps2/Packet] # cpp
       - [0x1B95B8, asm, text_1B95B8]
-      - [0x1BF488, cpp, SH1R/code/game/System/Graphics/ParticleX/RwInterface] # cpp
+      - [0x1BF488, asm, SH1R/code/game/System/Graphics/ParticleX/RwInterface] # cpp
       - [0x1C0068, asm, text_1C0068]
-      - [0x1C0320, cpp, SH1R/code/game/System/Graphics/ParticleX/RwRender] # cpp
+      - [0x1C0320, asm, SH1R/code/game/System/Graphics/ParticleX/RwRender] # cpp
       - [0x1C0BB8, asm, text_1C0BB8] # - Graphic Stuff
-      - [0x1C5378, cpp, SH1R/code/game/System/Types/Atomic] # cpp
-      - [0x1C53A8, cpp, SH1R/code/game/System/Types/Camera] # cpp
+      - [0x1C5378, asm, SH1R/code/game/System/Types/Atomic] # cpp
+      - [0x1C53A8, asm, SH1R/code/game/System/Types/Camera] # cpp
       - [0x1C55C8, asm, text_1C55C8]
-      - [0x1C5FA0, cpp, SH1R/code/game/System/Types/Frame] # cpp
-      - [0x1C6088, cpp, SH1R/code/game/System/Types/Light] # cpp
+      - [0x1C5FA0, asm, SH1R/code/game/System/Types/Frame] # cpp
+      - [0x1C6088, asm, SH1R/code/game/System/Types/Light] # cpp
       - [0x1C61B0, asm, text_1C61B0] # - Audio related ???
       # Part of the code is likely audio related as Func_002C5F48 is used in the same way  as
       # `Open__Q23RWS8RwsAudiov`, however as the game now uses FMOD it may have been completely
@@ -340,243 +341,243 @@ segments:
       # Could also contain what was `GhostRider/code/game/System/toolkits/rwaudresource/rwaudresource.cpp`
       # but completely revamped for FMOD
       - [0x1C7C40, asm, text_1C7C40]
-      - [0x1CF070, cpp, SH1R/code/game/System/toolkits/time/gftime] # cpp
-      - [0x1CF220, cpp, SH1R/code/game/System/mainloop/logic] # cpp
-      - [0x1D0068, cpp, SH1R/code/game/System/mainloop/mainloop] # cpp
-      - [0x1D0CD8, cpp, SH1R/code/game/System/mainloop/render] # cpp
-      - [0x1D19B0, cpp, SH1R/code/game/System/startup/startup] # cpp
-      - [0x1D1B60, cpp, SH1R/code/game/System/startup/videomode] # cpp
+      - [0x1CF070, asm, SH1R/code/game/System/toolkits/time/gftime] # cpp
+      - [0x1CF220, asm, SH1R/code/game/System/mainloop/logic] # cpp
+      - [0x1D0068, asm, SH1R/code/game/System/mainloop/mainloop] # cpp
+      - [0x1D0CD8, asm, SH1R/code/game/System/mainloop/render] # cpp
+      - [0x1D19B0, asm, SH1R/code/game/System/startup/startup] # cpp
+      - [0x1D1B60, asm, SH1R/code/game/System/startup/videomode] # cpp
       - [0x1D1E58, asm, text_1D1E58] # - Related to memory handling.
       # Unsure to tell what exactly does, but it is related to the psych profile, however I think isn't
       # exclusively for that.
-      - [0x1D3848, cpp, SH1R/code/game/modules/ResourceLoader/ResourceLoader] # cpp
-      - [0x1D6400, cpp, SH1R/code/game/modules/misc/RWSHandler] # cpp
+      - [0x1D3848, asm, SH1R/code/game/modules/ResourceLoader/ResourceLoader] # cpp
+      - [0x1D6400, asm, SH1R/code/game/modules/misc/RWSHandler] # cpp
       - [0x1D6680, asm, text_1D6680]
       # - Should be `SH1R/code/game/modules/ResourceLoader/TextureProcessing.cpp` but the first function
       # was changed, the second function works the same and this file in Ghost Rider and SH0 has only
       # two functions just like this split
-      - [0x1D6800, cpp, SH1R/code/game/RWSFrameWork/attributehandler/attributehandlerstrfuncs] # cpp
-      - [0x1D6AA0, cpp, SH1R/code/game/RWSFrameWork/eventhandler/eventhandlerstrfuncs] # cpp
-      - [0x1D6B90, cpp, text_1D6B90] # cpp - Possibly `SH1R/code/game/RWSFrameWork/streamhandler/streamhandler.cpp`
-      - [0x1D6EF0, cpp, SH1R/code/game/RWSFrameWork/resourcemanager/resourcemanagerstrfunc] # cpp
+      - [0x1D6800, asm, SH1R/code/game/RWSFrameWork/attributehandler/attributehandlerstrfuncs] # cpp
+      - [0x1D6AA0, asm, SH1R/code/game/RWSFrameWork/eventhandler/eventhandlerstrfuncs] # cpp
+      - [0x1D6B90, asm, text_1D6B90] # cpp - Possibly `SH1R/code/game/RWSFrameWork/streamhandler/streamhandler.cpp`
+      - [0x1D6EF0, asm, SH1R/code/game/RWSFrameWork/resourcemanager/resourcemanagerstrfunc] # cpp
       - [0x1D71A8, asm, text_1D71A8]
-      - [0x1D73F8, cpp, SH1R/code/game/RWSFrameWork/memoryhandler/HeapAllocator] # cpp
+      - [0x1D73F8, asm, SH1R/code/game/RWSFrameWork/memoryhandler/HeapAllocator] # cpp
       - [0x1D7680, asm, text_1D7680]
-      - [0x1D7BA0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jcomapi] # c
-      - [0x1D7CB8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcoefct] # c
-      - [0x1D90B0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcolor] # c
-      - [0x1D9880,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jddctmgr] # c
-      - [0x1D9CE8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdhuff] # c
-      - [0x1DB5A0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmainct] # c
-      - [0x1DBEA8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctflt] # c
-      - [0x1DC3B8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctfst] # c
-      - [0x1DC980,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctint] # c
-      - [0x1DD1D0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctred] # c
-      - [0x1DDAE8,   c, SH1R/code/Common/ZLib/adler32] # c
-      - [0x1DDE48,   c, SH1R/code/Common/ZLib/crc32] # c
-      - [0x1DE300,   c, SH1R/code/Common/ZLib/inffast] # c
+      - [0x1D7BA0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jcomapi] # c
+      - [0x1D7CB8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcoefct] # c
+      - [0x1D90B0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcolor] # c
+      - [0x1D9880, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jddctmgr] # c
+      - [0x1D9CE8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdhuff] # c
+      - [0x1DB5A0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmainct] # c
+      - [0x1DBEA8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctflt] # c
+      - [0x1DC3B8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctfst] # c
+      - [0x1DC980, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctint] # c
+      - [0x1DD1D0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctred] # c
+      - [0x1DDAE8, asm, SH1R/code/Common/ZLib/adler32] # c
+      - [0x1DDE48, asm, SH1R/code/Common/ZLib/crc32] # c
+      - [0x1DE300, asm, SH1R/code/Common/ZLib/inffast] # c
       - [0x1DE8C8, asm, text_1DE8C8] # - Likely Climax thing.
-      - [0x1DF370, cpp, SH1R/code/game/System/Graphics/ParticleX/PxEmitter] # cpp
-      - [0x1E1320, cpp, SH1R/code/game/System/Graphics/ParticleX/PxField] # cpp
-      - [0x1E1748, cpp, SH1R/code/game/System/Graphics/ParticleX/PxObjects] # cpp
-      - [0x1E3DB0, cpp, SH1R/code/game/System/Graphics/ParticleX/PxParticleSet] # cpp
-      - [0x1E4520, cpp, SH1R/code/game/System/Graphics/ParticleX/RwPlugin] # cpp
+      - [0x1DF370, asm, SH1R/code/game/System/Graphics/ParticleX/PxEmitter] # cpp
+      - [0x1E1320, asm, SH1R/code/game/System/Graphics/ParticleX/PxField] # cpp
+      - [0x1E1748, asm, SH1R/code/game/System/Graphics/ParticleX/PxObjects] # cpp
+      - [0x1E3DB0, asm, SH1R/code/game/System/Graphics/ParticleX/PxParticleSet] # cpp
+      - [0x1E4520, asm, SH1R/code/game/System/Graphics/ParticleX/RwPlugin] # cpp
       - [0x1E4BF8, asm, SH1R/code/game/System/text_1E4BF8]
-      - [0x1E5B78, cpp, SH1R/code/game/System/startup/attachplugins] # cpp
-      - [0x1E5C00, cpp, SH1R/code/game/System/startup/registerimageloaders] # cpp
-      - [0x1E5D78, cpp, SH1R/code/game/modules/misc/CombatCollisionLoader] # cpp
-      - [0x1E5E80, cpp, SH1R/code/game/System/Graphics/ClimaxS1Lib/ClimaxS1Lib] # cpp
-      - [0x1E61D0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/CompAnim] # cpp
-      - [0x1E7BD0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/scalekey] # cpp
-      - [0x1E8628, cpp, SH1R/code/game/System/Graphics/text_1E8628]
-      - [0x1E8980, cpp, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailEffect] # cpp
-      - [0x1E89A0, cpp, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailKeyFrame] # cpp
-      - [0x1E8D60,   c, RenderWare/rwsdk/src/babinfrm] # c
-      - [0x1E9130,   c, RenderWare/rwsdk/src/babintex] # c
-      - [0x1E9870,   c, RenderWare/rwsdk/src/bacamera] # c
-      - [0x1EB760,   c, RenderWare/rwsdk/src/badevice] # c
-      - [0x1EC390,   c, RenderWare/rwsdk/src/baframe] # c
-      - [0x1ED1C8,   c, RenderWare/rwsdk/src/baimage] # c
-      - [0x1EEDF0,   c, RenderWare/rwsdk/src/baimras] # c
-      - [0x1EEF68,   c, RenderWare/rwsdk/src/baraster] # c
-      - [0x1EF630,   c, RenderWare/rwsdk/src/baresamp] # c
-      - [0x1EFF40,   c, RenderWare/rwsdk/src/basync] # c
-      - [0x1F0428,   c, RenderWare/rwsdk/src/batextur] # c
-      - [0x1F2498,   c, RenderWare/rwsdk/src/batypehf] # c
-      - [0x1F2538,   c, RenderWare/rwsdk/src/pipe/p2/baim3d] # c
-      - [0x1F2FF0,   c, RenderWare/rwsdk/src/pipe/p2/bapipe] # c
-      - [0x1F3058,   c, RenderWare/rwsdk/src/pipe/p2/p2core] # c
-      - [0x1F37F8,   c, RenderWare/rwsdk/src/pipe/p2/p2heap] # c
-      - [0x1F3F50,   c, RenderWare/rwsdk/src/pipe/p2/p2renderstate] # c
-      - [0x1F40C8,   c, RenderWare/rwsdk/src/pipe/p2/im3dpipe] # c
-      - [0x1F40E8,   c, RenderWare/rwsdk/src/plcore/babinary] # c
-      - [0x1F47E0,   c, RenderWare/rwsdk/src/plcore/bacolor] # c
-      - [0x1F4820,   c, RenderWare/rwsdk/src/plcore/baerr] # c
-      - [0x1F4978,   c, RenderWare/rwsdk/src/plcore/balist] # c
-      - [0x1F4D70,   c, RenderWare/rwsdk/src/plcore/bamatrix] # c
-      - [0x1F6E48,   c, RenderWare/rwsdk/src/plcore/bamemory] # c
-      - [0x1F7C90,   c, RenderWare/rwsdk/src/plcore/baresour] # c
-      - [0x1F83A0,   c, RenderWare/rwsdk/src/plcore/bastream] # c
-      - [0x1F8D48,   c, RenderWare/rwsdk/src/plcore/batkbin] # c
-      - [0x1F9258,   c, RenderWare/rwsdk/src/plcore/batkreg] # c
-      - [0x1F98E0,   c, RenderWare/rwsdk/src/plcore/bavector] # c
-      - [0x1F9F08,   c, RenderWare/rwsdk/src/plcore/resmem] # c
-      - [0x1FA158,   c, RenderWare/rwsdk/src/plcore/rwgrp] # c
-      - [0x1FA258,   c, RenderWare/rwsdk/src/plcore/rwstring] # c
-      - [0x1FA878,   c, RenderWare/rwsdk/os/sky/osintf] # c
-      - [0x1FA8C0,   c, RenderWare/rwsdk/driver/common/palquant] # c
-      - [0x1FCDE0,   c, RenderWare/rwsdk/driver/sky2/badma] # c
+      - [0x1E5B78, asm, SH1R/code/game/System/startup/attachplugins] # cpp
+      - [0x1E5C00, asm, SH1R/code/game/System/startup/registerimageloaders] # cpp
+      - [0x1E5D78, asm, SH1R/code/game/modules/misc/CombatCollisionLoader] # cpp
+      - [0x1E5E80, asm, SH1R/code/game/System/Graphics/ClimaxS1Lib/ClimaxS1Lib] # cpp
+      - [0x1E61D0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/CompAnim] # cpp
+      - [0x1E7BD0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/scalekey] # cpp
+      - [0x1E8628, asm, SH1R/code/game/System/Graphics/text_1E8628]
+      - [0x1E8980, asm, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailEffect] # cpp
+      - [0x1E89A0, asm, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailKeyFrame] # cpp
+      - [0x1E8D60, asm, RenderWare/rwsdk/src/babinfrm] # c
+      - [0x1E9130, asm, RenderWare/rwsdk/src/babintex] # c
+      - [0x1E9870, asm, RenderWare/rwsdk/src/bacamera] # c
+      - [0x1EB760, asm, RenderWare/rwsdk/src/badevice] # c
+      - [0x1EC390, asm, RenderWare/rwsdk/src/baframe] # c
+      - [0x1ED1C8, asm, RenderWare/rwsdk/src/baimage] # c
+      - [0x1EEDF0, asm, RenderWare/rwsdk/src/baimras] # c
+      - [0x1EEF68, asm, RenderWare/rwsdk/src/baraster] # c
+      - [0x1EF630, asm, RenderWare/rwsdk/src/baresamp] # c
+      - [0x1EFF40, asm, RenderWare/rwsdk/src/basync] # c
+      - [0x1F0428, asm, RenderWare/rwsdk/src/batextur] # c
+      - [0x1F2498, asm, RenderWare/rwsdk/src/batypehf] # c
+      - [0x1F2538, asm, RenderWare/rwsdk/src/pipe/p2/baim3d] # c
+      - [0x1F2FF0, asm, RenderWare/rwsdk/src/pipe/p2/bapipe] # c
+      - [0x1F3058, asm, RenderWare/rwsdk/src/pipe/p2/p2core] # c
+      - [0x1F37F8, asm, RenderWare/rwsdk/src/pipe/p2/p2heap] # c
+      - [0x1F3F50, asm, RenderWare/rwsdk/src/pipe/p2/p2renderstate] # c
+      - [0x1F40C8, asm, RenderWare/rwsdk/src/pipe/p2/im3dpipe] # c
+      - [0x1F40E8, asm, RenderWare/rwsdk/src/plcore/babinary] # c
+      - [0x1F47E0, asm, RenderWare/rwsdk/src/plcore/bacolor] # c
+      - [0x1F4820, asm, RenderWare/rwsdk/src/plcore/baerr] # c
+      - [0x1F4978, asm, RenderWare/rwsdk/src/plcore/balist] # c
+      - [0x1F4D70, asm, RenderWare/rwsdk/src/plcore/bamatrix] # c
+      - [0x1F6E48, asm, RenderWare/rwsdk/src/plcore/bamemory] # c
+      - [0x1F7C90, asm, RenderWare/rwsdk/src/plcore/baresour] # c
+      - [0x1F83A0, asm, RenderWare/rwsdk/src/plcore/bastream] # c
+      - [0x1F8D48, asm, RenderWare/rwsdk/src/plcore/batkbin] # c
+      - [0x1F9258, asm, RenderWare/rwsdk/src/plcore/batkreg] # c
+      - [0x1F98E0, asm, RenderWare/rwsdk/src/plcore/bavector] # c
+      - [0x1F9F08, asm, RenderWare/rwsdk/src/plcore/resmem] # c
+      - [0x1FA158, asm, RenderWare/rwsdk/src/plcore/rwgrp] # c
+      - [0x1FA258, asm, RenderWare/rwsdk/src/plcore/rwstring] # c
+      - [0x1FA878, asm, RenderWare/rwsdk/os/sky/osintf] # c
+      - [0x1FA8C0, asm, RenderWare/rwsdk/driver/common/palquant] # c
+      - [0x1FCDE0, asm, RenderWare/rwsdk/driver/sky2/badma] # c
       - [0x1FFF00, asm, text_1FFF00]
-      - [0x1FFF48,   c, RenderWare/rwsdk/driver/sky2/basky] # c
-      - [0x20B208,   c, RenderWare/rwsdk/driver/sky2/baskytran] # c
-      - [0x20B450,   c, RenderWare/rwsdk/driver/sky2/skyblit] # c
-      - [0x210620,   c, RenderWare/rwsdk/driver/sky2/skyconv] # c
-      - [0x211E60,   c, RenderWare/rwsdk/driver/sky2/skyinst] # c
-      - [0x214D70,   c, RenderWare/rwsdk/driver/sky2/texcache] # c
+      - [0x1FFF48, asm, RenderWare/rwsdk/driver/sky2/basky] # c
+      - [0x20B208, asm, RenderWare/rwsdk/driver/sky2/baskytran] # c
+      - [0x20B450, asm, RenderWare/rwsdk/driver/sky2/skyblit] # c
+      - [0x210620, asm, RenderWare/rwsdk/driver/sky2/skyconv] # c
+      - [0x211E60, asm, RenderWare/rwsdk/driver/sky2/skyinst] # c
+      - [0x214D70, asm, RenderWare/rwsdk/driver/sky2/texcache] # c
       - [0x217820, asm, text_217820]
-      - [0x217870,   c, RenderWare/rwsdk/src/babbox] # c
-      - [0x217970,   c, RenderWare/rwsdk/src/pipe/p2/p2altmdl] # c
-      - [0x217A10,   c, RenderWare/rwsdk/driver/common/imrascnv] # c
-      - [0x217B98,   c, RenderWare/rwsdk/driver/sky2/baevent] # c
-      - [0x217C00,   c, RenderWare/rwsdk/plugin/pds/rppds] # c
-      - [0x217E90,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_MatfxGeneric/G3_MatfxGeneric_Node] # c
-      - [0x217F18,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_SkinGeneric/G3_SkinGeneric_Node] # c
-      - [0x2186A8,   c, RenderWare/rwsdk/plugin/pds/sky2/PDS_Matfx/G3_MatfxCommon] # c
-      - [0x2187D8,   c, RenderWare/rwsdk/plugin/pds/sky2/PDS_Skin/G3_SkinCommon] # c
-      - [0x218C18,   c, RenderWare/rwsdk/plugin/pds/PDS_register] # c
-      - [0x2190B0,   c, RenderWare/rwsdk/plugin/pds/sky2/PDS_pipe] # c
-      - [0x2193A8,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_BemGeneric/G3_BemGeneric_Node] # c
-      - [0x21A040,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_DupGeneric/G3_DupGeneric_Node] # c
-      - [0x21AB28,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_DupUva/G3_DupUva_Node] # c
-      - [0x21B6C0,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_EmbGeneric/G3_EmbGeneric_Node] # c
-      - [0x21C0E0,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_GemGeneric/G3_GemGeneric_Node] # c
-      - [0x21CC10,   c, RenderWare/rwsdk/plugin/pds/sky2/G3_Uva/G3_Uva_Node] # c
-      - [0x21D508,   c, RenderWare/rwsdk/plugin/collis/colldata] # c
-      - [0x21D958,   c, RenderWare/rwsdk/plugin/collis/ctdata] # c
+      - [0x217870, asm, RenderWare/rwsdk/src/babbox] # c
+      - [0x217970, asm, RenderWare/rwsdk/src/pipe/p2/p2altmdl] # c
+      - [0x217A10, asm, RenderWare/rwsdk/driver/common/imrascnv] # c
+      - [0x217B98, asm, RenderWare/rwsdk/driver/sky2/baevent] # c
+      - [0x217C00, asm, RenderWare/rwsdk/plugin/pds/rppds] # c
+      - [0x217E90, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_MatfxGeneric/G3_MatfxGeneric_Node] # c
+      - [0x217F18, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_SkinGeneric/G3_SkinGeneric_Node] # c
+      - [0x2186A8, asm, RenderWare/rwsdk/plugin/pds/sky2/PDS_Matfx/G3_MatfxCommon] # c
+      - [0x2187D8, asm, RenderWare/rwsdk/plugin/pds/sky2/PDS_Skin/G3_SkinCommon] # c
+      - [0x218C18, asm, RenderWare/rwsdk/plugin/pds/PDS_register] # c
+      - [0x2190B0, asm, RenderWare/rwsdk/plugin/pds/sky2/PDS_pipe] # c
+      - [0x2193A8, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_BemGeneric/G3_BemGeneric_Node] # c
+      - [0x21A040, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_DupGeneric/G3_DupGeneric_Node] # c
+      - [0x21AB28, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_DupUva/G3_DupUva_Node] # c
+      - [0x21B6C0, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_EmbGeneric/G3_EmbGeneric_Node] # c
+      - [0x21C0E0, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_GemGeneric/G3_GemGeneric_Node] # c
+      - [0x21CC10, asm, RenderWare/rwsdk/plugin/pds/sky2/G3_Uva/G3_Uva_Node] # c
+      - [0x21D508, asm, RenderWare/rwsdk/plugin/collis/colldata] # c
+      - [0x21D958, asm, RenderWare/rwsdk/plugin/collis/ctdata] # c
       - [0x21E190, asm, text_21E190]
-      - [0x220048,   c, RenderWare/rwsdk/plugin/matfx/rpmatfx] # c
-      - [0x222038,   c, RenderWare/rwsdk/plugin/matfx/sky2/effectPipesSky] # c
-      - [0x222258,   c, RenderWare/rwsdk/plugin/matfx/sky2/effectpipesdriver] # c
-      - [0x222338,   c, RenderWare/rwsdk/plugin/hanim/rphanim] # c
-      - [0x223A28,   c, RenderWare/rwsdk/plugin/hanim/stdkey] # c
-      - [0x224C30,   c, RenderWare/rwsdk/plugin/pvs/rppvs] # c
-      - [0x225A40,   c, RenderWare/rwsdk/plugin/pvs/rppvsaux] # c
+      - [0x220048, asm, RenderWare/rwsdk/plugin/matfx/rpmatfx] # c
+      - [0x222038, asm, RenderWare/rwsdk/plugin/matfx/sky2/effectPipesSky] # c
+      - [0x222258, asm, RenderWare/rwsdk/plugin/matfx/sky2/effectpipesdriver] # c
+      - [0x222338, asm, RenderWare/rwsdk/plugin/hanim/rphanim] # c
+      - [0x223A28, asm, RenderWare/rwsdk/plugin/hanim/stdkey] # c
+      - [0x224C30, asm, RenderWare/rwsdk/plugin/pvs/rppvs] # c
+      - [0x225A40, asm, RenderWare/rwsdk/plugin/pvs/rppvsaux] # c
       - [0x225BD0, asm, text_225BD0]
-      - [0x225DF0,   c, RenderWare/rwsdk/plugin/random/rprandom] # c
-      - [0x226058,   c, RenderWare/rwsdk/plugin/spline/rpspline] # c
-      - [0x227C78,   c, RenderWare/rwsdk/plugin/userdata/rpusrdat] # c
-      - [0x228D58,   c, RenderWare/rwsdk/plugin/uvanim/rpuvanim] # c
-      - [0x229C40,   c, RenderWare/rwsdk/plugin/uvanim/stdkey] # c
-      - [0x229EF0,   c, RenderWare/rwsdk/plugin/uvanim/linear] # c
-      - [0x22A298,   c, RenderWare/rwsdk/plugin/uvanim/param] # c
-      - [0x22A700,   c, RenderWare/rwsdk/world/babinwor] # c
-      - [0x22B708,   c, RenderWare/rwsdk/world/baclump] # c
-      - [0x22D778,   c, RenderWare/rwsdk/world/bageomet] # c
-      - [0x22EC60,   c, RenderWare/rwsdk/world/balight] # c
-      - [0x22F5E0,   c, RenderWare/rwsdk/world/bamateri] # c
-      - [0x22FD38,   c, RenderWare/rwsdk/world/bamatlst] # c
-      - [0x230360,   c, RenderWare/rwsdk/world/bamesh] # c
-      - [0x230DB0,   c, RenderWare/rwsdk/world/bameshop] # c
-      - [0x233458,   c, RenderWare/rwsdk/world/basector] # c
-      - [0x2335A0,   c, RenderWare/rwsdk/world/baworld] # c
-      - [0x234C00,   c, RenderWare/rwsdk/world/baworobj] # c
+      - [0x225DF0, asm, RenderWare/rwsdk/plugin/random/rprandom] # c
+      - [0x226058, asm, RenderWare/rwsdk/plugin/spline/rpspline] # c
+      - [0x227C78, asm, RenderWare/rwsdk/plugin/userdata/rpusrdat] # c
+      - [0x228D58, asm, RenderWare/rwsdk/plugin/uvanim/rpuvanim] # c
+      - [0x229C40, asm, RenderWare/rwsdk/plugin/uvanim/stdkey] # c
+      - [0x229EF0, asm, RenderWare/rwsdk/plugin/uvanim/linear] # c
+      - [0x22A298, asm, RenderWare/rwsdk/plugin/uvanim/param] # c
+      - [0x22A700, asm, RenderWare/rwsdk/world/babinwor] # c
+      - [0x22B708, asm, RenderWare/rwsdk/world/baclump] # c
+      - [0x22D778, asm, RenderWare/rwsdk/world/bageomet] # c
+      - [0x22EC60, asm, RenderWare/rwsdk/world/balight] # c
+      - [0x22F5E0, asm, RenderWare/rwsdk/world/bamateri] # c
+      - [0x22FD38, asm, RenderWare/rwsdk/world/bamatlst] # c
+      - [0x230360, asm, RenderWare/rwsdk/world/bamesh] # c
+      - [0x230DB0, asm, RenderWare/rwsdk/world/bameshop] # c
+      - [0x233458, asm, RenderWare/rwsdk/world/basector] # c
+      - [0x2335A0, asm, RenderWare/rwsdk/world/baworld] # c
+      - [0x234C00, asm, RenderWare/rwsdk/world/baworobj] # c
       - [0x236948, asm, text_236948]
-      - [0x236CF0,   c, RenderWare/rwsdk/world/pipe/p2/bapipew] # c
+      - [0x236CF0, asm, RenderWare/rwsdk/world/pipe/p2/bapipew] # c
       - [0x236E70, asm, text_236E70]
-      - [0x238358,   c, RenderWare/rwsdk/world/pipe/p2/sky2/fastim3d] # c
-      - [0x2385F8,   c, RenderWare/rwsdk/world/pipe/p2/sky2/matputil] # c
-      - [0x2387D0,   c, RenderWare/rwsdk/world/pipe/p2/sky2/native] # c
-      - [0x2393A8,   c, RenderWare/rwsdk/world/pipe/p2/sky2/nodeps2all] # c
-      - [0x239C88,   c, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allatomic] # c
-      - [0x23BD70,   c, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allim3d] # c
-      - [0x23CA18,   c, RenderWare/rwsdk/world/pipe/p2/sky2/ps2alllighting] # c
-      - [0x23CFF8,   c, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allmat] # c
-      - [0x23DBB0,   c, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allsector] # c
-      - [0x23E908,   c, RenderWare/rwsdk/world/pipe/p2/sky2/wrldpipe] # c
-      - [0x23EF30,   c, RenderWare/rwsdk/world/pipe/p2/sky2/matinstance] # c
-      - [0x240438,   c, RenderWare/rwsdk/plugin/skin2/rpskin] # c
-      - [0x241410,   c, RenderWare/rwsdk/plugin/skin2/skinmatfxsky] # c
-      - [0x2414F0,   c, RenderWare/rwsdk/plugin/skin2/skinskycommon] # c
-      - [0x241B10,   c, RenderWare/rwsdk/plugin/skin2/bsplit] # c
+      - [0x238358, asm, RenderWare/rwsdk/world/pipe/p2/sky2/fastim3d] # c
+      - [0x2385F8, asm, RenderWare/rwsdk/world/pipe/p2/sky2/matputil] # c
+      - [0x2387D0, asm, RenderWare/rwsdk/world/pipe/p2/sky2/native] # c
+      - [0x2393A8, asm, RenderWare/rwsdk/world/pipe/p2/sky2/nodeps2all] # c
+      - [0x239C88, asm, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allatomic] # c
+      - [0x23BD70, asm, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allim3d] # c
+      - [0x23CA18, asm, RenderWare/rwsdk/world/pipe/p2/sky2/ps2alllighting] # c
+      - [0x23CFF8, asm, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allmat] # c
+      - [0x23DBB0, asm, RenderWare/rwsdk/world/pipe/p2/sky2/ps2allsector] # c
+      - [0x23E908, asm, RenderWare/rwsdk/world/pipe/p2/sky2/wrldpipe] # c
+      - [0x23EF30, asm, RenderWare/rwsdk/world/pipe/p2/sky2/matinstance] # c
+      - [0x240438, asm, RenderWare/rwsdk/plugin/skin2/rpskin] # c
+      - [0x241410, asm, RenderWare/rwsdk/plugin/skin2/skinmatfxsky] # c
+      - [0x2414F0, asm, RenderWare/rwsdk/plugin/skin2/skinskycommon] # c
+      - [0x241B10, asm, RenderWare/rwsdk/plugin/skin2/bsplit] # c
       - [0x241DF0, asm, text_241DF0]
-      - [0x242418,   c, RenderWare/rwsdk/tool/fsyst/rtfsmgr] # c
-      - [0x242F38,   c, RenderWare/rwsdk/tool/fsyst/rtfsyst] # c
-      - [0x243398,   c, RenderWare/rwsdk/tool/fsyst/rtfsseei] # c
-      - [0x2443A8,   c, RenderWare/rwsdk/tool/anim/rtanim] # c
-      - [0x245788,   c, RenderWare/rwsdk/tool/quat/rtquat] # c
-      - [0x246218,   c, RenderWare/rwsdk/tool/dict/rtdict] # c
-      - [0x246800,   c, RenderWare/rwsdk/tool/mipmapk/rtmipk] # c
-      - [0x246950,   c, RenderWare/rwsdk/tool/mipmapk/mipkgeneric] # c
-      - [0x246990,   c, RenderWare/rwsdk/tool/mipmapk/mipkworld] # c
-      - [0x2469A0,   c, RenderWare/rwsdk/tool/mipmapk/mipkcalc] # c
+      - [0x242418, asm, RenderWare/rwsdk/tool/fsyst/rtfsmgr] # c
+      - [0x242F38, asm, RenderWare/rwsdk/tool/fsyst/rtfsyst] # c
+      - [0x243398, asm, RenderWare/rwsdk/tool/fsyst/rtfsseei] # c
+      - [0x2443A8, asm, RenderWare/rwsdk/tool/anim/rtanim] # c
+      - [0x245788, asm, RenderWare/rwsdk/tool/quat/rtquat] # c
+      - [0x246218, asm, RenderWare/rwsdk/tool/dict/rtdict] # c
+      - [0x246800, asm, RenderWare/rwsdk/tool/mipmapk/rtmipk] # c
+      - [0x246950, asm, RenderWare/rwsdk/tool/mipmapk/mipkgeneric] # c
+      - [0x246990, asm, RenderWare/rwsdk/tool/mipmapk/mipkworld] # c
+      - [0x2469A0, asm, RenderWare/rwsdk/tool/mipmapk/mipkcalc] # c
       - [0x246D50, asm, Sony/libpad] # c
       - [0x247A78, asm, Sony/graphdev] # c
       - [0x2492C0, asm, Sony/eecdvd] # c
       - [0x24A6A0, asm, Sony/libdma] # c
       - [0x24AC38, asm, text_24AC38]
-      - [0x24AD80,   c, RenderWare/Rwp37Active/src/core/arthur/src/arthurSolver_ps2] # c
-      - [0x24D3D8,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpBox] # c
-      - [0x24F8A8,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpCylinder] # c
-      - [0x24FDD0,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpCapsule] # c
-      - [0x250910,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpSphere] # c
-      - [0x250C58,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpVolume] # c
-      - [0x251D90,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpVolumeUtils] # c
-      - [0x252528,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpTrilist] # c
-      - [0x253450,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpCollFlagsPlugin] # c
-      - [0x2534D0,   c, RenderWare/Rwp37Active/src/core/context/src/RwpObj] # c
-      - [0x2536C8,   c, RenderWare/Rwp37Active/src/core/context/src/RwpMgr] # c
-      - [0x255100,   c, RenderWare/Rwp37Active/src/core/context/src/RwpContext] # c
-      - [0x2554A0,   c, RenderWare/Rwp37Active/src/core/context/src/RwpDyn] # c
-      - [0x255CD0,   c, RenderWare/Rwp37Active/src/core/context/src/RwpPipeline] # c
-      - [0x25A778,   c, RenderWare/Rwp37Active/src/core/context/src/RwpPartDef] # c
-      - [0x25A9F0,   c, RenderWare/Rwp37Active/src/core/context/src/RwpSizes] # c
-      - [0x25AAD8,   c, RenderWare/Rwp37Active/src/core/utils/src/RwpMath] # c
-      - [0x25C480,   c, RenderWare/Rwp37Active/src/core/utils/src/RwpBitTable] # c
-      - [0x25C518,   c, RenderWare/Rwp37Active/src/core/utils/src/RwpMemory] # c
-      - [0x25C640,   c, RenderWare/Rwp37Active/src/core/arthur/src/RwpArthur] # c
-      - [0x25CCA0,   c, RenderWare/Rwp37Active/src/core/arthur/src/arthurCalcConstraintForce] # c
-      - [0x25D6E0,   c, RenderWare/Rwp37Active/src/core/arthur/src/arthurConverter] # c
-      - [0x25DF40,   c, RenderWare/Rwp37Active/src/core/farfield/src/RwpFarfield] # c
-      - [0x25F800,   c, RenderWare/Rwp37Active/src/core/farfield/src/RwpOverlapSet] # c
-      - [0x25FCF8,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpCalcAcceleration_vanilla] # c
-      - [0x2601A8,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpCalcInvMworldandUnconstVel_vanilla] # c
-      - [0x260CB0,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpConstraints] # c
-      - [0x265A50,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpIntegrate_vanilla] # c
-      - [0x266840,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpPartition] # c
-      - [0x267E40,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpSolverAlloc] # c
-      - [0x268A38,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpPreconditioner] # c
-      - [0x2696C8,   c, RenderWare/Rwp37Active/src/core/solverutils/src/RwpMatrixCap] # c
-      - [0x26C488,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpBatch] # c
-      - [0x26CCF8,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpRefine] # c
-      - [0x26DE60,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpCollDetect] # c
-      - [0x26E468,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpQuadGenerate] # c
-      - [0x26FD10,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpQuadSimplify] # c
-      - [0x272510,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpSafetime] # c
-      - [0x273748,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpGeneralPrimitive] # c
-      - [0x2767D0,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpGjk] # c
-      - [0x278D88,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpGrid] # c
-      - [0x27A3E8,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpFixedVolume] # c
-      - [0x27A978,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpTriangle] # c
-      - [0x27C250,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpGeneralPrimitive_ps2] # c
-      - [0x27C6C0,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpGjk_ps2] # c
-      - [0x27C9F8,   c, RenderWare/Rwp37Active/src/core/context/src/RwpFrictionHash] # c
-      - [0x27D0E0,   c, RenderWare/Rwp37Active/src/core/utils/src/RwpSkySupport_ps2] # c
-      - [0x27D1C8,   c, RenderWare/Rwp37Active/src/core/utils/src/RwpSkyVU0Loader_ps2] # c
-      - [0x27D268,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpAggregate] # c
-      - [0x27DFD8,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpAggChildren] # c
-      - [0x27E5E8,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpNull] # c
-      - [0x27E6A8,   c, RenderWare/Rwp37Active/src/body/src/RwpBodyObj] # c
-      - [0x27EA88,   c, RenderWare/Rwp37Active/src/body/src/RwpBodyDef] # c
-      - [0x27EC98,   c, RenderWare/Rwp37Active/src/body/src/RwpBodyStd] # c
-      - [0x27ED00,   c, RenderWare/Rwp37Active/src/body/src/RwpBodyPlugin] # c
-      - [0x27EE38,   c, RenderWare/Rwp37Active/src/generic/src/RwpGenericObj] # c
-      - [0x27F860,   c, RenderWare/Rwp37Active/src/generic/src/RwpGenericDef] # c
-      - [0x27FFF8,   c, RenderWare/Rwp37Active/src/generic/src/RwpGenericGraphics] # c
-      - [0x280060,   c, RenderWare/Rwp37Active/src/generic/src/RwpGenericStd] # c
-      - [0x2800C0,   c, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollObj] # c
-      - [0x280B60,   c, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollDef] # c
-      - [0x2812DC,   c, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollStd] # c
-      - [0x281318,   c, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollGraphics] # c
+      - [0x24AD80, asm, RenderWare/Rwp37Active/src/core/arthur/src/arthurSolver_ps2] # c
+      - [0x24D3D8, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpBox] # c
+      - [0x24F8A8, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpCylinder] # c
+      - [0x24FDD0, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpCapsule] # c
+      - [0x250910, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpSphere] # c
+      - [0x250C58, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpVolume] # c
+      - [0x251D90, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpVolumeUtils] # c
+      - [0x252528, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpTrilist] # c
+      - [0x253450, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpCollFlagsPlugin] # c
+      - [0x2534D0, asm, RenderWare/Rwp37Active/src/core/context/src/RwpObj] # c
+      - [0x2536C8, asm, RenderWare/Rwp37Active/src/core/context/src/RwpMgr] # c
+      - [0x255100, asm, RenderWare/Rwp37Active/src/core/context/src/RwpContext] # c
+      - [0x2554A0, asm, RenderWare/Rwp37Active/src/core/context/src/RwpDyn] # c
+      - [0x255CD0, asm, RenderWare/Rwp37Active/src/core/context/src/RwpPipeline] # c
+      - [0x25A778, asm, RenderWare/Rwp37Active/src/core/context/src/RwpPartDef] # c
+      - [0x25A9F0, asm, RenderWare/Rwp37Active/src/core/context/src/RwpSizes] # c
+      - [0x25AAD8, asm, RenderWare/Rwp37Active/src/core/utils/src/RwpMath] # c
+      - [0x25C480, asm, RenderWare/Rwp37Active/src/core/utils/src/RwpBitTable] # c
+      - [0x25C518, asm, RenderWare/Rwp37Active/src/core/utils/src/RwpMemory] # c
+      - [0x25C640, asm, RenderWare/Rwp37Active/src/core/arthur/src/RwpArthur] # c
+      - [0x25CCA0, asm, RenderWare/Rwp37Active/src/core/arthur/src/arthurCalcConstraintForce] # c
+      - [0x25D6E0, asm, RenderWare/Rwp37Active/src/core/arthur/src/arthurConverter] # c
+      - [0x25DF40, asm, RenderWare/Rwp37Active/src/core/farfield/src/RwpFarfield] # c
+      - [0x25F800, asm, RenderWare/Rwp37Active/src/core/farfield/src/RwpOverlapSet] # c
+      - [0x25FCF8, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpCalcAcceleration_vanilla] # c
+      - [0x2601A8, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpCalcInvMworldandUnconstVel_vanilla] # c
+      - [0x260CB0, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpConstraints] # c
+      - [0x265A50, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpIntegrate_vanilla] # c
+      - [0x266840, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpPartition] # c
+      - [0x267E40, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpSolverAlloc] # c
+      - [0x268A38, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpPreconditioner] # c
+      - [0x2696C8, asm, RenderWare/Rwp37Active/src/core/solverutils/src/RwpMatrixCap] # c
+      - [0x26C488, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpBatch] # c
+      - [0x26CCF8, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpRefine] # c
+      - [0x26DE60, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpCollDetect] # c
+      - [0x26E468, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpQuadGenerate] # c
+      - [0x26FD10, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpQuadSimplify] # c
+      - [0x272510, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpSafetime] # c
+      - [0x273748, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpGeneralPrimitive] # c
+      - [0x2767D0, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpGjk] # c
+      - [0x278D88, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpGrid] # c
+      - [0x27A3E8, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpFixedVolume] # c
+      - [0x27A978, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpTriangle] # c
+      - [0x27C250, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpGeneralPrimitive_ps2] # c
+      - [0x27C6C0, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpGjk_ps2] # c
+      - [0x27C9F8, asm, RenderWare/Rwp37Active/src/core/context/src/RwpFrictionHash] # c
+      - [0x27D0E0, asm, RenderWare/Rwp37Active/src/core/utils/src/RwpSkySupport_ps2] # c
+      - [0x27D1C8, asm, RenderWare/Rwp37Active/src/core/utils/src/RwpSkyVU0Loader_ps2] # c
+      - [0x27D268, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpAggregate] # c
+      - [0x27DFD8, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpAggChildren] # c
+      - [0x27E5E8, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpNull] # c
+      - [0x27E6A8, asm, RenderWare/Rwp37Active/src/body/src/RwpBodyObj] # c
+      - [0x27EA88, asm, RenderWare/Rwp37Active/src/body/src/RwpBodyDef] # c
+      - [0x27EC98, asm, RenderWare/Rwp37Active/src/body/src/RwpBodyStd] # c
+      - [0x27ED00, asm, RenderWare/Rwp37Active/src/body/src/RwpBodyPlugin] # c
+      - [0x27EE38, asm, RenderWare/Rwp37Active/src/generic/src/RwpGenericObj] # c
+      - [0x27F860, asm, RenderWare/Rwp37Active/src/generic/src/RwpGenericDef] # c
+      - [0x27FFF8, asm, RenderWare/Rwp37Active/src/generic/src/RwpGenericGraphics] # c
+      - [0x280060, asm, RenderWare/Rwp37Active/src/generic/src/RwpGenericStd] # c
+      - [0x2800C0, asm, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollObj] # c
+      - [0x280B60, asm, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollDef] # c
+      - [0x2812DC, asm, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollStd] # c
+      - [0x281318, asm, RenderWare/Rwp37Active/src/ragdoll/src/RwpRagdollGraphics] # c
       - [0x281398, asm, text_281398] # Only contains `shellCoreAsciiToJis`. Ghost Rider and SH0 symbols doesn't tell the file it come from and in SH0 case it points that the file contained more.
       - [0x2814F0, asm, Sony/libmc2] # c
       - [0x282418, asm, Sony/fat] # c
@@ -585,30 +586,30 @@ segments:
       - [0x289798, asm, Sony/libdbc] # c
       - [0x289F98, asm, Sony/libscf] # c
       - [0x28A0F0, asm, text_28A0F0] # - Mostly Sony related
-      - [0x29D308, cpp, SH1R/code/game/libs/FMOD/src/fmod] # cpp
-      - [0x29DE10, cpp, SH1R/code/game/libs/FMOD/src/fmod_systemi] # cpp
-      - [0x2A5BD8, cpp, SH1R/code/game/libs/FMOD/ps2/src/fmod_output_ps2] # cpp
+      - [0x29D308, asm, SH1R/code/game/libs/FMOD/src/fmod] # cpp
+      - [0x29DE10, asm, SH1R/code/game/libs/FMOD/src/fmod_systemi] # cpp
+      - [0x2A5BD8, asm, SH1R/code/game/libs/FMOD/ps2/src/fmod_output_ps2] # cpp
       - [0x2A70B8, asm, text_2A70B8] # - FMOD
       - [0x2B5750, asm, text_2B5750] # - FMOD
       - [0x2B5B10, asm, text_2B5B10] # - FMOD
       - [0x2B63A0, asm, text_2B63A0] # - FMOD
-      - [0x305A70,   c, RenderWare/rwsdk/src/babincam] # c
-      - [0x305BD0,   c, RenderWare/rwsdk/src/pipe/p2/p2define] # c
-      - [0x307638,   c, RenderWare/rwsdk/src/pipe/p2/p2dep] # c
-      - [0x308AF8,   c, RenderWare/rwsdk/src/pipe/p2/p2resort] # c
-      - [0x308E28,   c, RenderWare/rwsdk/plugin/collis/collquery] # c
-      - [0x30F7E0,   c, RenderWare/rwsdk/plugin/collis/ctquery] # c
-      - [0x30FBE0,   c, RenderWare/rwsdk/tool/intsec/rtintsec] # c
-      - [0x311C30,   c, RenderWare/Rwp37Active/src/core/context/src/RwpJoint] # c
-      - [0x311F80,   c, RenderWare/Rwp37Active/src/core/context/src/RwpJointDef] # c
-      - [0x312010,   c, RenderWare/Rwp37Active/src/core/utils/src/RwpSerialize] # c
-      - [0x3163D0,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpConvex] # c
-      - [0x318090,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpConvexHull] # c
-      - [0x318798,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpPlane] # c
-      - [0x318B80,   c, RenderWare/Rwp37Active/src/core/volume/src/RwpConvexHullMassProps] # c
-      - [0x319548,   c, Sony/sce/ee/gcc/src/newlib/libm/math/wf_exp] # c
-      - [0x3196C0,   c, Sony/sce/ee/gcc/src/newlib/libm/math/wf_log10] # c
-      - [0x319810,   c, Sony/sce/ee/gcc/src/newlib/libm/math/ef_exp] # c
+      - [0x305A70, asm, RenderWare/rwsdk/src/babincam] # c
+      - [0x305BD0, asm, RenderWare/rwsdk/src/pipe/p2/p2define] # c
+      - [0x307638, asm, RenderWare/rwsdk/src/pipe/p2/p2dep] # c
+      - [0x308AF8, asm, RenderWare/rwsdk/src/pipe/p2/p2resort] # c
+      - [0x308E28, asm, RenderWare/rwsdk/plugin/collis/collquery] # c
+      - [0x30F7E0, asm, RenderWare/rwsdk/plugin/collis/ctquery] # c
+      - [0x30FBE0, asm, RenderWare/rwsdk/tool/intsec/rtintsec] # c
+      - [0x311C30, asm, RenderWare/Rwp37Active/src/core/context/src/RwpJoint] # c
+      - [0x311F80, asm, RenderWare/Rwp37Active/src/core/context/src/RwpJointDef] # c
+      - [0x312010, asm, RenderWare/Rwp37Active/src/core/utils/src/RwpSerialize] # c
+      - [0x3163D0, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpConvex] # c
+      - [0x318090, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpConvexHull] # c
+      - [0x318798, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpPlane] # c
+      - [0x318B80, asm, RenderWare/Rwp37Active/src/core/volume/src/RwpConvexHullMassProps] # c
+      - [0x319548, asm, Sony/sce/ee/gcc/src/newlib/libm/math/wf_exp] # c
+      - [0x3196C0, asm, Sony/sce/ee/gcc/src/newlib/libm/math/wf_log10] # c
+      - [0x319810, asm, Sony/sce/ee/gcc/src/newlib/libm/math/ef_exp] # c
       - [0x319AC8, asm, Sony/text_319AC8] # - Sony stuff
       - [0x329498, asm, Sony/tty] # c
       - [0x3299E0, asm, Sony/kprintf2] # c
@@ -623,6 +624,12 @@ segments:
       - [0x344B80, data] # .data
       - [0x43a880, data, vudata] # .vudata
       - [0x43a980, rodata] # .rodata
+      - [0x44BA40, .rodata, SH1R/code/game/modules/Objects/Effects/FullScreenEffectCfg]
+      - [0x44BC00, rodata]
+      - [0x44C430, .rodata, SH1R/code/game/modules/Objects/Effects/SFXManager]
+      - [0x44C6D8, rodata]
+      - [0x44E478, .rodata, SH1R/code/game/modules/Objects/Generic/basebehaviour]
+      - [0x44E520, rodata]
       - [0x496280, gcc_except_table] # .gcc_except_table
       - [0x496400, lit4] # .lit4
       - [0x496680, sdata] # .sdata
