@@ -92,7 +92,7 @@ segments:
       - [0x77500,  asm, text_77500] # - Car sequence related (Michelle or Dahlia)
       - [0x78470,  asm, text_78470]
       - [0x7A5A8,  asm, text_7A5A8]
-      - [0x7A990,  cpp, SH1R/code/game/modules/Objects/Effects/DynamicTrails]
+      - [0x7A990,  asm, SH1R/code/game/modules/Objects/Effects/DynamicTrails]
       - [0x7D060,  asm, SH1R/code/game/modules/Objects/Effects/text_7D060] # Water related
       - [0x80070,  asm, SH1R/code/game/modules/Objects/Effects/text_80070] # Graphic related
       - [0x80E90,  asm, SH1R/code/game/modules/Objects/Effects/text_80E90] # Fog effect related
@@ -111,17 +111,17 @@ segments:
       - [0x91B98,  asm, text_91B98]
       - [0x93EF0,  cpp, SH1R/code/game/modules/Objects/Generic/basebehaviour] # cpp
       - [0x947D8,  asm, text_947D8]
-      - [0x94BD0,  asm, SH1R/code/game/modules/Objects/Clumps/ClumpBehaviour] # cpp
+      - [0x94BD0,  cpp, SH1R/code/game/modules/Objects/Clumps/ClumpBehaviour] # cpp
       - [0x95B50,  asm, SH1R/code/game/modules/Objects/Clumps/text_95B50] # cpp - SwapClump?
       - [0x95E00,  asm, text_95E00] # GFX
-      - [0x98C18,  asm, SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands] # cpp
+      - [0x98C18,  cpp, SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands] # cpp
       - [0x98EE0,  asm, text_98EE0] # - Some sort of texture handler `CMultiTextureSequenceObject`
-      - [0x9A708,  asm, SH1R/code/game/modules/Objects/Generic/PhysicsObject] # cpp
+      - [0x9A708,  cpp, SH1R/code/game/modules/Objects/Generic/PhysicsObject] # cpp
       - [0x9B5D8,  asm, text_9B5D8]
       - [0x9BD00,  asm, text_9BD00]
-      - [0x9BF78,  asm, SH1R/code/game/modules/Objects/Generic/SequenceObject] # cpp
-      - [0x9D0E0,  asm, SH1R/code/game/modules/Objects/SkyDome/SkyDome] # cpp
-      - [0x9D860,  asm, SH1R/code/game/modules/Objects/Generic/SmashableObject] # cpp
+      - [0x9BF78,  cpp, SH1R/code/game/modules/Objects/Generic/SequenceObject] # cpp
+      - [0x9D0E0,  cpp, SH1R/code/game/modules/Objects/SkyDome/SkyDome] # cpp
+      - [0x9D860,  cpp, SH1R/code/game/modules/Objects/Generic/SmashableObject] # cpp
       - [0x9E358,  asm, text_9E358]
       - [0x9E7F8,  asm, text_9E7F8] # - Cutscene borders related
       - [0x9F870,  asm, text_9F870] # - Multiple splits
@@ -133,7 +133,7 @@ segments:
       - [0xA8D20,  asm, text_A8D20] # - Cutscene related + Multiple splits
       - [0xABD28,  asm, text_ABD28] # - Cutscene related
       - [0xAD990,  asm, text_AD990] # - Multiple splits between a fading effect and something related to lighting
-      - [0xAEA18,  asm, SH1R/code/game/modules/Objects/Lights/Colorlight] # cpp
+      - [0xAEA18,  cpp, SH1R/code/game/modules/Objects/Lights/Colorlight] # cpp
       - [0xAF2A0,  asm, text_AF2A0] # - Lighting related
       - [0xB0140,  asm, text_B0140] # - Lighting related
       - [0xB0A20,  asm, text_B0A20] # - Lighting and player related?
@@ -158,14 +158,14 @@ segments:
       - [0xBF3E8,  asm, text_BF3E8] # - FMV related | Possible path: SH1R/code/game/modules/Objects/Fmv/*.cpp
       - [0xBF748,  asm, text_BF748] # - Echo photos related
       - [0xC0830,  asm, text_C0830] # - UI related
-      - [0xC0BE8,  asm, SH1R/code/game/modules/Objects/Triggers/MessageRelay] # cpp
+      - [0xC0BE8,  cpp, SH1R/code/game/modules/Objects/Triggers/MessageRelay] # cpp
       - [0xC16E0,  asm, text_C16E0] # - Tutorials related
       - [0xC1D58,  asm, text_C1D58] # - Music handling related
       - [0xC2210,  asm, text_C2210] # - UI related
-      - [0xC2850,  asm, SH1R/code/game/modules/Objects/Triggers/PadRumbleTrigger] # cpp
+      - [0xC2850,  cpp, SH1R/code/game/modules/Objects/Triggers/PadRumbleTrigger] # cpp
       - [0xC2D30,  asm, text_C2D30] # - Phone related
       - [0xC33E8,  asm, text_C33E8] # - Phone messages related
-      - [0xC3800,  asm, SH1R/code/game/modules/Objects/Triggers/PlaneTrigger] # cpp
+      - [0xC3800,  cpp, SH1R/code/game/modules/Objects/Triggers/PlaneTrigger] # cpp
       - [0xC4228,  asm, text_C4228]
       - [0xC4570,  asm, text_C4570] # - Psychological profile trigger related
       - [0xC4850,  asm, text_C4850] # - Psychological profile trigger related
@@ -173,12 +173,12 @@ segments:
       - [0xC4ED8,  asm, text_C4ED8] # - Shaking effect related
       - [0xC52B0,  asm, text_C52B0] # - Slow motion related
       - [0xC5780,  asm, text_C5780] # - Splash screen related
-      - [0xC5FD0,  asm, SH1R/code/game/modules/Objects/Triggers/StaticInit] # cpp
+      - [0xC5FD0,  cpp, SH1R/code/game/modules/Objects/Triggers/StaticInit] # cpp
       - [0xC62D8,  asm, text_C62D8] # - Swimming related (ending)
       - [0xC6660,  asm, text_C6660] # - Voice mails related
-      - [0xC6A78,  asm, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase] # cpp
-      - [0xC72C8,  asm, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox] # cpp
-      - [0xC7A18,  asm, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerLogic] # cpp
+      - [0xC6A78,  cpp, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase] # cpp
+      - [0xC72C8,  cpp, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox] # cpp
+      - [0xC7A18,  cpp, SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerLogic] # cpp
       - [0xC8090,  asm, text_C8090] # - Multiple splits: animation and player focus related?
       - [0xCD460,  asm, text_CD460] # - Screen text related
       - [0xCDB20,  asm, text_CDB20] # - Multiple splits: one handles the ending credits song and other UI related stuff
@@ -187,8 +187,8 @@ segments:
       - [0xF63C8,  asm, text_F63C8] # - Multiple splits: UI related
       - [0xFBF00,  asm, text_FBF00] # - Multiple splits: XAML/XML related
       - [0x102960, asm, SH1R/code/game/modules/Objects/Cameras/text_102960] # - Cutscene camera related
-      - [0x103798, asm, SH1R/code/game/modules/Objects/Cameras/BaseCamera] # cpp
-      - [0x103EB0, asm, SH1R/code/game/modules/Objects/Cameras/CameraDirector] # cpp
+      - [0x103798, cpp, SH1R/code/game/modules/Objects/Cameras/BaseCamera] # cpp
+      - [0x103EB0, cpp, SH1R/code/game/modules/Objects/Cameras/CameraDirector] # cpp
       - [0x106A70, asm, SH1R/code/game/modules/Objects/Cameras/text_106A70] # - Camera handling when being grab during Nightmare sections?
       - [0x1077D8, asm, SH1R/code/game/modules/Objects/Cameras/text_1077D8] # - Player camera related
       - [0x10BBA0, asm, SH1R/code/game/modules/Objects/Cameras/text_10BBA0] # - Camera when inspecting interactible objects
@@ -198,19 +198,19 @@ segments:
       - [0x10EFA8, asm, text_10EFA8] # - Multiple splits: likely something related to cameras and to the AI of the frozen lake at the end of the game
       - [0x110898, asm, text_110898] # - Multiple splits:
       - [0x11BE00, asm, SH1R/code/game/modules/text_11BE00] # cpp - Multiple splits: AI related
-      - [0x12C0E8, asm, SH1R/code/game/modules/misc/AINavMeshLoader] # cpp
-      - [0x12C390, asm, SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool] # cpp
-      - [0x12C460, asm, SH1R/code/game/modules/Ai/AICommon/AILine2] # cpp
-      - [0x12C848, asm, SH1R/code/game/modules/Ai/AICommon/SplineCommon] # cpp
+      - [0x12C0E8, cpp, SH1R/code/game/modules/misc/AINavMeshLoader] # cpp
+      - [0x12C390, cpp, SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool] # cpp
+      - [0x12C460, cpp, SH1R/code/game/modules/Ai/AICommon/AILine2] # cpp
+      - [0x12C848, cpp, SH1R/code/game/modules/Ai/AICommon/SplineCommon] # cpp
       - [0x12D450, asm, SH1R/code/game/modules/Ai/text_12D450] # - Multiple splits: AI related
       - [0x12D650, asm, SH1R/code/game/modules/Ai/text_12D650] # - Multiple splits: AI related
-      - [0x12EE90, asm, SH1R/code/game/modules/Ai/Pathfinder/AIPathFinderManager] # cpp
-      - [0x12F1C8, asm, SH1R/code/game/modules/Ai/Pathfinder/AIPathManager] # cpp
-      - [0x12F6A0, asm, SH1R/code/game/modules/Ai/Pathfinder/AIRWSplinePath] # cpp
-      - [0x12FE88, asm, SH1R/code/game/modules/Ai/Pathfinder/AIAgentGoTo] # cpp
+      - [0x12EE90, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIPathFinderManager] # cpp
+      - [0x12F1C8, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIPathManager] # cpp
+      - [0x12F6A0, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIRWSplinePath] # cpp
+      - [0x12FE88, cpp, SH1R/code/game/modules/Ai/Pathfinder/AIAgentGoTo] # cpp
       - [0x130740, asm, text_130740]
-      - [0x1312F0, asm, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringPath] # cpp
-      - [0x131950, asm, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringSpline] # cpp - Likely incorrect.
+      - [0x1312F0, cpp, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringPath] # cpp
+      - [0x131950, cpp, SH1R/code/game/modules/Ai/AIAgents/AIAgentSteeringSpline] # cpp - Likely incorrect.
       # They could also be now using functions that went unused in Ghost Rider game.
       - [0x131EC8, asm, text_131EC8] # cpp - Multiple splits
       - [0x136310, asm, text_136310] # cpp - Car sequence related
@@ -252,66 +252,66 @@ segments:
       - [0x179C28, asm, text_179C28] # cpp - Map related
       - [0x179F78, asm, text_179F78] # cpp - Map related
       - [0x17C9E8, asm, text_17C9E8] # cpp - Map related
-      - [0x17CCA8, asm, SH1R/code/game/System/startup/PS2/sky] # cpp
-      - [0x17D8A0, asm, SH1R/code/game/System/startup/PS2/skyregisterpipes] # cpp
+      - [0x17CCA8, cpp, SH1R/code/game/System/startup/PS2/sky] # cpp
+      - [0x17D8A0, cpp, SH1R/code/game/System/startup/PS2/skyregisterpipes] # cpp
       - [0x17DC68, asm, text_17DC68] # Mixed stuff from Sony's SDK
-      - [0x182AA0, asm, SH1R/code/game/RWSFrameWork/attributehandler/cattributehandler] # cpp
-      - [0x184288, asm, SH1R/code/game/RWSFrameWork/eventhandler/ceventhandler] # cpp
+      - [0x182AA0, cpp, SH1R/code/game/RWSFrameWork/attributehandler/cattributehandler] # cpp
+      - [0x184288, cpp, SH1R/code/game/RWSFrameWork/eventhandler/ceventhandler] # cpp
       - [0x185478, asm, text_185478]
       # Contains `SH1R\code\game\RWSFrameWork\resourcemanager\cresourcehandler` however it has been
       # severely changed.
-      - [0x187760, asm, SH1R/code/game/RWSFrameWork/memoryhandler/MicroAllocator] # cpp
-      - [0x187F30, asm, SH1R/code/game/RWSFrameWork/memoryhandler/TurboAllocator] # cpp
-      - [0x188568, asm, SH1R/code/game/RWSFrameWork/AssetTracker/AssetTracker] # cpp
+      - [0x187760, cpp, SH1R/code/game/RWSFrameWork/memoryhandler/MicroAllocator] # cpp
+      - [0x187F30, cpp, SH1R/code/game/RWSFrameWork/memoryhandler/TurboAllocator] # cpp
+      - [0x188568, cpp, SH1R/code/game/RWSFrameWork/AssetTracker/AssetTracker] # cpp
       - [0x189FF0, asm, text_189FF0]
-      - [0x18C3F0, asm, SH1R/code/game/RWSFrameWork/FileSystem/FileSystem] # cpp
+      - [0x18C3F0, cpp, SH1R/code/game/RWSFrameWork/FileSystem/FileSystem] # cpp
       # This file is likely bigger, but it has been heavily modified for this game so
       # I'm blindly assigning the space based that the function that it start it's
       # related to the .ARC loading
-      - [0x18DAD8, asm, SH1R/code/game/RWSFrameWork/FileSystem/ZStream] # cpp
+      - [0x18DAD8, cpp, SH1R/code/game/RWSFrameWork/FileSystem/ZStream] # cpp
       - [0x18E920, asm, text_18E920] # File streaming related
-      - [0x18EFE0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg] # cpp
+      - [0x18EFE0, cpp, SH1R/code/game/RWSFrameWork/Utils/jpeg] # cpp
       - [0x18F1B8, asm, text_18F1B8]
-      - [0x18F6C0, asm, SH1R/code/game/modules/misc/StringHash] # cpp
+      - [0x18F6C0, cpp, SH1R/code/game/modules/misc/StringHash] # cpp
       - [0x18F8A8, asm, text_18F8A8]
-      - [0x190DF8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapimin] # c
-      - [0x191470, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapistd] # c
-      - [0x191800, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdinput] # c
-      - [0x1920F8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmarker] # c
-      - [0x1943B8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmaster] # c
-      - [0x194F00, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmerge] # c
-      - [0x1956F0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdphuff] # c
-      - [0x1968D8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdpostct] # c
-      - [0x196DD0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdsample] # c
-      - [0x197770, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jerror] # c
-      - [0x1979E0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemmgr] # c
-      - [0x199160, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemnobs] # c
-      - [0x199230, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant1] # c
-      - [0x19A3F0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant2] # c
-      - [0x19BEF8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jutils] # c
-      - [0x19C008, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdatasrc_rw] # c
-      - [0x19C2E8, asm, SH1R/code/Common/ZLib/inflate] # c
-      - [0x19E0E8, asm, SH1R/code/Common/ZLib/inftrees] # c
-      - [0x19E728, asm, SH1R/code/Common/ZLib/zutil] # c
+      - [0x190DF8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapimin] # c
+      - [0x191470,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdapistd] # c
+      - [0x191800,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdinput] # c
+      - [0x1920F8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmarker] # c
+      - [0x1943B8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmaster] # c
+      - [0x194F00,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmerge] # c
+      - [0x1956F0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdphuff] # c
+      - [0x1968D8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdpostct] # c
+      - [0x196DD0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdsample] # c
+      - [0x197770,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jerror] # c
+      - [0x1979E0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemmgr] # c
+      - [0x199160,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jmemnobs] # c
+      - [0x199230,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant1] # c
+      - [0x19A3F0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jquant2] # c
+      - [0x19BEF8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jutils] # c
+      - [0x19C008,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdatasrc_rw] # c
+      - [0x19C2E8,   c, SH1R/code/Common/ZLib/inflate] # c
+      - [0x19E0E8,   c, SH1R/code/Common/ZLib/inftrees] # c
+      - [0x19E728,   c, SH1R/code/Common/ZLib/zutil] # c
       - [0x19E768, asm, text_19E768] # XML/XAML parser
       - [0x1A13E8, asm, text_1A13E8]
       - [0x1A5AD0, asm, text_1A5AD0]
       - [0x1A6708, asm, text_1A6708] # Possible path: SH1R/code/game/System/Locale/locale.cpp
       - [0x1A69B8, asm, text_1A69B8]
-      - [0x1A77E8, asm, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBsp] # cpp
-      - [0x1A86C0, asm, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBspBuilder] # cpp
-      - [0x1A9AC8, asm, SH1R/code/game/RWSFrameWork/CollisionBsp/GeomTypes] # cpp
+      - [0x1A77E8, cpp, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBsp] # cpp
+      - [0x1A86C0, cpp, SH1R/code/game/RWSFrameWork/CollisionBsp/CollisionBspBuilder] # cpp
+      - [0x1A9AC8, cpp, SH1R/code/game/RWSFrameWork/CollisionBsp/GeomTypes] # cpp
       - [0x1AB2E0, asm, text_1AB2E0] # cpp - Crucial graphics related
       - [0x1ABB00, asm, text_1ABB00]
-      - [0x1ABCF0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Animation] # cpp
-      - [0x1AD018, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Atomic] # cpp
-      - [0x1AFDE8, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Clump] # cpp
-      - [0x1B0008, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Dictionary] # cpp
-      - [0x1B03D8, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Effect] # cpp
-      - [0x1B0DC8, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Frame] # cpp
-      - [0x1B20C0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Geometry] # cpp
-      - [0x1B2330, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1KeyFrame] # cpp
-      - [0x1B2950, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Material] # cpp
+      - [0x1ABCF0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Animation] # cpp
+      - [0x1AD018, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Atomic] # cpp
+      - [0x1AFDE8, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Clump] # cpp
+      - [0x1B0008, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Dictionary] # cpp
+      - [0x1B03D8, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Effect] # cpp
+      - [0x1B0DC8, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Frame] # cpp
+      - [0x1B20C0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Geometry] # cpp
+      - [0x1B2330, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1KeyFrame] # cpp
+      - [0x1B2950, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Material] # cpp
       - [0x1B2F68, asm, text_1B2F68]
       - [0x1B35B8, asm, text_1B35B8] # - Possible path: SH1R/code/game/System/Graphics/Distortion/Distortion.cpp
       # Contains some functions, but many of them are absent, likely because they were only call by stripped
@@ -321,17 +321,17 @@ segments:
       - [0x1B7368, asm, text_1B7368] # - Possible path: SH1R/code/game/System/Graphics/FullScreenEffects/ps2/MotionBlur.cpp
       # Missing `RenderCFB__14cPS2MotionBlur`, maybe went unused?
       - [0x1B75D0, asm, text_1B75D0]
-      - [0x1B9380, asm, SH1R/code/game/System/Graphics/FullScreenEffects/ps2/Packet] # cpp
+      - [0x1B9380, cpp, SH1R/code/game/System/Graphics/FullScreenEffects/ps2/Packet] # cpp
       - [0x1B95B8, asm, text_1B95B8]
-      - [0x1BF488, asm, SH1R/code/game/System/Graphics/ParticleX/RwInterface] # cpp
+      - [0x1BF488, cpp, SH1R/code/game/System/Graphics/ParticleX/RwInterface] # cpp
       - [0x1C0068, asm, text_1C0068]
-      - [0x1C0320, asm, SH1R/code/game/System/Graphics/ParticleX/RwRender] # cpp
+      - [0x1C0320, cpp, SH1R/code/game/System/Graphics/ParticleX/RwRender] # cpp
       - [0x1C0BB8, asm, text_1C0BB8] # - Graphic Stuff
-      - [0x1C5378, asm, SH1R/code/game/System/Types/Atomic] # cpp
-      - [0x1C53A8, asm, SH1R/code/game/System/Types/Camera] # cpp
+      - [0x1C5378, cpp, SH1R/code/game/System/Types/Atomic] # cpp
+      - [0x1C53A8, cpp, SH1R/code/game/System/Types/Camera] # cpp
       - [0x1C55C8, asm, text_1C55C8]
-      - [0x1C5FA0, asm, SH1R/code/game/System/Types/Frame] # cpp
-      - [0x1C6088, asm, SH1R/code/game/System/Types/Light] # cpp
+      - [0x1C5FA0, cpp, SH1R/code/game/System/Types/Frame] # cpp
+      - [0x1C6088, cpp, SH1R/code/game/System/Types/Light] # cpp
       - [0x1C61B0, asm, text_1C61B0] # - Audio related ???
       # Part of the code is likely audio related as Func_002C5F48 is used in the same way  as
       # `Open__Q23RWS8RwsAudiov`, however as the game now uses FMOD it may have been completely
@@ -341,57 +341,57 @@ segments:
       # Could also contain what was `GhostRider/code/game/System/toolkits/rwaudresource/rwaudresource.cpp`
       # but completely revamped for FMOD
       - [0x1C7C40, asm, text_1C7C40]
-      - [0x1CF070, asm, SH1R/code/game/System/toolkits/time/gftime] # cpp
-      - [0x1CF220, asm, SH1R/code/game/System/mainloop/logic] # cpp
-      - [0x1D0068, asm, SH1R/code/game/System/mainloop/mainloop] # cpp
-      - [0x1D0CD8, asm, SH1R/code/game/System/mainloop/render] # cpp
-      - [0x1D19B0, asm, SH1R/code/game/System/startup/startup] # cpp
-      - [0x1D1B60, asm, SH1R/code/game/System/startup/videomode] # cpp
-      - [0x1D1E58, asm, text_1D1E58] # - Related to memory handling.
+      - [0x1CF070, cpp, SH1R/code/game/System/toolkits/time/gftime] # cpp
+      - [0x1CF220, cpp, SH1R/code/game/System/mainloop/logic] # cpp
+      - [0x1D0068, cpp, SH1R/code/game/System/mainloop/mainloop] # cpp
+      - [0x1D0CD8, cpp, SH1R/code/game/System/mainloop/render] # cpp
+      - [0x1D19B0, cpp, SH1R/code/game/System/startup/startup] # cpp
+      - [0x1D1B60, cpp, SH1R/code/game/System/startup/videomode] # cpp
+      - [0x1D1E58, cpp, text_1D1E58] # - Related to memory handling.
       # Unsure to tell what exactly does, but it is related to the psych profile, however I think isn't
       # exclusively for that.
-      - [0x1D3848, asm, SH1R/code/game/modules/ResourceLoader/ResourceLoader] # cpp
-      - [0x1D6400, asm, SH1R/code/game/modules/misc/RWSHandler] # cpp
+      - [0x1D3848, cpp, SH1R/code/game/modules/ResourceLoader/ResourceLoader] # cpp
+      - [0x1D6400, cpp, SH1R/code/game/modules/misc/RWSHandler] # cpp
       - [0x1D6680, asm, text_1D6680]
       # - Should be `SH1R/code/game/modules/ResourceLoader/TextureProcessing.cpp` but the first function
       # was changed, the second function works the same and this file in Ghost Rider and SH0 has only
       # two functions just like this split
-      - [0x1D6800, asm, SH1R/code/game/RWSFrameWork/attributehandler/attributehandlerstrfuncs] # cpp
-      - [0x1D6AA0, asm, SH1R/code/game/RWSFrameWork/eventhandler/eventhandlerstrfuncs] # cpp
+      - [0x1D6800, cpp, SH1R/code/game/RWSFrameWork/attributehandler/attributehandlerstrfuncs] # cpp
+      - [0x1D6AA0, cpp, SH1R/code/game/RWSFrameWork/eventhandler/eventhandlerstrfuncs] # cpp
       - [0x1D6B90, asm, text_1D6B90] # cpp - Possibly `SH1R/code/game/RWSFrameWork/streamhandler/streamhandler.cpp`
-      - [0x1D6EF0, asm, SH1R/code/game/RWSFrameWork/resourcemanager/resourcemanagerstrfunc] # cpp
+      - [0x1D6EF0, cpp, SH1R/code/game/RWSFrameWork/resourcemanager/resourcemanagerstrfunc] # cpp
       - [0x1D71A8, asm, text_1D71A8]
-      - [0x1D73F8, asm, SH1R/code/game/RWSFrameWork/memoryhandler/HeapAllocator] # cpp
+      - [0x1D73F8, cpp, SH1R/code/game/RWSFrameWork/memoryhandler/HeapAllocator] # cpp
       - [0x1D7680, asm, text_1D7680]
-      - [0x1D7BA0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jcomapi] # c
-      - [0x1D7CB8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcoefct] # c
-      - [0x1D90B0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcolor] # c
-      - [0x1D9880, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jddctmgr] # c
-      - [0x1D9CE8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdhuff] # c
-      - [0x1DB5A0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmainct] # c
-      - [0x1DBEA8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctflt] # c
-      - [0x1DC3B8, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctfst] # c
-      - [0x1DC980, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctint] # c
-      - [0x1DD1D0, asm, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctred] # c
-      - [0x1DDAE8, asm, SH1R/code/Common/ZLib/adler32] # c
-      - [0x1DDE48, asm, SH1R/code/Common/ZLib/crc32] # c
-      - [0x1DE300, asm, SH1R/code/Common/ZLib/inffast] # c
+      - [0x1D7BA0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jcomapi] # c
+      - [0x1D7CB8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcoefct] # c
+      - [0x1D90B0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdcolor] # c
+      - [0x1D9880,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jddctmgr] # c
+      - [0x1D9CE8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdhuff] # c
+      - [0x1DB5A0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jdmainct] # c
+      - [0x1DBEA8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctflt] # c
+      - [0x1DC3B8,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctfst] # c
+      - [0x1DC980,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctint] # c
+      - [0x1DD1D0,   c, SH1R/code/game/RWSFrameWork/Utils/jpeg-6b/jidctred] # c
+      - [0x1DDAE8,   c, SH1R/code/Common/ZLib/adler32] # c
+      - [0x1DDE48,   c, SH1R/code/Common/ZLib/crc32] # c
+      - [0x1DE300,   c, SH1R/code/Common/ZLib/inffast] # c
       - [0x1DE8C8, asm, text_1DE8C8] # - Likely Climax thing.
-      - [0x1DF370, asm, SH1R/code/game/System/Graphics/ParticleX/PxEmitter] # cpp
-      - [0x1E1320, asm, SH1R/code/game/System/Graphics/ParticleX/PxField] # cpp
-      - [0x1E1748, asm, SH1R/code/game/System/Graphics/ParticleX/PxObjects] # cpp
-      - [0x1E3DB0, asm, SH1R/code/game/System/Graphics/ParticleX/PxParticleSet] # cpp
-      - [0x1E4520, asm, SH1R/code/game/System/Graphics/ParticleX/RwPlugin] # cpp
+      - [0x1DF370, cpp, SH1R/code/game/System/Graphics/ParticleX/PxEmitter] # cpp
+      - [0x1E1320, cpp, SH1R/code/game/System/Graphics/ParticleX/PxField] # cpp
+      - [0x1E1748, cpp, SH1R/code/game/System/Graphics/ParticleX/PxObjects] # cpp
+      - [0x1E3DB0, cpp, SH1R/code/game/System/Graphics/ParticleX/PxParticleSet] # cpp
+      - [0x1E4520, cpp, SH1R/code/game/System/Graphics/ParticleX/RwPlugin] # cpp
       - [0x1E4BF8, asm, SH1R/code/game/System/text_1E4BF8]
-      - [0x1E5B78, asm, SH1R/code/game/System/startup/attachplugins] # cpp
-      - [0x1E5C00, asm, SH1R/code/game/System/startup/registerimageloaders] # cpp
-      - [0x1E5D78, asm, SH1R/code/game/modules/misc/CombatCollisionLoader] # cpp
-      - [0x1E5E80, asm, SH1R/code/game/System/Graphics/ClimaxS1Lib/ClimaxS1Lib] # cpp
-      - [0x1E61D0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/CompAnim] # cpp
-      - [0x1E7BD0, asm, SH1R/code/game/System/Graphics/ClimaxT1Effects/scalekey] # cpp
+      - [0x1E5B78, cpp, SH1R/code/game/System/startup/attachplugins] # cpp
+      - [0x1E5C00, cpp, SH1R/code/game/System/startup/registerimageloaders] # cpp
+      - [0x1E5D78, cpp, SH1R/code/game/modules/misc/CombatCollisionLoader] # cpp
+      - [0x1E5E80, cpp, SH1R/code/game/System/Graphics/ClimaxS1Lib/ClimaxS1Lib] # cpp
+      - [0x1E61D0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/CompAnim] # cpp
+      - [0x1E7BD0, cpp, SH1R/code/game/System/Graphics/ClimaxT1Effects/scalekey] # cpp
       - [0x1E8628, asm, SH1R/code/game/System/Graphics/text_1E8628]
-      - [0x1E8980, asm, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailEffect] # cpp
-      - [0x1E89A0, asm, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailKeyFrame] # cpp
+      - [0x1E8980, cpp, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailEffect] # cpp
+      - [0x1E89A0, cpp, SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailKeyFrame] # cpp
       - [0x1E8D60, asm, RenderWare/rwsdk/src/babinfrm] # c
       - [0x1E9130, asm, RenderWare/rwsdk/src/babintex] # c
       - [0x1E9870, asm, RenderWare/rwsdk/src/bacamera] # c
@@ -586,9 +586,9 @@ segments:
       - [0x289798, asm, Sony/libdbc] # c
       - [0x289F98, asm, Sony/libscf] # c
       - [0x28A0F0, asm, text_28A0F0] # - Mostly Sony related
-      - [0x29D308, asm, SH1R/code/game/libs/FMOD/src/fmod] # cpp
-      - [0x29DE10, asm, SH1R/code/game/libs/FMOD/src/fmod_systemi] # cpp
-      - [0x2A5BD8, asm, SH1R/code/game/libs/FMOD/ps2/src/fmod_output_ps2] # cpp
+      - [0x29D308, cpp, SH1R/code/game/libs/FMOD/src/fmod] # cpp
+      - [0x29DE10, cpp, SH1R/code/game/libs/FMOD/src/fmod_systemi] # cpp
+      - [0x2A5BD8, cpp, SH1R/code/game/libs/FMOD/ps2/src/fmod_output_ps2] # cpp
       - [0x2A70B8, asm, text_2A70B8] # - FMOD
       - [0x2B5750, asm, text_2B5750] # - FMOD
       - [0x2B5B10, asm, text_2B5B10] # - FMOD

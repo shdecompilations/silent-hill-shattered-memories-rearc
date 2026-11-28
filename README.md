@@ -1,70 +1,48 @@
-# BurnedOnIce
+# Silent Hill: Shattered Memories RE-ARC
 
-W.I.P setup for a decompilation of the 2009 remagination of a clasic 1999 horror video game.
+W.I.P setup for a code reconstruction from the 2009 remagination of a classic 1999 horror video game.
 
-For the moment only full support for the NTSC-U release of the Playstation 2 version has been implemented, support for other Playstation 2 releases is partial, also targeting full support for the Wii releases and support for dissasembly of the Playstation portable version.
-
-## Quickstart
-
-```bash
-git clone https://github.com/IWILLCRAFT-M0d/BurnedOnIce && \
-cd BurnedOnIce && \
-./tools/setup_build_environment.sh
-```
-
-Copy `SLUS_218.99` from your game disc files to the `disc` directory of the project. Then build with:
-
-```
-./tools/build.sh
-```
-
-If it works, you will see this:
-```
-[XXX/XXX] sha1sum checksum.sha1
-build/SLUS_218.99: OK
-```
-
-If you have any issues, or you prefer to set up the project manually, follow the instructions below. Instructions to fix some issue that could occurr during the setup are also provided below.
+For the moment only full support for the NTSC-U release of the Playstation 2 version has been implemented, support for other PlayStation 2 releases is partial, also targeting full support for the Wii releases and support for dissasembly of the PlayStation Portable version.
 
 ## Manual Setup
 
-The project can be built on Linux, and Windows using WSL following the instructions below.
+The project can be built on Linux, and Windows (using WSL) following the instructions below.
 
-### Clone the repo
+1) Install dependencies
+
+
+```bash
+sudo apt update
+sudo apt install git gcc-mipsel-linux-gnu binutils-mips-linux-gnu ninja-build python3 python3-venv python3-pip
+```
+
+2) Clone the repo
 
 Clone the repository to your local machine:
 
 ```bash
-git clone https://github.com/IWILLCRAFT-M0d/BurnedOnIce
-cd BurnedOnIce
+git clone https://github.com/shdecompilations/shsm-rearc && \
+cd shsm-rearc
 ```
 
-### Install python packages
-
-You will need Python 3.8 or higher.
+3) Setup Python and packages
 
 ```bash
-pip install -U -r requirements.txt
+python3 -m venv .venv && \
+source .venv/bin/activate && \
+python3 -m pip install -U -r requirements.txt
 ```
 
-### Setup build environment
-
-1. Setup wine:
+4) Setup Wine:
 ```bash
-sudo dpkg --add-architecture i386
-sudo apt-get update
+sudo dpkg --add-architecture i386 && \
+sudo apt-get update && \
 sudo apt-get install wine32
 ```
 
-2. Install MIPS assembler:
+5) Setup compiler:
 ```bash
-sudo apt-get install binutils-mips-linux-gnu
-```
-
-3. Setup compiler:
-```bash
-cd tools
-./setup-progd-linux.sh
+./tools/setup-compiler.sh
 ```
 
 ### Setup binary splitting

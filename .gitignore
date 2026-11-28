@@ -14,7 +14,7 @@ SLPM_*.*
 *.elf
 
 prodg*
-tools/ee-gcc2.95.3-136/
+tools/ee-gcc*/
 usr/
 src/
 
@@ -68,10 +68,13 @@ linkers
 *.ld
 
 # Python
-env/
+.env/
+.venv/
 __pycache__/
 *.pyc
 
 # Miscellaneous
 .vscode
 temp/
+*Zone.Identifier
+*.json

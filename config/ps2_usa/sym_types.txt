@@ -23,7 +23,7 @@ engineInstancesOpened           			= 0x0059569C;
 _rwIm3DModule								= 0x00595fe0;
 _rxHeapGlobal								= 0x005956F8;
 _Q214ClumpBehaviour15CClumpBehaviour$pCClumpBehaviourClassID = 0x00597858;
-
+frameModule = 0x0047B928;
 
 
 // Not exact

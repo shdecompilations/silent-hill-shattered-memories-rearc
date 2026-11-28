@@ -14,7 +14,7 @@ GetAlpha__9CBloomCfgP11RwMatrixTagf                          = 0x00180d38;
 UpdateBloom__9CBloomCfgP11RwMatrixTagf                       = 0x00180fc0;
 HandleAttributes__14CMotionBlurCfgRCQ23RWS16CAttributePacket = 0x00181240;
 GetBlur__14CMotionBlurCfgf                                   = 0x00181378;
-__static_initialization_and_destruction_0                    = 0x001814B8; // allow_duplicated:true visibility:lsym
+//__static_initialization_and_destruction_0                    = 0x001814B8; // allow_duplicated:true visibility:lsym
 _$_9CBloomCfg                                                = 0x00181600;
 //                                                           = 0x001816F8;
 __14CMotionBlurCfgRCQ23RWS16CAttributePacket                 = 0x001817A0;
@@ -36,7 +36,7 @@ GetCurrentMatrix__Q27Effects10SFXManagerPQ27Effects12SFX_instanceR11RwMatrixTag 
 //                                                                                                                                = 0x00185648;
 //                                                                                                                                = 0x00185A90;
 CreateHitEffect__Q27Effects10SFXManagerPQ27Effects8SFX_typeP5CZoneRQ27Effects22SFX_instance_callbacksPC5RwV3dT4                   = 0x00185BB0;
-__static_initialization_and_destruction_0                                                                                         = 0x00185DD0; // allow_duplicated:true visibility:lsym
+//__static_initialization_and_destruction_0                                                                                         = 0x00185DD0; // allow_duplicated:true visibility:lsym
 CalculateEase__7Effectsfff                                                                                                        = 0x00185E28;
 Create__Q27Effects10SFXManager          					                                                                      = 0x00185f58;
 //UNK_Climax_CreateEffectsSFXManager                                                                                              = 0x00185EF8;
@@ -71,7 +71,7 @@ ReplaceClumpTextures__Q27Effects10SFXManagerP7RpClumpPFP9RwTexturePv_P9RwTexture
 IsFiltered__14CBaseBehaviourPCcPCQ23RWS16CAttributePacket    = 0x00192ef0;
 //                                                           = 0x00192FB0;
 HandleAttributes__14CBaseBehaviourRCQ23RWS16CAttributePacket = 0x00193188;
-__static_initialization_and_destruction_0                    = 0x00193338; // allow_duplicated:true visibility:lsym
+//__static_initialization_and_destruction_0                    = 0x00193338; // allow_duplicated:true visibility:lsym
 //                                                           = 0x00193370;
 __14CBaseBehaviourRCQ23RWS16CAttributePacket                 = 0x00193388;
 //                                                           = 0x00193418;
@@ -99,7 +99,7 @@ func_00193D98                                                               = 0x
 func_00193EE0                                                               = 0x00193EE0;
 func_00193FF8                                                               = 0x00193FF8;
 SetIsVisibleCallback__Q214ClumpBehaviour15CClumpBehaviourP8RpAtomicPv       = 0x001940E8;
-__static_initialization_and_destruction_0                                   = 0x001941D8; // allow_duplicated:true visibility:lsym
+//__static_initialization_and_destruction_0                                   = 0x001941D8; // allow_duplicated:true visibility:lsym
 GetColliderSphere__CQ214ClumpBehaviour15CClumpBehaviourR8RwSphere           = 0x00194210;
 func_00194268                                                               = 0x00194268;
 func_00194310                                                               = 0x00194310;
@@ -143,7 +143,7 @@ SetIsVisible__6AtomicR8RpAtomicb							= 0x002c4378;
 // src/SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands.cpp
 FindFirstResource__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacket          = 0x00197c18; // type:func
 FindFirstResourceOfType__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacketPCc = 0x00197ca8; // type:func
-__static_initialization_and_destruction_0                                     = 0x00197D98; // allow_duplicated:true visibility:lsym
+//__static_initialization_and_destruction_0                                     = 0x00197D98; // allow_duplicated:true visibility:lsym
 UpdateFrame__Q23RWS15CSystemCommandsR7RwFrameRCQ23RWS17CAttributeCommand      = 0x00197dd0; // type:func
 UpdateFrame__Q23RWS15CSystemCommandsR7RwFramePC11RwMatrixTag                  = 0x00197df0; // type:func
 func_00197EC0                                                                 = 0x00197EC0;
@@ -439,9 +439,9 @@ HandleProfilerMessages__3RWSR17RwChunkHeaderInfoP8RwStream	= 0x002D59D0;
 RegisterStreamChunkHandlers__Q23RWS17CAttributeHandler		= 0x002D5A18;
 
 
-UnLoadAsset__Q23RWS110_GLOBAL_$N$e__p4_helene1667_GhostRider_code_game_RWSFrameWork_resourcemanager_resourcemanagerstrfunc.cppnBTaaaR17RwChunkHeaderInfoP8RwStream       = 0x002D5EF0;
-LoadAsset__Q23RWS110_GLOBAL_$N$e__p4_helene1667_GhostRider_code_game_RWSFrameWork_resourcemanager_resourcemanagerstrfunc.cppnBTaaaR17RwChunkHeaderInfoP8RwStream         = 0x002D5F78;
-LoadEmbeddedAsset__Q23RWS110_GLOBAL_$N$e__p4_helene1667_GhostRider_code_game_RWSFrameWork_resourcemanager_resourcemanagerstrfunc.cppnBTaaaR17RwChunkHeaderInfoP8RwStream = 0x002D6060;
+//UnLoadAsset__Q23RWS110_GLOBAL_$N$e__p4_helene1667_GhostRider_code_game_RWSFrameWork_resourcemanager_resourcemanagerstrfunc.cppnBTaaaR17RwChunkHeaderInfoP8RwStream       = 0x002D5EF0;
+//LoadAsset__Q23RWS110_GLOBAL_$N$e__p4_helene1667_GhostRider_code_game_RWSFrameWork_resourcemanager_resourcemanagerstrfunc.cppnBTaaaR17RwChunkHeaderInfoP8RwStream         = 0x002D5F78;
+//LoadEmbeddedAsset__Q23RWS110_GLOBAL_$N$e__p4_helene1667_GhostRider_code_game_RWSFrameWork_resourcemanager_resourcemanagerstrfunc.cppnBTaaaR17RwChunkHeaderInfoP8RwStream = 0x002D6060;
 RegisterStreamChunkHandlers__Q23RWS16CResourceManager                                                                                                                    = 0x002d6158;
 
 
