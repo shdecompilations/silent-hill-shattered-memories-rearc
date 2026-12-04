@@ -2,10 +2,17 @@
 //////////////////////////////Undefined Files/////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
+// Z:\Gormiti\Code\Main\game\System\Audio\???????\audio1.cpp
+InitSystem__5AudioFv = 0x002c5f48;
+
+
+// Z:\Gormiti\Code\Main\game\System\Audio\FMOD\System.cpp
+SetAsynchronousDiskCallbacks__Q25Audio6SystemFPFPCcPUiPQ25Audio10FileHandleb_iPFPv_iPFPvPvUiPUiPFPvPcii_iPvb_iPFPvUi_iPFPvRUi_iPFPv_iPFPv_i = 0x002ccf78;
+SetSynchronousDiskCallbacks__Q25Audio6SystemFPFPCcPUiPQ25Audio10FileHandle_iPFPv_iPFPvPvUiPUi_iPFPvUi_iPFPvRUi_i = 0x002ccf58;
+
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\DynamicTrails.cpp
 UpdateData__Q27Effects21TrailAnimInterpolator = 0x0017bbd8;
 AddSpan__Q27Effects5TrailRQ27Effects8TrailKey = 0x0017bde0;
-
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\FullScreenEffectCfg.cpp
 __9CBloomCfgRCQ23RWS16CAttributePacket                       = 0x00180920;
@@ -403,9 +410,10 @@ RegisterStreamChunkHandlers__Q33RWS8MainLoop5Logicv			= 0x002CEFB8;
 
 // src/SH1R/code/game/System/mainloop/mainloop.cpp
 Open__Q23RWS8MainLoopiii                                   			= 0x002CF378;
+Poll__Q23RWS8MainLoopv												= 0x002CF778;
+StartSystem__Q33RWS8MainLoop6SystemR17RwChunkHeaderInfoP8RwStream   = 0x002cF998;
 PurgeTexDictionaries__Q23RWS8MainLoopP15RwTexDictionaryPv  			= 0x002CFBF8;
 Reset__Q33RWS8MainLoop6SystemR17RwChunkHeaderInfoP8RwStream			= 0x002CFA58;
-Poll__Q23RWS8MainLoopv												= 0x002CF778;
 
 
 // src/SH1R/code/game/System/mainloop/render.cpp

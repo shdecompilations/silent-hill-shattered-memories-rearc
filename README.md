@@ -1,8 +1,9 @@
 # Silent Hill: Shattered Memories RE-ARC
 
-W.I.P setup for a code reconstruction from the 2009 remagination of a classic 1999 horror video game.
+Code reconstruction of the 2009 remagination from the 1999 classic horror video game.
 
-For the moment only full support for the NTSC-U release of the Playstation 2 version has been implemented, support for other PlayStation 2 releases is partial, also targeting full support for the Wii releases and support for dissasembly of the PlayStation Portable version.
+> [!IMPORTANT]
+> **AI CONCERN** — As well as the [Silent Hill 1 project](https://github.com/shdecompilations/silent-hill-decomp), this project is meant to be human-driven. AI-generated code for the main process is forbidden. AI can be allowed for helping with the setup and recognizing symbols, always requiring to have gone through some human supervision or be disclosed. While forks may use AI for ports/fixes/adding features, **they are NOT endorsed whatsoever.**
 
 ## Manual Setup
 
@@ -12,8 +13,9 @@ The project can be built on Linux, and Windows (using WSL) following the instruc
 
 
 ```bash
-sudo apt update
-sudo apt install git gcc-mipsel-linux-gnu binutils-mips-linux-gnu ninja-build python3 python3-venv python3-pip
+sudo apt update && \
+sudo apt install git ninja-build python3 python3-venv python3-pip && \
+sudo dpkg --add-architecture i386
 ```
 
 2) Clone the repo
@@ -33,21 +35,14 @@ source .venv/bin/activate && \
 python3 -m pip install -U -r requirements.txt
 ```
 
-4) Setup Wine:
+4) Setup tooling:
 ```bash
-sudo dpkg --add-architecture i386 && \
-sudo apt-get update && \
-sudo apt-get install wine32
-```
-
-5) Setup compiler:
-```bash
-./tools/setup-compiler.sh
+python3 configure.py -d 2U
 ```
 
 ### Setup binary splitting
 
-To build the project you will need to extract the original ELF file from your own legally obtained copy of the game. Mount the disc on your PC and copy the file `SLUS_218.99` from your disc to the `disc` directory of this project.
+To build the project you will need to extract the original executable file from your own legally obtained copy of the game. Copy the file from your game disc to the `disc` directory of this project.
 
 
 ### Build the project
@@ -55,53 +50,37 @@ To build the project you will need to extract the original ELF file from your ow
 The project builds the executable `SLUS_218.99`.
 
 ```bash
-python configure.py
+python3 configure.py && \
 ninja
 ```
 
-If you update the config files, you will need run a clean reconfigure:
+To only clean without regenerate the project use:
 
 ```bash
-python configure.py --clean
-or
-python configure.py -c
-```
-
-To only clean without reconfiguring (i.e. delete build files) use:
-
-```bash
-python configure.py --only-clean
-or
-python configure.py -C
+python3 configure.py --clean-only # Short: -C
 ```
 
 If you want to ignore checksum use:
 
 ```bash
-python configure.py --skip-checksum
-or
-python configure.py -s
+python3 configure.py --skip-checksum # Short: -s
 ```
 
 ## Project Structure
 
 The project is divided among the following directories:
 
-* `include` - Header files for the game engine.
-* `src` - The decompiled source code.
-  * All of the code made by Climax and some libraries are in `src/SH1R`.
-  * Code for Sony's libraries is in `src/Sony`.
-  * Code for RenderWare Engine is in `src/RenderWare`.
+* `include` - Header files for external code.
+* `SH1R` - The decompiled source code.
 * `config` - Config files for Splat (binary splitting tool).
-* `scripts` - Utility scripts for setting up the build environment.
 * `docs` - Documentation and instructions for contributing.
-* `tools` - Utilities for function matching.
-* `reference` - Reference files for functions and data structures.
+* `tools` - Utility scripts and tool for working.
 
 When you build the executable, the following directories will be created:
 
 * `asm` - Disassembled assembly code and binary data extracted from the elf.
 * `build` - Compiled object files and executables.
+* `target` - Compiled objects files used to track progress.
 
 ## Notes
 ### Purpose of the setup

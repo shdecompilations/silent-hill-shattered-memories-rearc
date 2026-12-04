@@ -18,18 +18,6 @@ import splat
 import splat.scripts.split as split
 from splat.segtypes.linker_entry import LinkerEntry
 
-ROOT = Path(__file__).parent.resolve()
-TOOLS_DIR = ROOT / "tools"
-OUTDIR = "build"
-CROSS = "mips-linux-gnu-"
-LD_ARGS = f"-EL -T linkers/undefined_syms_auto.txt -T linkers/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
-LD_PATH = "linkers"
-
-NINJA_RULES        = "rules.ninja"
-NINJA_BUILD        = "build.ninja"
-NINJA_MATCH_BUILD  = "matching.ninja"
-NINJA_TARGET_BUILD = "objdiff.ninja"
-
 # For multi-version support
 CONFIG = {
     "WU" : { # WII_USA
@@ -79,20 +67,38 @@ CATEGORY_MAP = {
 # TOOLS FLAGS
 # ----------------------------------------
 
+ROOT = Path(__file__).parent.resolve()
+TOOLS_DIR = ROOT / "tools"
+OUTDIR = "build"
+CROSS = TOOLS_DIR / "binutils" / "mips" / "mips-linux-gnu-"
+TARGET_PATH = "target"
+ASSEMBLY_PATH = "asm"
+SRC_PATH = "SH1R"
+
+if sys.platform in ["linux", 'linux2']:
+    PYTHON = "python3"
+elif sys.platform == "win32":
+    PYTHON = "python"
+
+NINJA_RULES        = "rules.ninja"
+NINJA_BUILD        = "build.ninja"
+NINJA_MATCH_BUILD  = "matching.ninja"
+NINJA_TARGET_BUILD = "objdiff.ninja"
+
 COMMON_INCLUDES = f"-Iinclude -Isrc/RenderWare/rwsdk/misc/inc -Isrc/RenderWare/rwsdk/src/plcore -Isrc/RenderWare/rwsdk/src -isystem include/sdk/ee -isystem include/sdk -isystem include/gcc -isystem include/gcc/gcc-lib"
 
-CC_DIR = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin"
-AS_DIR = f"{TOOLS_DIR}/ee-gcc2.95.2-273a/ee/bin"
+CC = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin/ee-gcc2953.exe"
+SNAS = f"{TOOLS_DIR}/ee-gcc2.95.2-273a/ee/bin/ps2eeas.exe"
 
 COMPILER_OPT = "-O2"
-COMPILER_FLAGS_CPP = "-fno-exceptions -G0"
-
-COMPILE_CMD = f"{CC_DIR}/ee-gcc2953.exe -x c++ {COMPILER_FLAGS_CPP}"
-COMPILE_CMD_SNAS = f"{AS_DIR}/ps2eeas.exe"
+COMPILER_FLAGS_CPP = "-x c++ -fno-exceptions -G0"
 
 if sys.platform == "linux" or sys.platform == "linux2":
-    COMPILE_CMD = f"tools/wibo {COMPILE_CMD}"
-    COMPILE_CMD_SNAS = f"tools/wibo {COMPILE_CMD_SNAS}"
+    CC = f"tools/wibo {CC}"
+    SNAS = f"tools/wibo {SNAS}"
+
+LD_ARGS = f"-EL -T linkers/undefined_syms_auto.txt -T linkers/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
+LD_PATH = "linkers"
 
 def clean(objdiff: bool = False):
     """
@@ -127,25 +133,25 @@ def ninja_set_rules(platform: str):
             ninja_rules_file.rule(
                 "as",
                 description="as $in",
-                command=f"{CROSS}cpp $in -o  - | {CROSS}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out",
+                command=f"{CROSS}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out $in",
             )
 
             ninja_rules_file.rule(
                 "cpp",
                 description="cpp $in",
-                command=f"{COMPILE_CMD} -c {COMMON_INCLUDES} $cflags $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
+                command=f"{CC} {COMPILER_FLAGS_CPP} -c {COMMON_INCLUDES} $cflags $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
             )
             
             ninja_rules_file.rule(
                 "cpp_sn",
                 description="cpp $in",
-                command=f"{COMPILE_CMD} -S {COMMON_INCLUDES} $cflags $in -o $out",
+                command=f"{CC} {COMPILER_FLAGS_CPP} -S {COMMON_INCLUDES} $cflags $in -o $out",
             )
             
             ninja_rules_file.rule(
                 "snas",
                 description="ps2eeas $in",
-                command=f"{COMPILE_CMD_SNAS} $cflags $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
+                command=f"{SNAS} $cflags $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
             )
 
             ninja_rules_file.rule(
@@ -173,7 +179,6 @@ def ninja_set_rules(platform: str):
 
 def ps2_build_ninja_entry_add(ninja_file, comp_flags, as_flags, src_path, targ_path, seg_type):
     
-    as_path = f"{os.path.splitext(targ_path)[0]}.s"
     
     match seg_type:
         case "asm" | "data" | "sdata" | "bss" | "sbss" | "rodata" | "databin" | "gcc_except_table" | "textbin" | "lit4":
@@ -186,6 +191,7 @@ def ps2_build_ninja_entry_add(ninja_file, comp_flags, as_flags, src_path, targ_p
                     }
                 )
         case "c" | "cpp":
+            as_path = f"{os.path.splitext(targ_path)[0]}.s"
             ninja_file.build(
                 outputs=as_path,
                 rule="cpp_sn",
@@ -241,42 +247,45 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
         # Matching file
         ps2_build_ninja_entry_add(ninja_file, COMPILER_OPT, COMPILER_OPT, src_path, obj_path, seg.type)
         
-        built_match_objects.add(obj_path)
+        built_match_objects.append(obj_path)
         
-        if objdiff_mode and not "vutext" in obj_path and not "vudata" in obj_path and not seg.type == "bin":
-            target_path = re.sub(r"^build", r"target", obj_path)
-            working_path = re.sub(r"^src", r"asm", src_path)
-            working_path = re.sub(r"\.cpp", r".s", working_path)
-            working_path = re.sub(r"\.c", r".s", working_path)
+        if objdiff_mode and not obj_path in ["vutext", "vudata"] and not seg.type == "bin":
             
-            p = entry.src_paths[0]
-            ps = str(p)
+            name = entry.src_paths[0]
             
-            if re.search(r"^asm.(data.)?sce", src_path):
+            if name.is_relative_to(Path(ASSEMBLY_PATH, "data", "Sony")):
                 continue
-
-            if re.search(r"^asm", str(p)):
-                name = re.sub(r"\.s$", "", str(entry.src_paths[0].relative_to(f"{p.root}asm")))
-            else:
-                # Raw string required to avoid bad escape sequence warning in Python 3.12
-                name = re.sub(r"\.cpp$", "", str(entry.src_paths[0].relative_to(f"{p.root}src")))
-                name = re.sub(r"\.c$", "", name)
             
+            working_path = name
+            
+            if name.is_relative_to(SRC_PATH):
+                working_path = Path(ASSEMBLY_PATH) / name.with_suffix(".s").relative_to(SRC_PATH)
+            
+            working_path = str(working_path)
+            
+            name = name.with_suffix("")
+            target_path = str(Path(TARGET_PATH) / entry.object_path.relative_to("build", walk_up=True))
             categories = []
             
-            if "src/" in ps:
-                if "SH1R" in ps:
-                    categories = ["game"]
-            elif "asm/data" in ps:
-                categories = ["data"]
+            
+            if name.is_relative_to(ASSEMBLY_PATH):
+                name = Path(SRC_PATH) / name.relative_to(ASSEMBLY_PATH)
+                if name.is_relative_to(Path(ASSEMBLY_PATH, "data")):
+                    categories.append("data")
+                else:
+                    categories.append("game")
+                
+            else:
+                categories.append("game")
+            
             
             unit = {
-                "name": name,
+                "name": str(name),
                 "base_path": obj_path,
                 "target_path": target_path,
                 "metadata": {
                     "progress_categories": categories,
-                    "source_path": str(p) if seg.type == "c" or seg.type == "cpp" else None
+                    "source_path": src_path if seg.type == "c" or seg.type == "cpp" else None
                 }
             }
             
@@ -308,7 +317,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
         "ld",
         f"{LD_PATH}/{target_build}.ld",
         implicit=[
-            str(obj) for obj in built_match_objects
+            obj for obj in built_match_objects
             ],
         variables={
             "mapfile": f"{OUTDIR}/{target_build}.map"
@@ -333,11 +342,51 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
     else:
         print("Skipping checksum.")
 
+def download_required_tools(version: str):
+    
+    if sys.platform in ["linux", 'linux2']:
+        if Path(f"{TOOLS_DIR}/wibo").exists() == False:
+            subprocess.call([PYTHON, "tools/download_tool.py", "wibo", f"{TOOLS_DIR}/wibo", "--tag", "1.2.0"])
+        else:
+            print("Wibo is already downloaded!")
+    
+    match version:
+        case "2U" | "2E" | "2J":
+            if not Path("tools/ee-gcc2.95.3-136").exists():
+                subprocess.call([PYTHON, "tools/download_tool.py", "compilers", "tools/ee-gcc2.95.3-136", "--tag", "3.01"])
+            else:
+                print("EE-GCC 2.95.3 (SN BUILD v1.36) (Game compiler) is already downloaded!")
+            
+            if not Path("tools/ee-gcc2.95.2-273a").exists():
+                subprocess.call([PYTHON, "tools/download_tool.py", "compilers", "tools/ee-gcc2.95.2-273a", "--tag", "2.0"])
+            else:
+                print("EE-GCC 2.95.2 (SN BUILD v2.73a) (Game assembler) is already downloaded!")
+            
+            if not Path("tools/binutils/mips").exists():
+                subprocess.call([PYTHON, "tools/download_tool.py", "mips_binutils", "tools/binutils/mips", "--tag", "2.45"])
+            else:
+                print("Binutils (MIPS) is already downloaded!")
+            
+        case "PU" | "PE" | "PJ":
+            if not Path("tools/binutils/mips").exists():
+                subprocess.call([PYTHON, "tools/download_tool.py", "mips_binutils", "tools/binutils/mips", "--tag", "2.45"])
+            else:
+                print("Binutils (MIPS) is already downloaded!")
+            print("PSP is not supported at the moment!")
+            return
+        case "WU" | "WE" | "WJ":
+            if not Path("tools/binutils/pcc").exists():
+                subprocess.call([PYTHON, "tools/download_tool.py", "pcc_binutils", "tools/binutils/pcc", "--tag", "2.42-2"])
+            else:
+                print("Binutils (PPC) is already downloaded!")
+            print("Wii is not supported at the moment!")
+            return
+
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
         "-C",
-        "--only-clean",
+        "--clean-only",
         help="Only clean artifacts",
         action="store_true",
     )
@@ -348,6 +397,12 @@ def main():
         action="store_true",
     )
     parser.add_argument(
+        "-d",
+        "--download",
+        help="bottom text",
+        action="store_true",
+    )
+    parser.add_argument(
         "-diff",
         "--objdiff",
         help="Create Objdiff's configuration and compiles target object files. Note: the game can still be fully compilable as matching file by using \'ninja -f matching.ninja\'",
@@ -355,17 +410,24 @@ def main():
     )
     parser.add_argument(
         "version",
+        nargs="?",
         help="Specify game version to decompile | W = Wii, 2 = PS2, P = PSP | U = USA, E = EUR, J = JAP",
-        choices=["WU", "WE", "WJ", "2U", "2E", "2J", "PU", "PE", "PJ"]
+        choices=["WU", "WE", "WJ", "2U", "2E", "2J", "PU", "PE", "PJ"],
+        default=None
     )
     args = parser.parse_args()
     
     do_skip_checksum = args.skip_checksum or False
     do_objects       = args.objdiff or False
-    version          = args.version.upper()
+    version          = args.version.upper() if args.version != None else None
+    
+    
+    if args.download:
+        download_required_tools(version)
+        return
     
     clean(do_objects)
-    if args.only_clean:
+    if args.clean_only:
         return
     
     match version:
@@ -387,6 +449,7 @@ def main():
     
     if do_objects:
         subprocess.call(["ninja", "-f", NINJA_TARGET_BUILD])
+        
 
 if __name__ == "__main__":
     main()

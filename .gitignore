@@ -13,10 +13,11 @@ SLES_*.*
 SLPM_*.*
 *.elf
 
+tools/wibo
 prodg*
 tools/ee-gcc*/
 usr/
-src/
+tools/binutils*
 
 # Splat files
 splat/
