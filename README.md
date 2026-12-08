@@ -4,7 +4,7 @@
 </div>
 
 > [!IMPORTANT]
-> **AI CONCERN** — As well as the [Silent Hill 1 project](https://github.com/shdecompilations/silent-hill-decomp), this project is meant to be human-driven. **AI-generated code for the main process is forbidden.** AI can be allowed for helping with the setup and recognizing symbols, always requiring to have gone through some human supervision or be disclosed. While forks may use AI for ports/fixes/adding features, **they are NOT endorsed whatsoever.**
+> **AI CONCERN** — As well as the [Silent Hill 1 project](https://github.com/shdecompilations/silent-hill-decomp), this project is meant to be human-driven. **AI-generated contribution is forbidden.** AI could be allowed for helping with the setup and recognizing symbols, always requiring to have gone through some human supervision or be disclosed. While forks may use AI for ports/fixes/adding features, **they are NOT endorsed whatsoever.**
 
 ## Progress
 
@@ -44,7 +44,10 @@ When you build the executable, the following directories will be created:
 
 ## Notes
 ### Purpose of this project
-This project was made in mind to comprehend gameplay features like the psychological profile, the code behind game puzzles and decompile the libraries used by the game. Sadly symbols are limited to mostly engine related elements and there is some a small lack of tool to fully decompile the game.
+This project was made in mind to comprehend gameplay features like the psychological profile, the code behind game puzzles and decompile the libraries used by the game.
+
+### Debug symbols
+Sadly symbols are limited to mostly engine related elements as fortunately thanks to the [Ghost Rider (November 17, 2006)](https://hiddenpalace.org/Ghost_Rider_(Nov_17,_2006_prototype)) and the retail release of *Gormiti: The Lords Of Nature!* tie-in game (which contain three executables including a debug one which will further help with reconstruction as it was compiled to keep inline as functions apart unlike the GR prototype) we are able to recognize most of the game engine as still some parts like the dynamic lighting system or the \*.ARC code manager is missing or different.
 
 ### Build guide
 See our [build guide to setup and build the repository.](docs/build.md)

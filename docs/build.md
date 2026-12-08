@@ -9,6 +9,13 @@ This project aims to reconstruct the code for the PlayStation 2 and Nintendo Wii
 
 ## Setting up the repository in your machine
 
+> [!NOTE]
+> In case of running into the error `Permission Denied` you should run this command in the root folder:
+```bash
+chmod -R 777 ./
+```
+
+
 1. Install dependencies
 ```bash
 sudo apt update && sudo apt install git ninja-build python3 python3-venv python3-pip
