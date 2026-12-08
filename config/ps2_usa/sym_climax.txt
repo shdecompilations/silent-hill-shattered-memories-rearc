@@ -2,7 +2,7 @@
 //////////////////////////////Undefined Files/////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
-// Z:\Gormiti\Code\Main\game\System\Audio\???????\audio1.cpp
+// Z:\Gormiti\Code\Main\game\System\Audio\audio.cpp
 InitSystem__5AudioFv = 0x002c5f48;
 
 
@@ -10,9 +10,6 @@ InitSystem__5AudioFv = 0x002c5f48;
 SetAsynchronousDiskCallbacks__Q25Audio6SystemFPFPCcPUiPQ25Audio10FileHandleb_iPFPv_iPFPvPvUiPUiPFPvPcii_iPvb_iPFPvUi_iPFPvRUi_iPFPv_iPFPv_i = 0x002ccf78;
 SetSynchronousDiskCallbacks__Q25Audio6SystemFPFPCcPUiPQ25Audio10FileHandle_iPFPv_iPFPvPvUiPUi_iPFPvUi_iPFPvRUi_i = 0x002ccf58;
 
-// E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\DynamicTrails.cpp
-UpdateData__Q27Effects21TrailAnimInterpolator = 0x0017bbd8;
-AddSpan__Q27Effects5TrailRQ27Effects8TrailKey = 0x0017bde0;
 
 // E:\p4_helene1667\GhostRider\code\game\modules\Objects\Effects\FullScreenEffectCfg.cpp
 __9CBloomCfgRCQ23RWS16CAttributePacket                       = 0x00180920;
@@ -147,21 +144,41 @@ SetIsVisible__6AtomicR8RpAtomicb							= 0x002c4378;
 //////////////////////////////////////////////////////////////////////////
 
 
-// src/SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands.cpp
+// SH1R/code/game/modules/Objects/Effects/DynamicTrails.cpp
+__Q27Effects5TrailRQ27Effects9TrailInfoP5CZoneb = 0x00179990; // type:func
+Update__Q27Effects5TrailP5RwV3dfP11RwMatrixTag  = 0x00179DC0; // type:func
+ImediateRender__Q27Effects5Trail                = 0x0017B2B0; // type:func
+RenderUpdate__Q27Effects5Trail                  = 0x0017b910; // type:func
+func_0017BBC8                                   = 0x0017BBC8; // type:func
+UpdateData__Q27Effects21TrailAnimInterpolator   = 0x0017bbd8; // type:func
+FindFirstAtomic__7EffectsP8RpAtomicPv           = 0x0017BC00; // type:func
+_$_Q27Effects5Trail                             = 0x0017BC20; // type:func
+Fade__Q27Effects5Trail                          = 0x0017BD10; // type:func
+AddSpan__Q27Effects5TrailRQ27Effects8TrailKey   = 0x0017bde0; // type:func
+FadeToKill__Q27Effects5Trail                    = 0x0017BED0; // type:func
+FindTrailAtomic__7EffectsP8RpAtomicPv           = 0x0017BEE0; // type:func
+CreateTrailClump__Q27Effects5TrailUiP7RpClumpUi = 0x0017BF98; // type:func
+
+
+
+// SH1R/code/game/RWSFrameWork/attributehandler/csystemcommands.cpp
 FindFirstResource__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacket          = 0x00197c18; // type:func
 FindFirstResourceOfType__Q23RWS15CSystemCommandsRCQ23RWS16CAttributePacketPCc = 0x00197ca8; // type:func
+
+
+
 //__static_initialization_and_destruction_0                                     = 0x00197D98; // allow_duplicated:true visibility:lsym
 UpdateFrame__Q23RWS15CSystemCommandsR7RwFrameRCQ23RWS17CAttributeCommand      = 0x00197dd0; // type:func
 UpdateFrame__Q23RWS15CSystemCommandsR7RwFramePC11RwMatrixTag                  = 0x00197df0; // type:func
 func_00197EC0                                                                 = 0x00197EC0;
 
-// src/SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase.cpp
+// SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBase.cpp
 __Q28Triggers15AreaTriggerBaseRCQ23RWS16CAttributePacket	= 0x001c5a78;
 HandleEvents__Q28Triggers15AreaTriggerBaseRQ23RWS4CMsg		= 0x001c5b68;
 Register__17ActivatorMessagesv          					= 0x001c6100;
 
 
-// src/SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox.cpp
+// SH1R/code/game/modules/Objects/Triggers/AreaTriggers/AreaTriggerBox.cpp
 HandleAttributes__Q28Triggers14AreaTriggerBoxRCQ23RWS16CAttributePacket			= 0x001c62c8;
 LineIntersectGeometry__Q28Triggers19AreaTriggerBoxLogicPC6RwLine                = 0x001c63e0;
 MakeNew__Q28Triggers14AreaTriggerBoxRCQ23RWS16CAttributePacket                  = 0x001c65e0;
@@ -170,19 +187,19 @@ _$_Q28Triggers14AreaTriggerBox                                                  
 PointInsideGeometry__Q28Triggers19AreaTriggerBoxLogicPC5RwV3d                   = 0x001c6920;
 
 
-// src/SH1R/code/game/modules/misc/AINavMeshLoader.cpp
+// SH1R/code/game/modules/misc/AINavMeshLoader.cpp
 RwAINavMeshDefStreamRead__9AINavMeshP8RwStreamUi				= 0x0022b0e8;
 RwAINavMeshDefDestroy__9AINavMeshPQ29AINavMesh14RwAINavMeshDef	= 0x0022b320;
 
 
-// src/SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool.cpp
+// SH1R/code/game/modules/Ai/AICommon/AIFixedSizeMemoryPool.cpp
 __22CAIFixedSizeMemoryPool									= 0x0022b390;
 Initialize__22CAIFixedSizeMemoryPoolUiUiPv                  = 0x0022b3b0;
 PoolAlloc__22CAIFixedSizeMemoryPool                         = 0x0022b418;
 PoolFree__22CAIFixedSizeMemoryPoolPv                        = 0x0022b448;
 
 
-// src/SH1R/code/game/modules/Ai/AICommon/AILine2.cpp
+// SH1R/code/game/modules/Ai/AICommon/AILine2.cpp
 ComputeNormal__8CAILine2									= 0x0022b460;
 Intersection__C8CAILine2RC8CAILine2P10CAIVector2			= 0x0022b580;
 ClassifyPoint__8CAILine2RC10CAIVector2f                     = 0x0022b700;
@@ -190,7 +207,7 @@ Normal__8CAILine2                                           = 0x0022b768;
 SignedDistance__8CAILine2RC10CAIVector2                     = 0x0022b7a0;
 
 
-// src/SH1R/code/game/modules/Ai/AICommon/SplineCommon.cpp
+// SH1R/code/game/modules/Ai/AICommon/SplineCommon.cpp
 SplineFindTerminalPoints__2AIP8RpSplinePC5RwV3dRiT3P5RwV3dRf	= 0x0022b848;
 SplineGetClosestPoint__2AIP8RpSplinePC5RwV3dP5RwV3dT3Rf	        = 0x0022bc80;
 SplineMoveAlong__2AIP8RpSplinefffbPb	                        = 0x0022bf60;
@@ -198,7 +215,7 @@ SplineMoveAlong__2AIP8RpSplinefffbPb	                        = 0x0022bf60;
 SplineGetLength__2AIP8RpSpline	                                = 0x0022c318;
 
 
-// src/SH1R/code/game/System/startup/PS2/sky.cpp
+// SH1R/code/game/System/startup/PS2/sky.cpp
 LoadPadIRXs__3RWSv											= 0x0027BE08;
 LoadAudioIRXs__3RWSv										= 0x0027C058;
 ModuleInit__3RWSv											= 0x0027C2C8;
@@ -207,14 +224,14 @@ LoadModule__3RWSPCciPc										= 0x0027C720;
 psInstallFileSystem__3RWSv      							= 0x0027c7c0;
 
 
-// src/SH1R/code/game/RWSFrameWork/eventhandler/ceventhandler.cpp
+// SH1R/code/game/RWSFrameWork/eventhandler/ceventhandler.cpp
 RegisterMsg__Q23RWS13CEventHandlerRQ23RWS8CEventIdPCcT2 	= 0x00283288;
 Open__Q23RWS13CEventHandlerUiUi                         	= 0x00283c60;
 InitMemHandler__Q23RWS10CLinkedMsgUiUi                  	= 0x002841e8;
 InitMemHandler__Q23RWS15CRegisteredMsgsUiUi             	= 0x002842c8;
 
 
-// src/SH1R/code/game/RWSFrameWork/memoryhandler/MicroAllocator.cpp
+// SH1R/code/game/RWSFrameWork/memoryhandler/MicroAllocator.cpp
 __15CMicroAllocatorPvi																= 0x00286760;
 Alloc__15CMicroAllocatori															= 0x002869E0;
 Free__15CMicroAllocatorPv															= 0x00286B18;
@@ -222,7 +239,7 @@ StatMem__15CMicroAllocatorPv														= 0x00286DC0;
 MicroAllocatorNewPage__15CMicroAllocatorPQ215CMicroAllocator20StMicroAllocClassRec	= 0x00286DC8;
 
 
-// src/SH1R/code/game/RWSFrameWork/memoryhandler/TurboAllocator.cpp
+// SH1R/code/game/RWSFrameWork/memoryhandler/TurboAllocator.cpp
 Alloc__15CTurboAllocatori									= 0x00286F30;
 __15CTurboAllocatorPvi										= 0x002870F0;
 CAlloc__15CTurboAllocatori									= 0x00287218;
@@ -232,18 +249,18 @@ AllocNewTrackers__15CTurboAllocator							= 0x00287410;
 CleanUp__15CTurboAllocator									= 0x00287498;
 
 
-// src/SH1R/code/game/RWSFrameWork/FileSystem/FileSystem.cpp
+// SH1R/code/game/RWSFrameWork/FileSystem/FileSystem.cpp
 SetRootPath__Q23RWS10FileSystemPCc                      	= 0x0028C270;
 Close__Q23RWS10FileSystemP8RwStream                         = 0x0028C5E0;
 
 
-// src/SH1R/code/game/RWSFrameWork/FileSystem/jpeg.cpp
+// SH1R/code/game/RWSFrameWork/FileSystem/jpeg.cpp
 JPEG_StreamRead__FP8RwStream								= 0x0028DFE0;
 rw_malloc													= 0x0028E168;
 rw_free														= 0x0028E190;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Atomic.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Atomic.cpp
 ClimaxT1AtomicCheck											= 0x002AC018;
 ClimaxT1HasStandardRenderCB									= 0x002AC100;
 ClimaxT1HasTwoSidesRenderCB									= 0x002AC258;
@@ -267,7 +284,7 @@ ClimaxT1AtomicDataWriteStream__FP8RwStreamiPCvii			= 0x002AED60;
 ClimaxT1AtomicDataGetStreamSize__FPCvii						= 0x002AEDE0;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Clump.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Clump.cpp
 ClimaxT1ClumpPluginAttach									= 0x002AEE28;
 ClimaxT1ClumpConfigureAlpha									= 0x002AEE90;
 ClimaxT1ClumpDataConstructor__FPvii							= 0x002AEF30;
@@ -276,7 +293,7 @@ ClimaxT1ClumpDataCopier__FPvPCvii							= 0x002AEF80;
 ClimaxT1AtomicConfigureAlphaCB__FP8RpAtomicPv				= 0x002AEFC8;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Dictionary.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Dictionary.cpp
 ClimaxT1EntryAddRef__FPv									= 0x002AF008;
 ClimaxT1EntryDestroy__FPv									= 0x002AF020;
 ClimaxT1EntryGetName__FPCv									= 0x002AF088;
@@ -291,7 +308,7 @@ ClimaxT1DictionaryGlobalDataConstructor__FPvii				= 0x002AF330;
 ClimaxT1DictionaryGlobalDataDestructor__FPvii				= 0x002AF3A0;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Effect.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Effect.cpp
 ClimaxT1AtomicGetWorldSpaceBounds__FP8RpAtomicP8wbCBData	= 0x002AF3D8;
 ClimaxT1EffectPluginAttach									= 0x002AF978;
 ClimaxT1EffectBuildUVAnimMaterialsList4W					= 0x002AF9F8;
@@ -308,7 +325,7 @@ ClimaxT1AtomicRenderFCB__FP8RpAtomicPv						= 0x002AFD88;
 ClimaxT1AtomicRenderTCB__FP8RpAtomicPv						= 0x002AFDA8;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Frame.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Frame.cpp
 ClimaxT1FrameUpdateCB__FP7RwFramePv							= 0x002AFDC8;
 ClimaxT1FrameUpdate											= 0x002B0488;
 ClimaxT1FramePluginAttach									= 0x002B0D38;
@@ -323,7 +340,7 @@ ClimaxT1FrameHasFacingFramesCB__FP7RwFramePv				= 0x002B1058;
 
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Geometry.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Geometry.cpp
 ClimaxT1GeometryHasAnimatedMaterials						= 0x002B10C0;
 ClimaxT1GeometryUpdate										= 0x002B10D8;
 ClimaxT1GeometryPluginAttach								= 0x002B1120;
@@ -335,7 +352,7 @@ ClimaxT1GeometryDataWriteStream__FP8RwStreamiPCvii			= 0x002B1260;
 ClimaxT1GeometryDataGetStreamSize__FPCvii					= 0x002B1328;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1KeyFrame.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1KeyFrame.cpp
 ClimaxT1KeyFrameStreamReadCB__FP8RwStreamP15RtAnimAnimation		= 0x002B1330;
 ClimaxT1KeyFrameStreamWriteCB__FPC15RtAnimAnimationP8RwStream	= 0x002B1498;
 ClimaxT1KeyFrameStreamGetSizeCB__FPC15RtAnimAnimation			= 0x002B1600;
@@ -347,7 +364,7 @@ ClimaxT1KeyFrameAdd__FPvN20										= 0x002B18B0;
 ClimaxT1KeyFrameMulRecipCB__FPvT0								= 0x002B18F8;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Material.cpp
+// SH1R/code/game/System/Graphics/ClimaxT1Effects/ClimaxT1Material.cpp
 ClimaxT1MaterialGetUVMatrices								= 0x002b1950;
 ClimaxT1MaterialGetIsDoubleSided							= 0x002b1ae0;
 ClimaxT1MaterialGetFrameBlendMode                           = 0x002b1af8;
@@ -361,7 +378,7 @@ ClimaxT1MaterialDataWriteStream__FP8RwStreamiPCvii			= 0x002b1ed8;
 ClimaxT1MaterialDataGetStreamSize__FPCvii					= 0x002b1f60;
 
 
-// src/SH1R/code/game/System/Graphics/ParticleX/RwInterface.cpp
+// SH1R/code/game/System/Graphics/ParticleX/RwInterface.cpp
 BindParticles__16ParticleX_HandleP7RpClumpP6RtDict					= 0x002be488;
 ClimaxP1AtomicBindItem__FP17ClimaxP1ChainItemPP8RpAtomic			= 0x002be608;
 InitParticlesCB__FP8RpAtomicPv										= 0x002be718;
@@ -379,28 +396,28 @@ UpdateAtomics__16ParticleX_Handlef									= 0x002bee48;
 SetTime__16ParticleX_Handlef										= 0x002bef78;
 
 
-// src/SH1R/code/game/System/Types/Camera.cpp
+// SH1R/code/game/System/Types/Camera.cpp
 CreateMainRasterCamera__6CameraUiUiUi                   	= 0x002c4428;
 SetFieldOfView__6CamerafbP8RwCamera							= 0x002c4520;
 
 
-// src/SH1R/code/game/System/Types/Frame.cpp
+// SH1R/code/game/System/Types/Frame.cpp
 Destroy__5FrameP7RwFrame									= 0x002c4fa0;
 RemoveChildFrame__5FrameP7RwFramePv							= 0x002c4fd0;
 
 
-// src/SH1R/code/game/System/Types/Light.cpp
+// SH1R/code/game/System/Types/Light.cpp
 Destroy__5LightP7RpLight											= 0x002c5088;
 HandleSystemCommands__5LightR7RpLightRCQ23RWS16CAttributePacket		= 0x002c5118;
 
 
-// src/SH1R/code/game/System/toolkits/time/gftime.cpp
+// SH1R/code/game/System/toolkits/time/gftime.cpp
 Open__Q23RWS4Timev			 								= 0x002ce070;
 GetTime__Q23RWS4Timev		 								= 0x002ce0e8;
 GetHiResTime__Q23RWS4Timev	 								= 0x002ce190;
 
 
-// src/SH1R/code/game/System/mainloop/logic.cpp
+// SH1R/code/game/System/mainloop/logic.cpp
 Poll__Q33RWS8MainLoop5Logicv								= 0x002CE4B8;
 Open__Q33RWS8MainLoop5Logicv                            	= 0x002ceba0;
 SetTargetTimeModifier__Q33RWS8MainLoop5Logicff				= 0x002CEF58;
@@ -408,7 +425,7 @@ SetEnabled__Q33RWS8MainLoop5Logici							= 0x002CEFA8;
 RegisterStreamChunkHandlers__Q33RWS8MainLoop5Logicv			= 0x002CEFB8;
 
 
-// src/SH1R/code/game/System/mainloop/mainloop.cpp
+// SH1R/code/game/System/mainloop/mainloop.cpp
 Open__Q23RWS8MainLoopiii                                   			= 0x002CF378;
 Poll__Q23RWS8MainLoopv												= 0x002CF778;
 StartSystem__Q33RWS8MainLoop6SystemR17RwChunkHeaderInfoP8RwStream   = 0x002cF998;
@@ -416,7 +433,7 @@ PurgeTexDictionaries__Q23RWS8MainLoopP15RwTexDictionaryPv  			= 0x002CFBF8;
 Reset__Q33RWS8MainLoop6SystemR17RwChunkHeaderInfoP8RwStream			= 0x002CFA58;
 
 
-// src/SH1R/code/game/System/mainloop/render.cpp
+// SH1R/code/game/System/mainloop/render.cpp
 Open__Q33RWS8MainLoop6Renderv                           	= 0x002cfcd8; // type:func
 Poll_Internal__Q33RWS8MainLoop6Renderv                  	= 0x002d0000; // type:func
 Poll__Q33RWS8MainLoop6Renderv                           	= 0x002d0928; // type:func
@@ -430,19 +447,19 @@ SetEnabled__Q33RWS8MainLoop6Renderi							= 0x002D0880; // type:func
 GetRenderControl__Q33RWS8MainLoop6Renderv					= 0x002D0950; // type:func
 
 
-// src/SH1R/code/game/System/startup/startup.cpp
+// SH1R/code/game/System/startup/startup.cpp
 Open__Q23RWS7StartUpPFv_bPC17RwMemoryFunctionsUiR11RwVideoModeUiPv	= 0x002D09B8;
 
 
-// src/SH1R/code/game/System/startup/videomode.cpp
+// SH1R/code/game/System/startup/videomode.cpp
 SelectVideoMode__Q23RWS7StartUpRiT1iUiUi					= 0x002d0b60;
 
 
-// src/SH1R/code/game/modules/ResourceLoader/ResourceLoader.cpp
+// SH1R/code/game/modules/ResourceLoader/ResourceLoader.cpp
 Read__Q214ResourceLoader18CClumpStreamLoaderPCcP8RwStream   = 0x002D3F08;
 
 
-// src/SH1R/code/game/RWSFrameWork/attributehandler/attributehandlerstrfuncs.cpp
+// SH1R/code/game/RWSFrameWork/attributehandler/attributehandlerstrfuncs.cpp
 HandleProfilerMessages__3RWSR17RwChunkHeaderInfoP8RwStream	= 0x002D59D0;
 RegisterStreamChunkHandlers__Q23RWS17CAttributeHandler		= 0x002D5A18;
 
@@ -453,7 +470,7 @@ RegisterStreamChunkHandlers__Q23RWS17CAttributeHandler		= 0x002D5A18;
 RegisterStreamChunkHandlers__Q23RWS16CResourceManager                                                                                                                    = 0x002d6158;
 
 
-// src/SH1R/code/game/RWSFrameWork/memoryhandler/HeapAllocator.cpp
+// SH1R/code/game/RWSFrameWork/memoryhandler/HeapAllocator.cpp
 __14CHeapAllocatorPvi										= 0x002D63F8;
 Alloc__14CHeapAllocatori									= 0x002D6410;
 AllocTop__14CHeapAllocatori									= 0x002D64A8;
@@ -462,7 +479,7 @@ TotalFree__14CHeapAllocator									= 0x002D6620;
 Report__14CHeapAllocator									= 0x002D6650;
 
 
-// src/SH1R/code/game/System/Graphics/ParticleX/PxEmitter.cpp
+// SH1R/code/game/System/Graphics/ParticleX/PxEmitter.cpp
 ClimaxP1MakeMatrix__FP5RwV3dN20																												= 0x002DE370;
 ClimaxP1InitialiseStdEmitter__FP17ParticleX_EmitterP19ParticleX_ContainerP21ParticleX_ParticleSeti											= 0x002DE580;
 ClimaxP1UpdateStdEmitter__FP17ParticleX_EmitterP19ParticleX_ContainerP21ParticleX_ParticleSet												= 0x002DE750;
@@ -476,7 +493,7 @@ ClimaxP1FromParentEmitterGetPositionOfRandomParticle__FP17ClimaxP1ChainItemP5RwV
 ClimaxP1FnEmitParticlesAsContainers__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem											= 0x002DFFE8;
 
 
-// src/SH1R/code/game/System/Graphics/ParticleX/PxField.cpp
+// SH1R/code/game/System/Graphics/ParticleX/PxField.cpp
 ClimaxP1FieldCacheUpdate__FP17ClimaxP1ChainItemi					= 0x002E0320;
 ClimaxP1FieldBindAtomics__FP17ClimaxP1ChainItemPP8RpAtomic			= 0x002E0448;
 ClimaxP1NewtonFieldCompute__FP5RwV3dT0P22ClimaxP1FieldCacheItemi	= 0x002E04C0;
@@ -485,7 +502,7 @@ ClimaxP1FieldCacheCreate__Fi										= 0x002E0628;
 ClimaxP1FieldCacheDestroy__FP18ClimaxP1FieldCache					= 0x002E0710;
 
 
-// src/SH1R/code/game/System/Graphics/ParticleX/PxObjects.cpp
+// SH1R/code/game/System/Graphics/ParticleX/PxObjects.cpp
 ClimaxP1CreateChainTemplateR__FP13ClimaxP1EntryiP12ClimaxP1Ints						= 0x002E0748;
 Setup__19ParticleX_Container														= 0x002E0A68;
 Setup_Final__17ParticleX_Emitter													= 0x002E12E0;
@@ -513,7 +530,7 @@ Setup__23ParticleX_Emitter_Basic													= 0x002E2D20;
 Setup__27ParticleX_Emitter_Container												= 0x002E2D70;
                                                                                       
 
-// src/SH1R/code/game/System/Graphics/ParticleX/PxParticleSet.cpp
+// SH1R/code/game/System/Graphics/ParticleX/PxParticleSet.cpp
 Update__21ParticleX_ParticleSetP11PxDeltaTime				= 0x002E2DB0;
 EmitAllocNewParticles__21ParticleX_ParticleSeti				= 0x002E30F8;
 ParticleX_Initialise__Fv									= 0x002E3248;
@@ -524,7 +541,7 @@ ResetParticles__21ParticleX_ParticleSet						= 0x002E3458;
 ParticlePointerGetByIndex__21ParticleX_ParticleSeti			= 0x002E34B0;
 
 
-// src/SH1R/code/game/System/Graphics/ParticleX/RwPlugin.cpp
+// SH1R/code/game/System/Graphics/ParticleX/RwPlugin.cpp
 ClimaxP1EntryStreamRead__FP8RwStream						= 0x002E3520;
 ClimaxP1EffectPluginAttach__Fv								= 0x002E37C0;
 ClimaxP1AtomicDataConstructor__FPvii						= 0x002E38A8;
@@ -543,21 +560,21 @@ ClimaxP1DictionaryGlobalDataDestructor__FPvii				= 0x002E3B78;
 ClimaxP1DictionaryGetSchema__Fv								= 0x002E3BA8;
 
 
-// src/SH1R/code/game/System/startup/attachplugins.cpp
+// SH1R/code/game/System/startup/attachplugins.cpp
 AttachPlugins__Q23RWS7StartUpv								= 0x002E4B78;
 
 
-// src/SH1R/code/game/System/startup/registerimageloaders.cpp
+// SH1R/code/game/System/startup/registerimageloaders.cpp
 GrJPEGImageRead__FPCc										= 0x002e4c00;
 RegisterImageLoaders__Q23RWS7StartUpv						= 0x002e4c38;
 
 
-// src/SH1R/code/game/modules/misc/CombatCollisionLoader.cpp
+// SH1R/code/game/modules/misc/CombatCollisionLoader.cpp
 RwCombatCollisionDefStreamRead__15CombatCollisionP8RwStream									= 0x002e4ca0;
 RwCombatCollisionDefDestroy__15CombatCollisionPQ215CombatCollision20RwCombatCollisionDef	= 0x002e4d38;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxS1Lib/ClimaxS1Lib.cpp
+// SH1R/code/game/System/Graphics/ClimaxS1Lib/ClimaxS1Lib.cpp
 ClimaxS1DataStreamRead										= 0x002E4E80;
 ClimaxS1DataDestroy											= 0x002E5040;
 ClimaxS1DataGetSize											= 0x002E5070;
@@ -570,7 +587,7 @@ ClimaxS1DataGetValueI										= 0x002E5180;
 ClimaxS1DataAssignAttributeF								= 0x002E5198;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxTrailEffects/CompAnim.cpp
+// SH1R/code/game/System/Graphics/ClimaxTrailEffects/CompAnim.cpp
 KeyFrameStreamWrite_F__FPC15RtAnimAnimationP8RwStream	    = 0x002e51d0;
 KeyFrameStreamRead_F__FP8RwStreamP15RtAnimAnimation	        = 0x002e54f0;
 KeyFrameInterpolate_F_Std__FPvN20fT0	                    = 0x002e5820;
@@ -580,11 +597,11 @@ CompressedAnimRegister__Fv	                                = 0x002e6498;
 KeyFrameStreamGetSize__FPC15RtAnimAnimation					= 0x002e6ae8;	
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailEffect.cpp
+// SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailEffect.cpp
 ClimaxTrailEffectPluginAttach__Fv							= 0x002E7980;
 
 
-// src/SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailKeyFrame.cpp
+// SH1R/code/game/System/Graphics/ClimaxTrailEffects/ClimaxTrailKeyFrame.cpp
 ClimaxTrailKeyFrameStreamReadCB__FP8RwStreamP15RtAnimAnimation		= 0x002E79A0;
 ClimaxTrailKeyFrameStreamWriteCB__FPC15RtAnimAnimationP8RwStream	= 0x002E7AC0;
 ClimaxTrailKeyFrameStreamGetSizeCB__FPC15RtAnimAnimation			= 0x002E7BD0;

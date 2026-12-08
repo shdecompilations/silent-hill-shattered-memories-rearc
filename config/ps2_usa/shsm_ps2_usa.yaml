@@ -100,7 +100,7 @@ segments:
       - [0x77500,  asm, text_77500] # - Car sequence related (Michelle or Dahlia)
       - [0x78470,  asm, text_78470]
       - [0x7A5A8,  asm, text_7A5A8]
-      - [0x7A990,  asm, code/game/modules/Objects/Effects/DynamicTrails]
+      - [0x7A990,  cpp, code/game/modules/Objects/Effects/DynamicTrails]
       - [0x7D060,  asm, code/game/modules/Objects/Effects/text_7D060] # Water related
       - [0x80070,  asm, code/game/modules/Objects/Effects/text_80070] # Graphic related
       - [0x80E90,  asm, code/game/modules/Objects/Effects/text_80E90] # Fog effect related
@@ -355,7 +355,7 @@ segments:
       - [0x1D0CD8, cpp, code/game/System/mainloop/render] # cpp
       - [0x1D19B0, cpp, code/game/System/startup/startup] # cpp
       - [0x1D1B60, cpp, code/game/System/startup/videomode] # cpp
-      - [0x1D1E58, cpp, text_1D1E58] # - Related to memory handling.
+      - [0x1D1E58, asm, text_1D1E58] # - Related to memory handling.
       # Unsure to tell what exactly does, but it is related to the psych profile, however I think isn't
       # exclusively for that.
       - [0x1D3848, cpp, code/game/modules/ResourceLoader/ResourceLoader] # cpp

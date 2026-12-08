@@ -1,0 +1,23 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1MakeMatrix__FP5RwV3dN20);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1InitialiseStdEmitter__FP17ParticleX_EmitterP19ParticleX_ContainerP21ParticleX_ParticleSeti);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1UpdateStdEmitter__FP17ParticleX_EmitterP19ParticleX_ContainerP21ParticleX_ParticleSet);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1UpdateEmitterParticles__FP17ParticleX_EmitterP19ParticleX_ContainerP21ParticleX_ParticleSetP11RwMatrixTagT3P17ClimaxP1ChainItemf);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FnEmitParticlesGeneric__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FnEmitParticlesFromBasic__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FnEmitParticlesFromSphere__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FnEmitParticlesFromTorus__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FnEmitParticlesFromVertex__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FromParentEmitterGetPositionOfRandomParticle__FP17ClimaxP1ChainItemP5RwV3dT1);
+
+INCLUDE_ASM("asm/nonmatchings/code/game/System/Graphics/ParticleX/PxEmitter", ClimaxP1FnEmitParticlesAsContainers__FP21ParticleX_ParticleSetP11RwMatrixTagT1P17ClimaxP1ChainItem);

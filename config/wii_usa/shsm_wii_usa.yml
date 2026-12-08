@@ -1,0 +1,9 @@
+name: "Silent Hill: Shattered Memories"
+hash: 6a3964eaf1ebe8225283363e4161a793a03683d3
+object: disc/R5WEA4/sys/main.dol
+symbols: config/wii_usa/shsm_wii_usa_symbols.txt
+splits: config/wii_usa/shsm_wii_usa_splits.txt
+mw_comment_version: 14
+quick_analysis: true
+#symbols_known: true
+#fill_gaps: true

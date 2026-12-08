@@ -58,11 +58,13 @@ def mips_binutils_url(tag):
 
 
 def compilers_url(tag: str) -> str:
-    
-    if tag == "3.01":
-        return "https://github.com/AngheloAlf/SN-Systems-ProDG_for_PS2_3.01/releases/latest/download/eegcc_2.95.3_sn_v1.36.tar.gz"
-    elif tag == "2.0":
-        return "https://github.com/AngheloAlf/SN-Systems-ProDG_for_PS2_2.0/releases/latest/download/eegcc_sn_v2.73a.tar.gz"
+    match tag:
+        case "3.01":
+            return "https://github.com/AngheloAlf/SN-Systems-ProDG_for_PS2_3.01/releases/latest/download/eegcc_2.95.3_sn_v1.36.tar.gz"
+        case "2.0":
+            return "https://github.com/AngheloAlf/SN-Systems-ProDG_for_PS2_2.0/releases/latest/download/eegcc_sn_v2.73a.tar.gz"
+        case "wii":
+            return  f"https://files.decomp.dev/compilers_latest.zip"
 
 
 def dtk_url(tag: str) -> str:
@@ -77,7 +79,7 @@ def dtk_url(tag: str) -> str:
     if arch == "amd64":
         arch = "x86_64"
 
-    repo = "https://github.com/dbalatoni13/decomp-toolkit"
+    repo = "https://github.com/encounter/decomp-toolkit"
     return f"{repo}/releases/download/{tag}/dtk-{system}-{arch}{suffix}"
 
 
@@ -182,14 +184,6 @@ def main() -> None:
             req, context=ssl.create_default_context(cafile=certifi.where())
         ) as response:
             download(url, response, output)
-
-    # Not needed now because we download our custom compilers.zip
-    # if args.tool == "compilers":
-    #     patch_toolchain = Path(__file__).with_name("patch-toolchain.py")
-    #     subprocess.run(
-    #         [sys.executable, str(patch_toolchain), "--all", str(output)],
-    #         check=True,
-    #     )
 
 
 if __name__ == "__main__":

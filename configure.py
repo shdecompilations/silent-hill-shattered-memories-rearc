@@ -21,13 +21,17 @@ from splat.segtypes.linker_entry import LinkerEntry
 # For multi-version support
 CONFIG = {
     "WU" : { # WII_USA
-        "VER"         : "WII - USA",
+        "VER"                 : "WII - USA",
+        "EXE"                 : "R5WEA4/sys/main.dol",
+        "CONFIG_PATH"         : "config/wii_usa",
+        "CONFIG_YAML"         : "shsm_wii_usa.yml",
+        "CONFIG_SPLITS_STATE" : "shsm_wii_usa_splits_state.json"
     },
     "WE"  : { # WII_EUR
-        "VER"         : "WII - EUR",
+        "VER"                 : "WII - EUR",
     },
     "WJ" : { # WII_JAP
-        "VER"         : "WII - JAP",
+        "VER"                 : "WII - JAP",
     },
     "2U" : { # PS2_USA
         "VER"         : "PS2 - USA",
@@ -70,22 +74,25 @@ CATEGORY_MAP = {
 ROOT = Path(__file__).parent.resolve()
 TOOLS_DIR = ROOT / "tools"
 OUTDIR = "build"
-CROSS = TOOLS_DIR / "binutils" / "mips" / "mips-linux-gnu-"
+MIPS_CROSS = TOOLS_DIR / "binutils" / "mips" / "mips-linux-gnu-"
+PPC_CROSS = TOOLS_DIR / "binutils" / "ppc" / "powerpc-eabi-"
 TARGET_PATH = "target"
 ASSEMBLY_PATH = "asm"
 SRC_PATH = "SH1R"
 
 if sys.platform in ["linux", 'linux2']:
     PYTHON = "python3"
+    DTK = TOOLS_DIR / "dtk"
 elif sys.platform == "win32":
     PYTHON = "python"
+    DTK = TOOLS_DIR / "dtk.exe"
 
 NINJA_RULES        = "rules.ninja"
 NINJA_BUILD        = "build.ninja"
 NINJA_MATCH_BUILD  = "matching.ninja"
 NINJA_TARGET_BUILD = "objdiff.ninja"
 
-COMMON_INCLUDES = f"-Iinclude -Isrc/RenderWare/rwsdk/misc/inc -Isrc/RenderWare/rwsdk/src/plcore -Isrc/RenderWare/rwsdk/src -isystem include/sdk/ee -isystem include/sdk -isystem include/gcc -isystem include/gcc/gcc-lib"
+COMMON_INCLUDES = f"-Iinclude -ISH1R/code/game -ISH1R/game/libs/rwsdk/misc/inc -ISH1R/game/libs/rwsdk/src/plcore -ISH1R/game/libs/rwsdk/src"
 
 CC = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin/ee-gcc2953.exe"
 SNAS = f"{TOOLS_DIR}/ee-gcc2.95.2-273a/ee/bin/ps2eeas.exe"
@@ -99,6 +106,7 @@ if sys.platform == "linux" or sys.platform == "linux2":
 
 LD_ARGS = f"-EL -T linkers/undefined_syms_auto.txt -T linkers/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
 LD_PATH = "linkers"
+
 
 def clean(objdiff: bool = False):
     """
@@ -116,9 +124,9 @@ def clean(objdiff: bool = False):
         if os.path.exists(filename):
             os.remove(filename)
 
-    shutil.rmtree("asm", ignore_errors=True)
-    shutil.rmtree("build", ignore_errors=True)
-    shutil.rmtree("linkers", ignore_errors=True)
+    shutil.rmtree(ASSEMBLY_PATH, ignore_errors=True)
+    shutil.rmtree(OUTDIR, ignore_errors=True)
+    shutil.rmtree(LD_PATH, ignore_errors=True)
     if objdiff:
         shutil.rmtree("target", ignore_errors=True)
         if os.path.exists("objdiff.json"):
@@ -133,13 +141,13 @@ def ninja_set_rules(platform: str):
             ninja_rules_file.rule(
                 "as",
                 description="as $in",
-                command=f"{CROSS}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out $in",
+                command=f"{MIPS_CROSS}as -no-pad-sections -EL -march=5900 -mabi=eabi -Iinclude -o $out $in",
             )
 
             ninja_rules_file.rule(
                 "cpp",
                 description="cpp $in",
-                command=f"{CC} {COMPILER_FLAGS_CPP} -c {COMMON_INCLUDES} $cflags $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
+                command=f"{CC} {COMPILER_FLAGS_CPP} -c {COMMON_INCLUDES} $cflags $in -o $out && {MIPS_CROSS}strip $out -N dummy-symbol-name",
             )
             
             ninja_rules_file.rule(
@@ -151,13 +159,13 @@ def ninja_set_rules(platform: str):
             ninja_rules_file.rule(
                 "snas",
                 description="ps2eeas $in",
-                command=f"{SNAS} $cflags $in -o $out && {CROSS}strip $out -N dummy-symbol-name",
+                command=f"{SNAS} $cflags $in -o $out && {MIPS_CROSS}strip $out -N dummy-symbol-name",
             )
 
             ninja_rules_file.rule(
                 "ld",
                 description="link $out",
-                command=f"{CROSS}ld {LD_ARGS}",
+                command=f"{MIPS_CROSS}ld {LD_ARGS}",
             )
 
             ninja_rules_file.rule(
@@ -169,9 +177,18 @@ def ninja_set_rules(platform: str):
             ninja_rules_file.rule(
                 "elf",
                 description="elf $out",
-                command=f"{CROSS}objcopy $in $out -O binary",
+                command=f"{MIPS_CROSS}objcopy $in $out -O binary",
             )
             
+        case "WU" | "WE" | "WJ":
+                
+                
+            ninja_rules_file.rule(
+                "sha1sum",
+                description="sha1sum $in",
+                command="sha1sum -c $in && touch $out",
+            )
+                
         case _:
             print("Version not supported!")
     
@@ -181,7 +198,7 @@ def ps2_build_ninja_entry_add(ninja_file, comp_flags, as_flags, src_path, targ_p
     
     
     match seg_type:
-        case "asm" | "data" | "sdata" | "bss" | "sbss" | "rodata" | "databin" | "gcc_except_table" | "textbin" | "lit4":
+        case "asm" | "asmtu" | "data" | "sdata" | "bss" | "sbss" | "rodata" | "databin" | "gcc_except_table" | "textbin" | "lit4":
             ninja_file.build(
                 outputs=targ_path,
                 rule="as",
@@ -232,8 +249,8 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
     
     ninja_set_rules(release)
     
-    built_match_objects = []
-    built_objdiff_objects = []
+    build_objects = []
+    build_objdiff_objects = []
     
     for entry in linker_entries:
         seg = entry.segment
@@ -247,13 +264,13 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
         # Matching file
         ps2_build_ninja_entry_add(ninja_file, COMPILER_OPT, COMPILER_OPT, src_path, obj_path, seg.type)
         
-        built_match_objects.append(obj_path)
+        build_objects.append(obj_path)
         
         if objdiff_mode and not obj_path in ["vutext", "vudata"] and not seg.type == "bin":
             
             name = entry.src_paths[0]
             
-            if name.is_relative_to(Path(ASSEMBLY_PATH, "data", "Sony")):
+            if name.is_relative_to(Path(ASSEMBLY_PATH, "data", "Sony")) or name.is_relative_to(Path(ASSEMBLY_PATH, "Sony")):
                 continue
             
             working_path = name
@@ -289,7 +306,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
                 }
             }
             
-            built_objdiff_objects.append(unit)
+            build_objdiff_objects.append(unit)
             
             # Objdiff working file
             ps2_build_ninja_entry_add(ninja_nonmatching_file, f"{COMPILER_OPT} -DSKIP_ASM -DNON_MATCHING", COMPILER_OPT, src_path, obj_path, seg.type)
@@ -304,7 +321,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
             "custom_args": [],
             "build_target": False,
             "build_base": False,
-            "units": built_objdiff_objects,
+            "units": build_objdiff_objects,
             "progress_categories": [ {"id": id, "name": name} for id, name in CATEGORY_MAP.items() ]
         }
         with open("objdiff.json", "w", encoding="utf-8") as f:
@@ -317,7 +334,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
         "ld",
         f"{LD_PATH}/{target_build}.ld",
         implicit=[
-            obj for obj in built_match_objects
+            obj for obj in build_objects
             ],
         variables={
             "mapfile": f"{OUTDIR}/{target_build}.map"
@@ -342,6 +359,77 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
     else:
         print("Skipping checksum.")
 
+def wii_build(config_json_path: str, splits_state_path: str, objdiff_mode: bool, skip_checksum: bool, release: str):
+    
+    if objdiff_mode:
+        
+        ninja_file             = ninja_syntax.Writer(open(NINJA_MATCH_BUILD, "w", encoding="utf-8"), width=9999)
+        ninja_diff_file        = ninja_syntax.Writer(open(NINJA_TARGET_BUILD, "w", encoding="utf-8"), width=9999)
+        ninja_diff_file.include(NINJA_RULES)
+        
+        ninja_nonmatching_file = ninja_syntax.Writer(open(NINJA_BUILD, "w", encoding="utf-8"), width=9999)
+        ninja_nonmatching_file.include(NINJA_RULES)
+        
+    else:
+        ninja_file = ninja_syntax.Writer(open(NINJA_BUILD, "w", encoding="utf-8"), width=9999)
+    
+    ninja_file.include(NINJA_RULES)
+    
+    ninja_set_rules(release)
+    
+    build_objects = []
+    build_objdiff_objects = []
+    appended = False
+    
+    
+    dtk_data = json.load(open(config_json_path, "r", encoding="utf-8"))
+    splits_data = json.load(open(splits_state_path, "r", encoding="utf-8"))
+    
+    # Adds autogenerated objects
+    for unit in dtk_data["units"]:
+        
+        if unit["autogenerated"]:
+            
+            build_objects.append(unit["object"])
+    
+    
+    
+    #for section in splits_data:
+    #    
+    #    for objects in section["objects"]:
+    #        
+    #        appended = False
+    #        
+    #        for unit in dtk_data["units"]:
+    #            
+    #            if not unit["autogenerated"]:
+    #                
+    #                match objects["state"]:
+    #                    
+    #                    case 0: # No work has been done.
+    #                        build_objects.append(unit["object"])
+    #                        
+    #                    case 1: # Work has been done and implemented, but the file is not completed/ready to link.
+    #                        build_objects.append(unit["object"])
+    #                        
+    #                    case 2: # The split is completed and matching.
+    #                        build_objects.append(unit["object"]) # temp
+    #                
+    #                appended = True
+    #                break
+    #            else:
+    #                build_objects.append(unit["object"])
+    #                appended = True
+    #                break
+    #        
+    #        if appended:
+    #            continue
+    
+    print(build_objects)
+
+def download_call(path: str, cmd: str, tag: str):
+    subprocess.call([PYTHON, "tools/download_tool.py", cmd, path, "--tag", tag])
+    
 def download_required_tools(version: str):
     
     if sys.platform in ["linux", 'linux2']:
@@ -353,30 +441,41 @@ def download_required_tools(version: str):
     match version:
         case "2U" | "2E" | "2J":
             if not Path("tools/ee-gcc2.95.3-136").exists():
-                subprocess.call([PYTHON, "tools/download_tool.py", "compilers", "tools/ee-gcc2.95.3-136", "--tag", "3.01"])
+                download_call("compilers", "tools/ee-gcc2.95.3-136", "3.01")
             else:
                 print("EE-GCC 2.95.3 (SN BUILD v1.36) (Game compiler) is already downloaded!")
             
             if not Path("tools/ee-gcc2.95.2-273a").exists():
-                subprocess.call([PYTHON, "tools/download_tool.py", "compilers", "tools/ee-gcc2.95.2-273a", "--tag", "2.0"])
+                download_call("compilers", "tools/ee-gcc2.95.3-136", "2.0")
             else:
                 print("EE-GCC 2.95.2 (SN BUILD v2.73a) (Game assembler) is already downloaded!")
             
             if not Path("tools/binutils/mips").exists():
-                subprocess.call([PYTHON, "tools/download_tool.py", "mips_binutils", "tools/binutils/mips", "--tag", "2.45"])
+                download_call("mips_binutils", "tools/binutils/mips", "2.45")
             else:
                 print("Binutils (MIPS) is already downloaded!")
             
         case "PU" | "PE" | "PJ":
             if not Path("tools/binutils/mips").exists():
-                subprocess.call([PYTHON, "tools/download_tool.py", "mips_binutils", "tools/binutils/mips", "--tag", "2.45"])
+                download_call("mips_binutils", "tools/binutils/mips", "2.45")
             else:
                 print("Binutils (MIPS) is already downloaded!")
+                
             print("PSP is not supported at the moment!")
             return
         case "WU" | "WE" | "WJ":
-            if not Path("tools/binutils/pcc").exists():
-                subprocess.call([PYTHON, "tools/download_tool.py", "pcc_binutils", "tools/binutils/pcc", "--tag", "2.42-2"])
+            if not Path(DTK).exists():
+                download_call("dtk", DTK, "v1.9.1")
+            else:
+                print("DTK is already downloaded!")
+            
+            if not Path("tools/wii_compiler").exists():
+                download_call("compilers", "tools/wii_compiler", "wii")
+            else:
+                print("Wii compiler is already downloaded!")
+            
+            if not Path("tools/binutils/ppc").exists():
+                download_call("ppc_binutils", "tools/binutils/ppc", "2.42-2")
             else:
                 print("Binutils (PPC) is already downloaded!")
             print("Wii is not supported at the moment!")
@@ -431,6 +530,12 @@ def main():
         return
     
     match version:
+        
+        case "WU":
+            print(f"{CONFIG[version]["VER"]} | Selected")
+            subprocess.call([DTK, "dol", "split", f"{CONFIG[version]["CONFIG_PATH"]}/{CONFIG[version]["CONFIG_YAML"]}", OUTDIR])
+            wii_build(f"{OUTDIR}/config.json",  f"{CONFIG[version]["CONFIG_PATH"]}/{CONFIG[version]["CONFIG_SPLITS_STATE"]}", do_objects, do_skip_checksum, version)
+            print("NOT WORKING (WIP)!")
             
         case "2U" | "2E" | "2J":
             
@@ -440,7 +545,7 @@ def main():
             
             ps2_build(split.linker_writer.entries, do_objects, do_skip_checksum, version)
             
-        case "PU" | "PE" | "PJ" | "WU" | "WE" | "WJ":
+        case "PU" | "PE" | "PJ" | "WE" | "WJ":
             print(f"{CONFIG[version]["VER"]} | Selected")
             print("Unsupported!")
             
