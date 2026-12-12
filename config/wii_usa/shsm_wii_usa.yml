@@ -6,4 +6,9 @@ splits: config/wii_usa/shsm_wii_usa_splits.txt
 mw_comment_version: 14
 quick_analysis: true
 #symbols_known: true
-#fill_gaps: true
+fill_gaps: true
+write_asm: true
+
+force_active:
+  - __init_cpp_exceptions_reference
+  - __fini_cpp_exceptions_reference

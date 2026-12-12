@@ -1,6 +1,7 @@
 #ifndef _COMMON_H
 #define _COMMON_H
 
+#include "version.h"
 #include "include_asm.h"
 
 #define ARRAY_SIZE(arr) \

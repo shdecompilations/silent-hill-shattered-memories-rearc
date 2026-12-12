@@ -83,9 +83,11 @@ SRC_PATH = "SH1R"
 if sys.platform in ["linux", 'linux2']:
     PYTHON = "python3"
     DTK = TOOLS_DIR / "dtk"
+    OBJDIFF = TOOLS_DIR / "objdiff-cli"
 elif sys.platform == "win32":
     PYTHON = "python"
     DTK = TOOLS_DIR / "dtk.exe"
+    OBJDIFF = TOOLS_DIR / "objdiff-cli.exe"
 
 NINJA_RULES        = "rules.ninja"
 NINJA_BUILD        = "build.ninja"
@@ -94,15 +96,24 @@ NINJA_TARGET_BUILD = "objdiff.ninja"
 
 COMMON_INCLUDES = f"-Iinclude -ISH1R/code/game -ISH1R/game/libs/rwsdk/misc/inc -ISH1R/game/libs/rwsdk/src/plcore -ISH1R/game/libs/rwsdk/src"
 
-CC = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin/ee-gcc2953.exe"
+MW_WII_PATH = f"{TOOLS_DIR}/wii_compiler/Wii/1.0"
+MW_WII_LD = f"{MW_WII_PATH}/mwldeppc.exe"
+MW_WII = f"{MW_WII_PATH}/mwcceppc.exe"
+
+WII_COMPILER_OPT = "-O4"
+WII_COMPILER_FLAGS_CPP = "-nodefaults -proc gekko -align powerpc -lang=c++ -RTTI off -fp hardware -func_align 4"
+
+PS2_CC = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin/ee-gcc2953.exe"
 SNAS = f"{TOOLS_DIR}/ee-gcc2.95.2-273a/ee/bin/ps2eeas.exe"
 
-COMPILER_OPT = "-O2"
-COMPILER_FLAGS_CPP = "-x c++ -fno-exceptions -G0"
+PS2_COMPILER_OPT = "-O2"
+PS2_COMPILER_FLAGS_CPP = "-x c++ -fno-exceptions -G0 -DPLAT_PS2"
 
 if sys.platform == "linux" or sys.platform == "linux2":
-    CC = f"tools/wibo {CC}"
+    PS2_CC = f"tools/wibo {PS2_CC}"
     SNAS = f"tools/wibo {SNAS}"
+    MW_WII = f"tools/wibo {MW_WII}"
+    MW_WII_LD = f"tools/wibo {MW_WII_LD}"
 
 LD_ARGS = f"-EL -T linkers/undefined_syms_auto.txt -T linkers/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
 LD_PATH = "linkers"
@@ -136,6 +147,16 @@ def ninja_set_rules(platform: str):
 
     ninja_rules_file = ninja_syntax.Writer(open(NINJA_RULES, "w", encoding="utf-8"), width=9999)
     
+    REGION = None
+    
+    match platform[1:2]:
+        case "U":
+            REGION = "-DVER_USA"
+        case "E":
+            REGION = "-DVER_EUR"
+        case "J":
+            REGION = "-DVER_JAP"
+    
     match platform:
         case "2U" | "2E" | "2J":
             ninja_rules_file.rule(
@@ -147,13 +168,13 @@ def ninja_set_rules(platform: str):
             ninja_rules_file.rule(
                 "cpp",
                 description="cpp $in",
-                command=f"{CC} {COMPILER_FLAGS_CPP} -c {COMMON_INCLUDES} $cflags $in -o $out && {MIPS_CROSS}strip $out -N dummy-symbol-name",
+                command=f"{PS2_CC} {PS2_COMPILER_FLAGS_CPP} {REGION} -c {COMMON_INCLUDES} $cflags $in -o $out && {MIPS_CROSS}strip $out -N dummy-symbol-name",
             )
             
             ninja_rules_file.rule(
                 "cpp_sn",
                 description="cpp $in",
-                command=f"{CC} {COMPILER_FLAGS_CPP} -S {COMMON_INCLUDES} $cflags $in -o $out",
+                command=f"{PS2_CC} {PS2_COMPILER_FLAGS_CPP} {REGION} -S {COMMON_INCLUDES} $cflags $in -o $out",
             )
             
             ninja_rules_file.rule(
@@ -181,8 +202,24 @@ def ninja_set_rules(platform: str):
             )
             
         case "WU" | "WE" | "WJ":
-                
-                
+            
+            ninja_rules_file.rule(
+                name="mwcc",
+                command=f"{MW_WII} $cflags {COMMON_INCLUDES} {REGION} -DPLAT_WII -MMD -c $in -o $basedir",
+                description="MWCC $out"
+            )
+            ninja_rules_file.rule(
+                "link",
+                command=f"{MW_WII_LD} $ldflags -o $out @$out.rsp",
+                description="link $out",
+                rspfile="$out.rsp",
+                rspfile_content="$in_newline"
+            )
+            ninja_rules_file.rule(
+                "elf2dol",
+                command=f"{DTK} elf2dol $in $out",
+                description="dol $out",
+            )
             ninja_rules_file.rule(
                 "sha1sum",
                 description="sha1sum $in",
@@ -262,7 +299,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
         obj_path = str(entry.object_path)
         
         # Matching file
-        ps2_build_ninja_entry_add(ninja_file, COMPILER_OPT, COMPILER_OPT, src_path, obj_path, seg.type)
+        ps2_build_ninja_entry_add(ninja_file, PS2_COMPILER_OPT, PS2_COMPILER_OPT, src_path, obj_path, seg.type)
         
         build_objects.append(obj_path)
         
@@ -309,7 +346,7 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
             build_objdiff_objects.append(unit)
             
             # Objdiff working file
-            ps2_build_ninja_entry_add(ninja_nonmatching_file, f"{COMPILER_OPT} -DSKIP_ASM -DNON_MATCHING", COMPILER_OPT, src_path, obj_path, seg.type)
+            ps2_build_ninja_entry_add(ninja_nonmatching_file, f"{PS2_COMPILER_OPT} -DSKIP_ASM -DNON_MATCHING", PS2_COMPILER_OPT, src_path, obj_path, seg.type)
             
             # Objdiff target file
             ninja_diff_file.build(outputs=target_path, rule="as", inputs=working_path)
@@ -359,13 +396,83 @@ def ps2_build(linker_entries: List[LinkerEntry], objdiff_mode: bool, skip_checks
     else:
         print("Skipping checksum.")
 
+def wii_build_ninja_entry_add(ninja_file, comp_flags, src_path, full_targ_path, targ_path, dependencies_path, seg_type: str, region: str):
+    
+    match region:
+        case "WU":
+            comp_flags += " -DVER_USA"
+            
+        case "WE":
+            comp_flags += " -DVER_EUR"
+            
+        case "WJ":
+            comp_flags += " -DVER_JAP"
+            
+    match seg_type:
+        case ".c" | ".cpp":
+            ninja_file.build(
+                outputs=full_targ_path,
+                rule="mwcc",
+                inputs=src_path,
+                variables={
+                    "cflags": comp_flags,
+                    "basedir": targ_path,
+                    "depfile": dependencies_path
+                    }
+                )
+        case _:
+            print(f"ERROR: Unsupported build segment type {seg.type}")
+            sys.exit(1)
+
+def wii_fix_path(path: Path, target: int = 0):
+    
+    match target:
+        
+        case 0:
+            return str(Path(OUTDIR) / "obj" / path.with_suffix(".o"))
+            
+        case 1:
+            return str(Path(OUTDIR) / path.with_suffix(".o"))
+            
+        case 2:
+            return str(Path(OUTDIR) / path.parent)
+            
+        case 3:
+            return str(Path(OUTDIR) / path.with_suffix(".d"))
+            
+        case 4:
+            return str(Path(OUTDIR) / path.with_suffix(""))
+
+def wii_objdiff_add_unit(src_path, target_obj, progress_cats, hide: bool = False):
+    objdiff_unit = {
+        "name": wii_fix_path(Path(src_path), 4),
+        "base_path": wii_fix_path(Path(src_path), 1),
+        "target_path": target_obj,
+        "metadata": {
+            "progress_categories": [ progress_cats ],
+            "source_path": src_path,
+            "auto_generated": hide
+        }
+    }
+    return objdiff_unit
+    
+def wii_objdiff_add_unit_empty(target_obj):
+    objdiff_unit = {
+        "name": None,
+        "base_path": None,
+        "target_path": target_obj,
+        "metadata": {
+            "progress_categories": [ "game" ],
+            "auto_generated": True
+        }
+    }
+    return objdiff_unit
+
 def wii_build(config_json_path: str, splits_state_path: str, objdiff_mode: bool, skip_checksum: bool, release: str):
     
     if objdiff_mode:
         
         ninja_file             = ninja_syntax.Writer(open(NINJA_MATCH_BUILD, "w", encoding="utf-8"), width=9999)
-        ninja_diff_file        = ninja_syntax.Writer(open(NINJA_TARGET_BUILD, "w", encoding="utf-8"), width=9999)
-        ninja_diff_file.include(NINJA_RULES)
         
         ninja_nonmatching_file = ninja_syntax.Writer(open(NINJA_BUILD, "w", encoding="utf-8"), width=9999)
         ninja_nonmatching_file.include(NINJA_RULES)
@@ -378,54 +485,89 @@ def wii_build(config_json_path: str, splits_state_path: str, objdiff_mode: bool,
     ninja_set_rules(release)
     
     build_objects = []
+    build_match_objects = []
     build_objdiff_objects = []
-    appended = False
-    
     
     dtk_data = json.load(open(config_json_path, "r", encoding="utf-8"))
     splits_data = json.load(open(splits_state_path, "r", encoding="utf-8"))
     
-    # Adds autogenerated objects
+    
+    # Adds objects
     for unit in dtk_data["units"]:
         
         if unit["autogenerated"]:
+            build_match_objects.append(unit["object"])
+            if objdiff_mode:
+                build_objdiff_objects.append(wii_objdiff_add_unit_empty(unit["object"]))
+        else:
+            for section in splits_data:
             
-            build_objects.append(unit["object"])
+                for object in section["objects"]:
+                    
+                    if wii_fix_path(Path(object["file"]), 0) == unit["object"]:
+                    
+                        match object["state"]:
+                            
+                            case 0: # No work has been done.
+                                if objdiff_mode:
+                                    build_objects.append(None)
+                                    build_objdiff_objects.append(wii_objdiff_add_unit(object["file"], unit["object"], section["progress_category"]), True)
+                                build_match_objects.append(unit["object"])
+                                
+                            case 1: # Work has been done and implemented, but the file is not completed/ready to link.
+                                if objdiff_mode:
+                                    build_objects.append(Path(object["file"]))
+                                    build_objdiff_objects.append(wii_objdiff_add_unit(object["file"], unit["object"], section["progress_category"]))
+                                build_match_objects.append(unit["object"])
+                                
+                            case 2: # The split is completed and matching.
+                                if objdiff_mode:
+                                    build_objects.append(Path(object["file"]))
+                                    build_objdiff_objects.append(wii_objdiff_add_unit(object["file"], unit["object"], section["progress_category"]))
+                                    
+                                    
+                                build_match_objects.append(wii_fix_path(Path(object["file"]), 1))
     
     
+    if objdiff_mode:
+        for unit in build_objects:
+            wii_build_ninja_entry_add(ninja_nonmatching_file, f"{WII_COMPILER_FLAGS_CPP} {WII_COMPILER_OPT}", str(unit), wii_fix_path(unit, 1), wii_fix_path(unit, 2), wii_fix_path(unit, 3), unit.suffix, release)
+            
+        objdiff = {
+            "custom_make": "ninja",
+            "custom_args": [],
+            "build_target": False,
+            "build_base": False,
+            "units": build_objdiff_objects
+        }
+        with open("objdiff.json", "w", encoding="utf-8") as f:
+            json.dump(objdiff, f, indent=2)
     
-    #for section in splits_data:
-    #    
-    #    for objects in section["objects"]:
-    #        
-    #        appended = False
-    #        
-    #        for unit in dtk_data["units"]:
-    #            
-    #            if not unit["autogenerated"]:
-    #                
-    #                match objects["state"]:
-    #                    
-    #                    case 0: # No work has been done.
-    #                        build_objects.append(unit["object"])
-    #                        
-    #                    case 1: # Work has been done and implemented, but the file is not completed/ready to link.
-    #                        build_objects.append(unit["object"])
-    #                        
-    #                    case 2: # The split is completed and matching.
-    #                        build_objects.append(unit["object"]) # temp
-    #                
-    #                appended = True
-    #                break
-    #            else:
-    #                build_objects.append(unit["object"])
-    #                appended = True
-    #                break
-    #        
-    #        if appended:
-    #            continue
+    ninja_file.build(
+        outputs=f"{OUTDIR}/main.elf",
+        rule="link",
+        inputs=build_match_objects,
+        variables={"ldflags": f"-lcf {OUTDIR}/ldscript.lcf -map {OUTDIR}/main.map"}
+    )
     
-    print(build_objects)
+    ninja_file.build(
+        outputs=f"{OUTDIR}/main.dol",
+        rule="elf2dol",
+        inputs=f"{OUTDIR}/main.elf"
+    )
+    
+    if not skip_checksum:
+        ninja_file.build(
+            f"{OUTDIR}/main.dol.ok",
+            "sha1sum",
+            f"{CONFIG[release]["CONFIG_PATH"]}/checksum.sha1",
+            implicit=[
+                f"{OUTDIR}/main.dol"
+            ],
+        )
+    else:
+        print("Skipping checksum.")
+
 
 def download_call(path: str, cmd: str, tag: str):
     subprocess.call([PYTHON, "tools/download_tool.py", cmd, path, "--tag", tag])
@@ -437,6 +579,11 @@ def download_required_tools(version: str):
             subprocess.call([PYTHON, "tools/download_tool.py", "wibo", f"{TOOLS_DIR}/wibo", "--tag", "1.2.0"])
         else:
             print("Wibo is already downloaded!")
+            
+    if OBJDIFF.exists() == False:
+        subprocess.call([PYTHON, "tools/download_tool.py", "objdiff", str(OBJDIFF), "--tag", "v3.8.3"])
+    else:
+        print("Objdiff (CLI) is already downloaded!")
     
     match version:
         case "2U" | "2E" | "2J":
@@ -498,7 +645,13 @@ def main():
     parser.add_argument(
         "-d",
         "--download",
-        help="bottom text",
+        help="Download required tools",
+        action="store_true",
+    )
+    parser.add_argument(
+        "-r",
+        "--report",
+        help="Progress report for the determined version selected",
         action="store_true",
     )
     parser.add_argument(
@@ -519,6 +672,12 @@ def main():
     do_skip_checksum = args.skip_checksum or False
     do_objects       = args.objdiff or False
     version          = args.version.upper() if args.version != None else None
+    report           = False
+    
+    if args.report:
+        do_objects = True
+        report = True
+    
     
     
     if args.download:
@@ -552,9 +711,13 @@ def main():
         case _:
             print("No version selected!")
     
-    if do_objects:
+    if do_objects and version[0:1] != "W":
         subprocess.call(["ninja", "-f", NINJA_TARGET_BUILD])
-        
+    
+    if report:
+        subprocess.call(["ninja"])
+        subprocess.call([str(OBJDIFF), "report", "generate", "-o", "build/progress.json"])
+    
 
 if __name__ == "__main__":
     main()

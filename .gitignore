@@ -15,6 +15,7 @@ SLPM_*.*
 main.dol
 *.dol
 
+tools/objdiff*
 tools/wibo
 tools/dtk*
 prodg*

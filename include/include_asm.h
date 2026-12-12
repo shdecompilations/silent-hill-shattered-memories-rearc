@@ -1,7 +1,7 @@
 #ifndef INCLUDE_ASM_H
 #define INCLUDE_ASM_H
 
-#if !defined(M2CTX) && !defined(PERMUTER) && !defined(SKIP_ASM)
+#if !defined(M2CTX) && !defined(PERMUTER) && !defined(SKIP_ASM) && VERSION_PLATFORM_IS(PS2)
 
 #ifndef INCLUDE_ASM
 #define INCLUDE_ASM(FOLDER, NAME) \
