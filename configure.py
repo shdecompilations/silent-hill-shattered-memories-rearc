@@ -588,23 +588,23 @@ def download_required_tools(version: str):
     match version:
         case "2U" | "2E" | "2J":
             if not Path("tools/ee-gcc2.95.3-136").exists():
-                download_call("compilers", "tools/ee-gcc2.95.3-136", "3.01")
+                download_call("tools/ee-gcc2.95.3-136", "compilers", "3.01")
             else:
                 print("EE-GCC 2.95.3 (SN BUILD v1.36) (Game compiler) is already downloaded!")
             
             if not Path("tools/ee-gcc2.95.2-273a").exists():
-                download_call("compilers", "tools/ee-gcc2.95.3-136", "2.0")
+                download_call("tools/ee-gcc2.95.3-136", "compilers", "2.0")
             else:
                 print("EE-GCC 2.95.2 (SN BUILD v2.73a) (Game assembler) is already downloaded!")
             
             if not Path("tools/binutils/mips").exists():
-                download_call("mips_binutils", "tools/binutils/mips", "2.45")
+                download_call("tools/binutils/mips", "mips_binutils", "2.45")
             else:
                 print("Binutils (MIPS) is already downloaded!")
             
         case "PU" | "PE" | "PJ":
             if not Path("tools/binutils/mips").exists():
-                download_call("mips_binutils", "tools/binutils/mips", "2.45")
+                download_call("tools/binutils/mips", "mips_binutils", "2.45")
             else:
                 print("Binutils (MIPS) is already downloaded!")
                 
@@ -617,12 +617,12 @@ def download_required_tools(version: str):
                 print("DTK is already downloaded!")
             
             if not Path("tools/wii_compiler").exists():
-                download_call("compilers", "tools/wii_compiler", "wii")
+                download_call("tools/wii_compiler", "compilers", "wii")
             else:
                 print("Wii compiler is already downloaded!")
             
             if not Path("tools/binutils/ppc").exists():
-                download_call("ppc_binutils", "tools/binutils/ppc", "2.42-2")
+                download_call("tools/binutils/ppc", "ppc_binutils", "2.42-2")
             else:
                 print("Binutils (PPC) is already downloaded!")
             print("Wii is not supported at the moment!")
