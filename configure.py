@@ -581,7 +581,7 @@ def download_required_tools(version: str):
             print("Wibo is already downloaded!")
             
     if OBJDIFF.exists() == False:
-        subprocess.call([PYTHON, "tools/download_tool.py", "objdiff", str(OBJDIFF), "--tag", "v3.8.3"])
+        subprocess.call([PYTHON, "tools/download_tool.py", "objdiff-cli", str(OBJDIFF), "--tag", "v3.8.3"])
     else:
         print("Objdiff (CLI) is already downloaded!")
     
