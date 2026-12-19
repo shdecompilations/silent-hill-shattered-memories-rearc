@@ -23,7 +23,7 @@ from splat.segtypes.linker_entry import LinkerEntry
 # ----------------------------------------
 
 USE_WIBO = False
-if sys.platform in ["linux", 'linux2']:
+if sys.platform in ["linux", "linux2", "darwin"]:
     PYTHON = "python3"
     EXE = ""
     USE_WIBO = True
@@ -126,6 +126,77 @@ CATEGORY_MAP = {
 }
 
 
+ROOT = Path(__file__).parent.resolve()
+TOOLS_DIR = ROOT / "tools"
+OUTDIR = "build"
+MIPS_CROSS = TOOLS_DIR / "binutils" / "mips" / "mips-linux-gnu-"
+PPC_CROSS = TOOLS_DIR / "binutils" / "ppc" / "powerpc-eabi-"
+TARGET_PATH = "target"
+ASSEMBLY_PATH = "asm"
+SRC_PATH = "SH1R"
+
+if sys.platform in ["linux", "linux2", "darwin"]:
+    PYTHON = "python3"
+    DTK = TOOLS_DIR / "dtk"
+    OBJDIFF = TOOLS_DIR / "objdiff-cli"
+elif sys.platform == "win32":
+    PYTHON = "python"
+    DTK = TOOLS_DIR / "dtk.exe"
+    OBJDIFF = TOOLS_DIR / "objdiff-cli.exe"
+
+NINJA_RULES        = "rules.ninja"
+NINJA_BUILD        = "build.ninja"
+NINJA_MATCH_BUILD  = "matching.ninja"
+NINJA_TARGET_BUILD = "objdiff.ninja"
+
+COMMON_INCLUDES = f"-Iinclude -ISH1R/code/game -ISH1R/code/game/libs/rwsdk/plugins -ISH1R/code/game/libs/rwsdk/misc/inc -ISH1R/code/game/libs/rwsdk/src/plcore -ISH1R/code/game/libs/rwsdk/src"
+
+MW_WII_PATH = f"{TOOLS_DIR}/wii_compiler/Wii/1.0"
+MW_WII_LD = f"{MW_WII_PATH}/mwldeppc.exe"
+MW_WII = f"{MW_WII_PATH}/mwcceppc.exe"
+
+WII_COMPILER_OPT = "-O4"
+WII_COMPILER_FLAGS_CPP = "-nodefaults -proc gekko -align powerpc -lang=c++ -RTTI off -fp hardware -func_align 4"
+
+PS2_CC = f"{TOOLS_DIR}/ee-gcc2.95.3-136/bin/ee-gcc2953.exe"
+SNAS = f"{TOOLS_DIR}/ee-gcc2.95.2-273a/ee/bin/ps2eeas.exe"
+
+PS2_COMPILER_OPT = "-O2"
+PS2_COMPILER_FLAGS_CPP = "-x c++ -fno-exceptions -G0 -DPLAT_PS2 -DPLAT_BUGS"
+
+if sys.platform in ["linux", "linux2", "darwin"]:
+    PS2_CC = f"tools/wibo {PS2_CC}"
+    SNAS = f"tools/wibo {SNAS}"
+    MW_WII = f"tools/wibo {MW_WII}"
+    MW_WII_LD = f"tools/wibo {MW_WII_LD}"
+
+LD_ARGS = f"-EL -T linkers/undefined_syms_auto.txt -T linkers/undefined_funcs_auto.txt -Map $mapfile -T $in -o $out"
+LD_PATH = "linkers"
+
+
+def clean(objdiff: bool = False):
+    """
+    Clean all products of the build process.
+    """
+    files_to_clean = [
+        ".splache",
+        ".ninja_log",
+        NINJA_BUILD,
+        NINJA_MATCH_BUILD,
+        NINJA_RULES,
+        NINJA_TARGET_BUILD
+    ]
+    for filename in files_to_clean:
+        if os.path.exists(filename):
+            os.remove(filename)
+
+    shutil.rmtree(ASSEMBLY_PATH, ignore_errors=True)
+    shutil.rmtree(OUTDIR, ignore_errors=True)
+    shutil.rmtree(LD_PATH, ignore_errors=True)
+    if objdiff:
+        shutil.rmtree("target", ignore_errors=True)
+        if os.path.exists("objdiff.json"):
+            os.remove("objdiff.json")
 
 def ninja_set_rules(platform: str):
 
@@ -617,7 +688,7 @@ def download_call(path: str, cmd: str, tag: str):
     
 def download_required_tools(version: str):
     
-    if sys.platform in ["linux", 'linux2']:
+    if sys.platform in ["linux", "linux2", "darwin"]:
         if Path(f"{TOOLS_DIR}/wibo").exists() == False:
             subprocess.call([PYTHON, "tools/download_tool.py", "wibo", f"{TOOLS_DIR}/wibo", "--tag", "1.2.0"])
         else:
