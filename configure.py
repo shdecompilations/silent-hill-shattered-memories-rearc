@@ -23,7 +23,7 @@ from splat.segtypes.linker_entry import LinkerEntry
 # ----------------------------------------
 
 USE_WIBO = False
-if sys.platform in ["linux", 'linux2']:
+if sys.platform in ["linux", "linux2", "darwin"]:
     PYTHON = "python3"
     EXE = ""
     USE_WIBO = True
@@ -617,7 +617,7 @@ def download_call(path: str, cmd: str, tag: str):
     
 def download_required_tools(version: str):
     
-    if sys.platform in ["linux", 'linux2']:
+    if sys.platform in ["linux", "linux2", "darwin"]:
         if Path(f"{TOOLS_DIR}/wibo").exists() == False:
             subprocess.call([PYTHON, "tools/download_tool.py", "wibo", f"{TOOLS_DIR}/wibo", "--tag", "1.2.0"])
         else:
